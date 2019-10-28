@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioPublicacionEditDlg" widgetVar="CuUsuarioPublicacionEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuUsuarioPublicacionTitle}">
+            <h:form id="CuUsuarioPublicacionEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioPublicacionController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuUsuarioPublicacionLabel_publicacion}" for="publicacion" />
+                        <p:inputText id="publicacion" value="#{cuUsuarioPublicacionController.selected.publicacion}" title="#{bundle.EditCuUsuarioPublicacionTitle_publicacion}" required="true" requiredMessage="#{bundle.EditCuUsuarioPublicacionRequiredMessage_publicacion}"/>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioPublicacionLabel_permiso}" for="permiso" />
+                        <p:selectBooleanCheckbox id="permiso" value="#{cuUsuarioPublicacionController.selected.permiso}" required="true" requiredMessage="#{bundle.EditCuUsuarioPublicacionRequiredMessage_permiso}"/>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioPublicacionLabel_idUP}" for="idUP" />
+                        <p:inputText id="idUP" value="#{cuUsuarioPublicacionController.selected.idUP}" title="#{bundle.EditCuUsuarioPublicacionTitle_idUP}" required="true" requiredMessage="#{bundle.EditCuUsuarioPublicacionRequiredMessage_idUP}"/>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioPublicacionLabel_idPublicacionTU}" for="idPublicacionTU" />
+                        <p:selectOneMenu id="idPublicacionTU" value="#{cuUsuarioPublicacionController.selected.idPublicacionTU}" required="true" requiredMessage="#{bundle.EditCuUsuarioPublicacionRequiredMessage_idPublicacionTU}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cPublicacionBibliograficaController.itemsAvailableSelectOne}"
+                                           var="idPublicacionTUItem"
+                                           itemValue="#{idPublicacionTUItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioPublicacionLabel_idUsuarioTU}" for="idUsuarioTU" />
+                        <p:selectOneMenu id="idUsuarioTU" value="#{cuUsuarioPublicacionController.selected.idUsuarioTU}" required="true" requiredMessage="#{bundle.EditCuUsuarioPublicacionRequiredMessage_idUsuarioTU}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="idUsuarioTUItem"
+                                           itemValue="#{idUsuarioTUItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuUsuarioPublicacionController.update}" value="#{bundle.Save}" update="display,:CuUsuarioPublicacionListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuUsuarioPublicacionEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioPublicacionEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

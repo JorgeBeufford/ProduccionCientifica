@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CGrupoDeInvestigacionViewDlg" widgetVar="CGrupoDeInvestigacionViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCGrupoDeInvestigacionTitle}">
+            <h:form id="CGrupoDeInvestigacionViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_nombre}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.nombre}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_codigo}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.codigo}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_codigo}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_presentacion}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.presentacion}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_presentacion}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_descripcion}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.descripcion}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_descripcion}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_clasificacion}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.clasificacion}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_clasificacion}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_foto}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.foto}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_foto}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_grupLAC}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.grupLAC}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_grupLAC}"/>
+                        <h:outputText value="#{bundle.ViewCGrupoDeInvestigacionLabel_idGrupoPrograma}"/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.idGrupoPrograma}" title="#{bundle.ViewCGrupoDeInvestigacionTitle_idGrupoPrograma}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CGrupoDeInvestigacionViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioProyectoViewDlg" widgetVar="CuUsuarioProyectoViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCuUsuarioProyectoTitle}">
+            <h:form id="CuUsuarioProyectoViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioProyectoController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCuUsuarioProyectoLabel_idUP}"/>
+                        <h:outputText value="#{cuUsuarioProyectoController.selected.idUP}" title="#{bundle.ViewCuUsuarioProyectoTitle_idUP}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioProyectoLabel_permiso}"/>
+                        <p:selectBooleanCheckbox value="#{cuUsuarioProyectoController.selected.permiso}" disabled="true"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioProyectoLabel_idUsuarioUPr}"/>
+                        <h:outputText value="#{cuUsuarioProyectoController.selected.idUsuarioUPr}" title="#{bundle.ViewCuUsuarioProyectoTitle_idUsuarioUPr}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioProyectoLabel_idProyectoUPr}"/>
+                        <h:outputText value="#{cuUsuarioProyectoController.selected.idProyectoUPr}" title="#{bundle.ViewCuUsuarioProyectoTitle_idProyectoUPr}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CuUsuarioProyectoViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,348 @@
+/* 
+    Created on : 11/06/2019, 04:16:06 PM
+    Author     : JORGE HERNANDEZ
+*/
+body {
+    background-color: #ffffff;
+    font-size: 15px;
+    font-family: Lato,sans-serif;
+    color: inherit;  
+    margin: 0;
+}
+
+h1 {
+    font-family: Lato,sans-serif;
+    font-size:  2.188rem;
+    line-height: 2.5rem;;
+    font-weight: 900;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 0px;
+    color: inherit;
+}
+h2{
+    font-family: Lato,sans-serif;
+    border: none;
+    color: #353536; 
+    font-size: 18px;
+}
+
+h3{
+    font-size: 25px;
+    font-family: Lato, sans-serif;
+    color: inherit;
+    margin: 0;
+}
+
+h4{
+    color: #666;
+    text-shadow: none;
+    font-family: Oswald;
+    font-size: 28px;
+    padding: 25px;
+    margin: 0;
+    border: 5px solid #fff;
+    box-shadow: 0 0 0 1px #999;
+    background: url(../images/banner-titulo-3.jpg) right top no-repeat, url(../images/banner-titulo-3-1.jpg) left top repeat-x;
+}
+/*.header-panel{
+    background-color: #434343 !important;
+    border: none;
+    color: #ffffff !important;
+    padding: 5px 5px 5px 10px !important;
+    margin: 0px 0px; 
+}*/
+
+.ui-datatable-header {
+    height: 35px
+}
+
+.ui-datatable-footer {
+    height: 35px
+}
+
+.ui-inputfield.ui-state-focus{
+    -webkit-box-shadow: inset 0 2px 2px #8f8f8f;;
+    box-shadow: inset 0 2px 2px #8f8f8f;;
+}
+
+.ui-widget{
+    font-size: 15px;
+}
+
+/*.ui-widget-header{
+    color: inherit;
+    font-weight: bold;
+}*/
+.ui-widget-content {
+    border: 0;
+    background: #ffffff;
+
+}
+
+.ui-widget-overlay{
+    opacity: .30;
+}
+
+.ui-widget-content a{
+    font-family: Lato, sans-serif;
+    color: #000000;
+}
+
+.ui-state-default{
+    background: whitesmoke;
+    text-shadow: none;
+    border: none;
+}
+
+/*.ui-state-default .ui-icon{
+    background-image: none;
+}*/
+
+/*.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active{
+    color: #000000;
+}*/
+
+.ui-widget-header a{
+    color: #4c3000;
+}
+
+.ui-state-hover{
+    background: #c4c4c459;
+    border: none;
+}
+
+.ui-state-focus{
+    background: #c4c4c459;
+    border: none;
+    box-shadow: none;
+}
+
+.ui.multiselectlistbox-item ui-state-hover{
+    background: whitesmoke;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+.ui-state-active{
+    background: #c4c4c459;
+    color: #4f4f4f;
+    text-shadow: none;
+    border: none;
+    box-shadow: none;
+}
+
+.ui-state-active a:link{
+    color: #4c3000;
+    text-shadow: none;
+}
+
+.ui-tabs-outline{
+    outline: none;
+}
+
+.ui-helper-reset {
+    font-size: 16px;
+}
+
+.ui-selectonemenu-label{
+    border-radius: 0;   
+}
+
+.pou{
+    color: #4b4b4b;
+    font-weight: bold;
+    background-color: #c4c4c459;
+    border-radius: 5px;
+    font-size: 100%;
+    margin-left: 0;
+    padding: 5px 8px 5px 10px;
+    width: 100%;
+}
+.logo-img{
+    width: 27%;
+    position: initial;
+}
+
+.logo-img-UDC{
+    width: 350px;    
+    position: initial;
+}
+
+.perfil:link, .perfil:visited {
+    color: #4b4b4b;
+    font-weight : bold;
+    text-decoration: none;
+}
+
+.perfil:link:hover, .perfil:visited:hover  {
+    color: #000000;
+    font-weight : bold;
+    text-decoration : underline;
+}
+
+.busqueda:link, .busqueda:visited {
+    color: #007bc0;
+    text-decoration: none;
+}
+
+.busqueda:link:hover, .busqueda:visited:hover  {
+    color: #23527c;
+    text-decoration : underline;    
+}
+
+.linkInfo:link, .linkInfo:visited {
+    margin-right: 10px;
+    font-size: 14px;
+    color: #007bc0;
+    text-decoration: none;    
+}
+
+.linkInfo:link:hover, .linkInfo:visited:hover  {
+    color: #23527c;
+    text-decoration : underline;    
+}
+
+.foto-perfil{
+    height: 160px;
+    width: 160px;
+    border: 0px;
+}
+
+.presentacion{
+    font-size: 17px; 
+    color: inherit;
+}
+
+.presentacionLabel {
+    font-weight: bolder;
+    font-size: 1.1875rem;
+}
+.presentacion:link, .presentacion:visited{
+    color: #171616;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+.presentacion:link:hover, .presentacion:visited:hover{
+    color: #171616;
+    font-weight : normal;
+    text-decoration : underline;
+}
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem;
+    vertical-align: top;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #dee2e6;
+    border-top: 2px solid #dee2e6;
+}
+
+.table tbody + tbody {
+    border-top: 2px solid #dee2e6;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f5f5f5;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #ffd;
+}
+
+.left-side-panel{
+    background-color: #10151c; 
+    text-align: center;
+}
+
+.left-side-panel h3{
+    font-weight:normal; 
+    color: white
+}
+
+.left-side-panel a{
+    font-weight: 400;
+    color: #fff;
+    line-height: 2;
+    text-decoration: none;
+}
+
+.left-side-panel a:hover {
+    color: #ffdd57;
+    text-decoration: underline;
+}
+
+.center_content_busqueda {
+    margin: 0 auto;
+    width: 75%;
+    max-width: 1700px;
+    display: block;
+    align-items: center;
+    background-clip: padding-box;
+    background-clip: padding-box;
+    /*    background-color: rgba(0, 0, 0, 0.01);
+        border: 8px solid #9999991c;*/
+    border-radius: 3px;
+    padding: 25px 25px 45px;
+}
+
+.inputForm_busqueda{
+    background-color: white; 
+    width: 200px;
+    border-radius: 0;
+}
+
+.reporte{
+    float: right; 
+    border: 1px solid #d19405;
+    border-radius: 8px;
+    background: #fece2f url(/Directorio/faces/javax.faces.resource/images/ui-bg_gloss-wave_60_fece2f_500x100.png?ln=primefaces-sunny) 50% 50% repeat-x;
+    font-weight: bold;
+    color: #4c3000;
+    padding: 5px 5px 5px 5px;
+    text-decoration: none;
+}
+
+.reporte:hover{
+    text-decoration: underline;
+    background: #ffdd57 url(/Directorio/faces/javax.faces.resource/images/ui-bg_gloss-wave_60_fece2f_500x100.png?ln=primefaces-sunny) 50% 50% repeat-x;
+}
+
+.reporte2{
+    float: right; 
+    border-radius: 8px;
+    background-color: whitesmoke;
+    font-weight: bold;
+    color: #4c3000;
+    padding: 5px 5px 5px 5px;
+}
+
+.icono{
+    margin-right: 2px;
+}
+
+.infoClave{
+    display: block;
+    margin-top: 15px;
+    border: 1px solid #b2b2b2;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    padding: 15px;
+}
+
+.hidden {
+    display: none!important;
+}
+
+.visible {
+    display: block!important;
+}

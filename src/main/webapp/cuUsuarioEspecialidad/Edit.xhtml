@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioEspecialidadEditDlg" widgetVar="CuUsuarioEspecialidadEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuUsuarioEspecialidadTitle}">
+            <h:form id="CuUsuarioEspecialidadEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioEspecialidadController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuUsuarioEspecialidadLabel_idUE}" for="idUE" />
+                        <p:inputText id="idUE" value="#{cuUsuarioEspecialidadController.selected.idUE}" title="#{bundle.EditCuUsuarioEspecialidadTitle_idUE}" required="true" requiredMessage="#{bundle.EditCuUsuarioEspecialidadRequiredMessage_idUE}"/>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioEspecialidadLabel_idUsuarioUE}" for="idUsuarioUE" />
+                        <p:selectOneMenu id="idUsuarioUE" value="#{cuUsuarioEspecialidadController.selected.idUsuarioUE}" required="true" requiredMessage="#{bundle.EditCuUsuarioEspecialidadRequiredMessage_idUsuarioUE}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="idUsuarioUEItem"
+                                           itemValue="#{idUsuarioUEItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioEspecialidadLabel_idEspecialidadUE}" for="idEspecialidadUE" />
+                        <p:selectOneMenu id="idEspecialidadUE" value="#{cuUsuarioEspecialidadController.selected.idEspecialidadUE}" required="true" requiredMessage="#{bundle.EditCuUsuarioEspecialidadRequiredMessage_idEspecialidadUE}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cEspecialidadController.itemsAvailableSelectOne}"
+                                           var="idEspecialidadUEItem"
+                                           itemValue="#{idEspecialidadUEItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuUsuarioEspecialidadController.update}" value="#{bundle.Save}" update="display,:CuUsuarioEspecialidadListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuUsuarioEspecialidadEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioEspecialidadEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuGrupoPublicacionViewDlg" widgetVar="CuGrupoPublicacionViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCuGrupoPublicacionTitle}">
+            <h:form id="CuGrupoPublicacionViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoPublicacionController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCuGrupoPublicacionLabel_idGP}"/>
+                        <h:outputText value="#{cuGrupoPublicacionController.selected.idGP}" title="#{bundle.ViewCuGrupoPublicacionTitle_idGP}"/>
+                        <h:outputText value="#{bundle.ViewCuGrupoPublicacionLabel_idGrupoGP}"/>
+                        <h:outputText value="#{cuGrupoPublicacionController.selected.idGrupoGP}" title="#{bundle.ViewCuGrupoPublicacionTitle_idGrupoGP}"/>
+                        <h:outputText value="#{bundle.ViewCuGrupoPublicacionLabel_idPublicacionGP}"/>
+                        <h:outputText value="#{cuGrupoPublicacionController.selected.idPublicacionGP}" title="#{bundle.ViewCuGrupoPublicacionTitle_idPublicacionGP}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CuGrupoPublicacionViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition>
+
+        <p:dialog id="CuGrupoLineaCreateDlg" widgetVar="CuGrupoLineaCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuGrupoLineaTitle}">
+            <h:form id="CuGrupoLineaCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoLineaController.selected != null}">
+                        <h:outputLabel value="Grupo de investigacion: "/>
+                        <h:outputText value="#{cGrupoDeInvestigacionController.selected.nombre}"/>
+                        <p:outputLabel value="#{bundle.CreateCuGrupoLineaLabel_idLinea}" for="idLinea" />
+                        <p:selectOneMenu id="idLinea" value="#{cuGrupoLineaController.selected.idLineaGL}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idLinea}">
+                            <f:selectItems value="#{cuGrupoLineaController.lineasAvailableSelectOne}"
+                                           var="idLineaItem"
+                                           itemValue="#{idLineaItem}"
+                                           itemLabel="#{idLineaItem.nombre}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuGrupoLineaController.create}" value="#{bundle.Save}" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuGrupoLineaCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuGrupoLineaCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>
+

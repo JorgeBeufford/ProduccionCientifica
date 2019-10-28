@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CContenidoEditDlg" widgetVar="CContenidoEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCContenidoTitle}"
+                  style="background-color: white">
+            <h:form id="CContenidoEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cContenidoController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_tipoProducto}" for="tipoProducto" />
+                        <p:inputText id="tipoProducto" value="#{cContenidoController.selected.tipoProducto}" title="#{bundle.EditCContenidoTitle_tipoProducto}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_tipoProducto}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_nombre}" for="nombre" />
+                        <p:inputText id="nombre" value="#{cContenidoController.selected.nombre}" title="#{bundle.EditCContenidoTitle_nombre}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_nombre}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_ambito}" for="ambito" />
+                        <p:inputText id="ambito" value="#{cContenidoController.selected.ambito}" title="#{bundle.EditCContenidoTitle_ambito}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_ambito}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_fecha}" for="fecha" />
+                        <p:calendar id="fecha" pattern="MM/dd/yyyy" value="#{cContenidoController.selected.fecha}" title="#{bundle.EditCContenidoTitle_fecha}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_fecha}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_medio}" for="medio" />
+                        <p:inputText id="medio" value="#{cContenidoController.selected.medio}" title="#{bundle.EditCContenidoTitle_medio}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_medio}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_institucion}" for="institucion" />
+                        <p:inputText id="institucion" value="#{cContenidoController.selected.institucion}" title="#{bundle.EditCContenidoTitle_institucion}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_institucion}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_lugar}" for="lugar" />
+                        <p:inputText id="lugar" value="#{cContenidoController.selected.lugar}" title="#{bundle.EditCContenidoTitle_lugar}" />
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_link}" for="link" />
+                        <p:inputText id="link" value="#{cContenidoController.selected.link}" title="#{bundle.EditCContenidoTitle_link}" />
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_duracion}" for="duracion" />
+                        <p:inputText id="duracion" value="#{cContenidoController.selected.duracion}" title="#{bundle.EditCContenidoTitle_duracion}" />
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_entidadEmisora}" for="entidadEmisora" />
+                        <p:inputText id="entidadEmisora" value="#{cContenidoController.selected.entidadEmisora}" title="#{bundle.EditCContenidoTitle_entidadEmisora}" />
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_palabrasClave}" for="palabrasClave" />
+                        <p:inputTextarea rows="4" cols="30" id="palabrasClave" value="#{cContenidoController.selected.palabrasClave}" title="#{bundle.EditCContenidoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_palabrasClave}"/>
+                        <p:outputLabel value="#{bundle.EditCContenidoLabel_doiId}" for="doiId" />
+                        <p:inputText id="doiId" value="#{cContenidoController.selected.doiId}" title="#{bundle.EditCContenidoTitle_doiId}" />
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cContenidoController.update}" value="#{bundle.Save}" update="display,:CContenidoListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CContenidoEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CContenidoEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

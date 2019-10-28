@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <h:body>
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">
+                Busqueda grupos
+            </ui:define>
+            <ui:define name="content">
+                <h:form>
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Búsqueda" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
+                    <div style="width: 22%">
+                        <p:outputPanel>
+                            <b>Grupos</b>
+                            <hr style="border-color: #ffdd57;"/>
+                        </p:outputPanel>
+                        <h:form>
+                            <p:outputLabel value="Filtro por programa"/><br/><br/>
+                            <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusqueda.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
+                                <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
+                                <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
+                                               itemLabel="#{facultad.nombre}"
+                                               itemValue="#{facultad}"/>
+                                <p:ajax update="filtroPrograma"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusqueda.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false">
+                                <f:selectItem itemLabel="Programa" itemValue="#{null}"/>                                
+                                <f:selectItems value="#{cControladoraBusqueda.facultad.CProgramaList}" var="programa"
+                                               itemLabel="#{programa.nombre}"
+                                               itemValue="#{programa}"/>
+                            </p:selectOneMenu>                                                       
+                            <hr style="border-color: #ffdd57;"/>                          
+                            <p:outputLabel value="Línea de investigación:"/><br/><br/>
+                            <p:inputText class="inputForm_busqueda" value="#{cControladoraBusqueda.líneaInvestigacionGrupo}"/><br/><br/>
+                            <p:outputLabel for="txtClasificacion" value="Clasificación el Colciencias"/><br/><br/>
+                            <p:selectOneMenu id="txtClasificacion" value="#{cControladoraBusqueda.clasificacion}" style="width: 85%">
+                                <f:selectItem itemLabel="Seleccione clasificación" itemValue=""/>
+                                <f:selectItem itemLabel="A" itemValue="A"/>
+                                <f:selectItem itemLabel="A1" itemValue="A1"/>
+                                <f:selectItem itemLabel="B" itemValue="B"/>
+                                <f:selectItem itemLabel="C" itemValue="C"/>
+                                <f:selectItem itemLabel="Reconocido" itemValue="Reconocido"/>
+                                <f:selectItem itemLabel="Sin reconocimiento" itemValue="Sin reconocimiento"/>
+                                <f:selectItem itemLabel="N/A" itemValue="N/A"/>
+                            </p:selectOneMenu><br/><br/>
+                            <hr style="border-color: #ffdd57;"/>
+                            <center>
+                                <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusqueda.direccionarResultados()}"/>
+                            </center>
+                        </h:form>
+                    </div>
+                    <div style="width: 76%;">
+                        <p:outputPanel>
+                            Encontrado(s) <b>#{cControladoraBusqueda.resultadosGrupos().size()}</b> grupo(s) de investigación con <b>#{cControladoraBusqueda.textoBusqueda}</b>
+                            <hr style="border-color: #ffdd57;"/>
+                        </p:outputPanel>
+                        <br/>
+                        <p:outputPanel>
+                            <h:dataTable id="datalistGrupos" value="#{cControladoraBusqueda.resultadosGrupos()}" var="item" 
+                                         class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre"/>
+                                    </f:facet>
+                                    <a href="#{cControladoraBusqueda.direccionarGrupos(item)}">
+                                        #{item.nombre}
+                                    </a>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Código"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.codigo}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Clasificación en Colciencias"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.clasificacion}"/>
+                                </p:column>                    
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Programa"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idGrupoPrograma.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Investigadores"/>
+                                    </f:facet>
+                                    <ui:repeat value="#{cControladoraBusqueda.investigadoresResultadoGrupo(item)}" var="investigador">
+                                        <a href="#{cControladoraBusqueda.direccionarPerfil(investigador)}">
+                                            #{investigador.displayName()},
+                                        </a>
+                                    </ui:repeat>
+                                </p:column>
+                            </h:dataTable>
+                        </p:outputPanel>
+                        <h:form>
+                            <p:dataTable id="datalist" value="#{cControladoraBusqueda.resultadosGrupos()}" var="item"                             
+                                         paginator="true" draggableColumns="true"
+                                         rows="10" rowKey="#{item.codigo}"
+                                         rowsPerPageTemplate="10,20,30,40,50"
+                                         rendered="#{cControladoraPerfil.renderizarReporte()}">
+                                <f:facet name="header">
+                                    <p:outputPanel>                                
+                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: right"/>
+                                        <p:columnToggler datasource="datalist" trigger="toggler" />
+                                    </p:outputPanel>
+                                </f:facet>
+                                <p:column sortBy="#{item.nombre}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.nombre}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.codigo}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Código"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.codigo}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.clasificacion}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Clasificación en Colciencias"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.clasificacion}"/>
+                                </p:column>                    
+                                <p:column sortBy="#{item.idGrupoPrograma.nombre}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Programa"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idGrupoPrograma.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Investigadores"/>
+                                    </f:facet>
+                                    <ui:repeat value="#{cControladoraBusqueda.investigadoresResultadoGrupo(item)}" var="investigador">
+                                        <h:outputText value="#{investigador.displayName()},"/>                                                                  
+                                    </ui:repeat>
+                                </p:column>
+                                <f:facet name="footer" >
+                                    <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="datalist" fileName="Grupos-#{cControladoraBusqueda.textoBusqueda}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </p:dataTable>
+                        </h:form>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                </div>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

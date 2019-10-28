@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CGranAreaViewDlg" widgetVar="CGranAreaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCGranAreaTitle}">
+            <h:form id="CGranAreaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cGranAreaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCGranAreaLabel_nombre}"/>
+                        <h:outputText value="#{cGranAreaController.selected.nombre}" title="#{bundle.ViewCGranAreaTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCGranAreaLabel_idGranArea}"/>
+                        <h:outputText value="#{cGranAreaController.selected.idGranArea}" title="#{bundle.ViewCGranAreaTitle_idGranArea}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CGranAreaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

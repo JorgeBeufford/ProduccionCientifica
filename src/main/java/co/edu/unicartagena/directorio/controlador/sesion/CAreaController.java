@@ -1,0 +1,166 @@
+package co.edu.unicartagena.directorio.controlador.sesion;
+
+import co.edu.unicartagena.directorio.modelo.logica.CArea;
+import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil;
+import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAction;
+import co.edu.unicartagena.directorio.modelo.persistencia.CAreaFacade;
+
+import java.io.Serializable;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.ejb.EJB;
+import javax.ejb.EJBException;
+import javax.inject.Named;
+import javax.enterprise.context.SessionScoped;
+import javax.faces.component.UIComponent;
+import javax.faces.context.FacesContext;
+import javax.faces.convert.Converter;
+import javax.faces.convert.FacesConverter;
+import javax.faces.view.ViewScoped;
+
+@Named("cAreaController")
+@ViewScoped
+public class CAreaController implements Serializable {
+
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CAreaFacade ejbFacade;
+    private List<CArea> items = null;
+    private CArea selected;
+
+    public CAreaController() {
+    }
+
+    public CArea getSelected() {
+        return selected;
+    }
+
+    public void setSelected(CArea selected) {
+        this.selected = selected;
+    }
+
+    protected void setEmbeddableKeys() {
+    }
+
+    protected void initializeEmbeddableKey() {
+    }
+
+    private CAreaFacade getFacade() {
+        return ejbFacade;
+    }
+
+    public CArea prepareCreate() {
+        selected = new CArea();
+        initializeEmbeddableKey();
+        return selected;
+    }
+
+    public void create() {
+        persist(PersistAction.CREATE, ResourceBundle.getBundle("/Bundle").getString("CAreaCreated"));
+        if (!JsfUtil.isValidationFailed()) {
+            items = null;    // Invalidate list of items to trigger re-query.
+        }
+    }
+
+    public void update() {
+        persist(PersistAction.UPDATE, ResourceBundle.getBundle("/Bundle").getString("CAreaUpdated"));
+    }
+
+    public void destroy() {
+        persist(PersistAction.DELETE, ResourceBundle.getBundle("/Bundle").getString("CAreaDeleted"));
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null; // Remove selection
+            items = null;    // Invalidate list of items to trigger re-query.
+        }
+    }
+
+    public List<CArea> getItems() {
+        if (items == null) {
+            items = getFacade().findAll();
+        }
+        return items;
+    }
+
+    private void persist(PersistAction persistAction, String successMessage) {
+        if (selected != null) {
+            setEmbeddableKeys();
+            try {
+                if (persistAction != PersistAction.DELETE) {
+                    getFacade().edit(selected);
+                } else {
+                    getFacade().remove(selected);
+                }
+                JsfUtil.addSuccessMessage(successMessage);
+            } catch (EJBException ex) {
+                String msg = "";
+                Throwable cause = ex.getCause();
+                if (cause != null) {
+                    msg = cause.getLocalizedMessage();
+                }
+                if (msg.length() > 0) {
+                    JsfUtil.addErrorMessage(msg);
+                } else {
+                    JsfUtil.addErrorMessage(ex, ResourceBundle.getBundle("/Bundle").getString("PersistenceErrorOccured"));
+                }
+            } catch (Exception ex) {
+                Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, null, ex);
+                JsfUtil.addErrorMessage(ex, ResourceBundle.getBundle("/Bundle").getString("PersistenceErrorOccured"));
+            }
+        }
+    }
+
+    public CArea getCArea(java.lang.Integer id) {
+        return getFacade().find(id);
+    }
+
+    public List<CArea> getItemsAvailableSelectMany() {
+        return getFacade().findAll();
+    }
+
+    public List<CArea> getItemsAvailableSelectOne() {
+        return getFacade().findAll();
+    }
+
+    @FacesConverter(forClass = CArea.class)
+    public static class CAreaControllerConverter implements Converter {
+
+        @Override
+        public Object getAsObject(FacesContext facesContext, UIComponent component, String value) {
+            if (value == null || value.length() == 0) {
+                return null;
+            }
+            CAreaController controller = (CAreaController) facesContext.getApplication().getELResolver().
+                    getValue(facesContext.getELContext(), null, "cAreaController");
+            return controller.getCArea(getKey(value));
+        }
+
+        java.lang.Integer getKey(String value) {
+            java.lang.Integer key;
+            key = Integer.valueOf(value);
+            return key;
+        }
+
+        String getStringKey(java.lang.Integer value) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(value);
+            return sb.toString();
+        }
+
+        @Override
+        public String getAsString(FacesContext facesContext, UIComponent component, Object object) {
+            if (object == null) {
+                return null;
+            }
+            if (object instanceof CArea) {
+                CArea o = (CArea) object;
+                return getStringKey(o.getIdArea());
+            } else {
+                Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, "object {0} is of type {1}; expected type: {2}", new Object[]{object, object.getClass().getName(), CArea.class.getName()});
+                return null;
+            }
+        }
+
+    }
+
+}

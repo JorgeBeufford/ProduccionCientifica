@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CPublicacionBibliograficaCreateDlg" widgetVar="CPublicacionBibliograficaCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCPublicacionBibliograficaTitle}">
+            <h:form id="CPublicacionBibliograficaCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cPublicacionBibliograficaController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_tipo}" for="tipo" />
+                        <p:inputText id="tipo" value="#{cPublicacionBibliograficaController.selected.tipo}" title="#{bundle.CreateCPublicacionBibliograficaTitle_tipo}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_titulo}" for="titulo" />
+                        <p:inputText id="titulo" value="#{cPublicacionBibliograficaController.selected.titulo}" title="#{bundle.CreateCPublicacionBibliograficaTitle_titulo}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_titulo}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_publicacionTipo}" for="publicacionTipo" />
+                        <p:inputText id="publicacionTipo" value="#{cPublicacionBibliograficaController.selected.publicacionTipo}" title="#{bundle.CreateCPublicacionBibliograficaTitle_publicacionTipo}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_publicacionTipo}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_paginaInicial}" for="paginaInicial" />
+                        <p:inputText id="paginaInicial" value="#{cPublicacionBibliograficaController.selected.paginaInicial}" title="#{bundle.CreateCPublicacionBibliograficaTitle_paginaInicial}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_paginalFinal}" for="paginalFinal" />
+                        <p:inputText id="paginalFinal" value="#{cPublicacionBibliograficaController.selected.paginalFinal}" title="#{bundle.CreateCPublicacionBibliograficaTitle_paginalFinal}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_idioma}" for="idioma" />
+                        <p:inputText id="idioma" value="#{cPublicacionBibliograficaController.selected.idioma}" title="#{bundle.CreateCPublicacionBibliograficaTitle_idioma}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_anio}" for="anio" />
+                        <p:inputText id="anio" value="#{cPublicacionBibliograficaController.selected.anio}" title="#{bundle.CreateCPublicacionBibliograficaTitle_anio}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_anio}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_medioDivulgacion}" for="medioDivulgacion" />
+                        <p:inputText id="medioDivulgacion" value="#{cPublicacionBibliograficaController.selected.medioDivulgacion}" title="#{bundle.CreateCPublicacionBibliograficaTitle_medioDivulgacion}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_medioDivulgacion}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_medioPublicacion}" for="medioPublicacion" />
+                        <p:inputText id="medioPublicacion" value="#{cPublicacionBibliograficaController.selected.medioPublicacion}" title="#{bundle.CreateCPublicacionBibliograficaTitle_medioPublicacion}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_nombreDivulgador}" for="nombreDivulgador" />
+                        <p:inputText id="nombreDivulgador" value="#{cPublicacionBibliograficaController.selected.nombreDivulgador}" title="#{bundle.CreateCPublicacionBibliograficaTitle_nombreDivulgador}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_codigoDivulgador}" for="codigoDivulgador" />
+                        <p:inputText id="codigoDivulgador" value="#{cPublicacionBibliograficaController.selected.codigoDivulgador}" title="#{bundle.CreateCPublicacionBibliograficaTitle_codigoDivulgador}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_pais}" for="pais" />
+                        <p:inputText id="pais" value="#{cPublicacionBibliograficaController.selected.pais}" title="#{bundle.CreateCPublicacionBibliograficaTitle_pais}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_volumen}" for="volumen" />
+                        <p:inputText id="volumen" value="#{cPublicacionBibliograficaController.selected.volumen}" title="#{bundle.CreateCPublicacionBibliograficaTitle_volumen}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_serie}" for="serie" />
+                        <p:inputText id="serie" value="#{cPublicacionBibliograficaController.selected.serie}" title="#{bundle.CreateCPublicacionBibliograficaTitle_serie}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_edicion}" for="edicion" />
+                        <p:inputText id="edicion" value="#{cPublicacionBibliograficaController.selected.edicion}" title="#{bundle.CreateCPublicacionBibliograficaTitle_edicion}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_link}" for="link" />
+                        <p:inputText id="link" value="#{cPublicacionBibliograficaController.selected.link}" title="#{bundle.CreateCPublicacionBibliograficaTitle_link}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_resumen}" for="resumen" />
+                        <p:inputTextarea rows="4" cols="30" id="resumen" value="#{cPublicacionBibliograficaController.selected.resumen}" title="#{bundle.CreateCPublicacionBibliograficaTitle_resumen}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_palabrasClave}" for="palabrasClave" />
+                        <p:inputTextarea rows="4" cols="30" id="palabrasClave" value="#{cPublicacionBibliograficaController.selected.palabrasClave}" title="#{bundle.CreateCPublicacionBibliograficaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_palabrasClave}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_doi}" for="doi" />
+                        <p:inputText id="doi" value="#{cPublicacionBibliograficaController.selected.doi}" title="#{bundle.CreateCPublicacionBibliograficaTitle_doi}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_coautores}" for="coautores" />
+                        <p:inputTextarea rows="4" cols="30" id="coautores" value="#{cPublicacionBibliograficaController.selected.coautores}" title="#{bundle.CreateCPublicacionBibliograficaTitle_coautores}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_facultad}" for="facultad" />
+                        <p:inputText id="facultad" value="#{cPublicacionBibliograficaController.selected.facultad}" title="#{bundle.CreateCPublicacionBibliograficaTitle_facultad}" />
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_idPublicacion}" for="idPublicacion" />
+                        <p:inputText id="idPublicacion" value="#{cPublicacionBibliograficaController.selected.idPublicacion}" title="#{bundle.CreateCPublicacionBibliograficaTitle_idPublicacion}" required="true" requiredMessage="#{bundle.CreateCPublicacionBibliograficaRequiredMessage_idPublicacion}"/>
+                        <p:outputLabel value="#{bundle.CreateCPublicacionBibliograficaLabel_libroPerteneciente}" for="libroPerteneciente" />
+                        <p:inputText id="libroPerteneciente" value="#{cPublicacionBibliograficaController.selected.libroPerteneciente}" title="#{bundle.CreateCPublicacionBibliograficaTitle_libroPerteneciente}" />
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cPublicacionBibliograficaController.create}" value="#{bundle.Save}" update="display,:CPublicacionBibliograficaListForm:datalist,:growl" oncomplete="handleSubmit(args,'CPublicacionBibliograficaCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CPublicacionBibliograficaCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

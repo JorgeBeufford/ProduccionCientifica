@@ -1,0 +1,339 @@
+/* 
+    Created on : 11/06/2019, 04:16:06 PM
+    Author     : JORGE HERNANDEZ
+*/
+header {
+    color: white;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 3px 0 3px 0;
+    border-color: #000000;
+    border-radius: 0;
+    /*background-image: url(../../resources/images/mercedCorregida.jpg);*/
+    /*    background-color: rgba(0,0,0,0.2); */
+    /*    background-blend-mode: soft-light;*/
+    background-size: 100% auto;
+    background-position: top center;
+    background-image: linear-gradient(to bottom,#3c3c3c 0,#222 100%);
+    position: fixed;
+    width: 100%;
+    z-index: 1002;
+}
+
+header a:link, header a:visited {
+    color: white;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+header a:link:hover, header a:visited:hover  {
+    color: #ffdd57;
+    font-weight : normal;
+    text-decoration : underline;
+}
+
+.header-nav{
+    max-width: 100%;
+
+    /*    border-bottom: 1px solid #1b212a;
+        border-top: 1px solid #1b212a;*/
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar{
+    padding-top: 0;
+    padding-bottom: 0;
+
+}
+
+/*#top.hidden{
+    opacity: 0.0;
+    transition: all 0.8s ease-out;
+}*/
+
+.navbar ul.menu{
+    padding: 0;
+    border-left: 1px solid #1b212a;
+    justify-content: space-around;
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.navbar ul.menu li{
+    position: relative;
+    padding: 0;
+    display: inline-flex;
+    margin-left: -5px;
+}
+
+.navbar ul.menu li:hover{
+    /*    background-color: #1b212a;*/
+}
+
+.navbar ul.menu li a{
+    /*    border-left: 1px solid #000000;*/
+    border-right: 1px solid #1b212a;
+    padding: 1rem 1.875rem;
+    line-height: initial;
+    text-transform: uppercase;
+    vertical-align: middle;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #fff
+}
+
+.navbar ul.menu li a:hover{
+    color: #ffdd57;
+}
+
+.active{
+    background-color: #222;
+}
+
+.botonBusqueda{
+    border-radius: 0; 
+    background-image: linear-gradient(to bottom,#428bca 0,#3071a9 100%);
+    border: 0;
+    padding: 6px 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.botonBusqueda:hover{
+    color:#fff;
+    background-color:#286090;
+    border-color:#204d74
+}
+
+.botonBusqueda:focus{
+    color:#fff;
+    background-color:#286090;
+    border-color:#122b40
+}
+
+#bread{
+    border: 0;
+}
+
+.fotoPerfil1{
+    border-radius:150px;
+    height: 160px;
+    width: 160px;
+    vertical-align: middle;
+}
+
+.fotoVicerrectoria{
+    height: 160px;
+    width: 160px;
+    vertical-align: middle;
+}
+
+.content{
+    display: inline-flex; 
+    justify-content: space-between; 
+    margin-top: 5px; 
+    width: 100%
+}
+
+.container{
+    width: 90%;
+    margin: 0 auto;
+}
+
+.container-center{
+    width: 90%;
+    margin: 55px auto;
+    min-height: 600px;
+}
+
+.container-footer{
+    width: 42%;
+    margin: 0 auto;
+}
+.logo-nav-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*    padding-bottom: 9px;*/
+}
+.navigation label{
+    font-size: 18px;
+}
+.navigation ul{
+    border-radius: 5px;
+    background: linear-gradient(#565656 0%, #323232 100%);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2);
+    padding: 0;
+    list-style: none;    
+    text-align: end;
+}
+.navigation ul li{
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2);
+    display: inline-block;   
+}
+.navigation ul li a{
+    color: white;
+    font-size: 0.8rem;
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+footer {
+    position: relative;
+    background-color: #10151c;
+    padding: 9px 0px 0px 0px;
+    margin: 10px 0px 0px 0px;
+}
+
+footer div{
+    display: flex;    
+}
+
+footer div p{
+    text-align: center;
+    color: #666666;
+    font-size: 13px;
+}
+
+footer a:link, footer a:visited {
+    font-size: 14px;
+    color: white;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+footer a:link:hover, footer a:visited:hover  {
+    color: #ffdd57;
+    font-weight : normal;
+    text-decoration : underline;
+}
+#left {
+    float: left;
+    background-color: rgba(0, 0, 0, 0.07);
+    padding: 0;
+    width: 22%;
+    border: 1px;
+    border-radius: 5px;
+    text-align: center;
+    min-height: 460px;
+    max-height: max-content;
+}
+#left-gestion{
+    float: left;
+    padding: 0;
+    width: 22%;
+    border: 1px;
+    text-align: center;
+}
+#left input[type="text"]{
+    background-color: #F0F0E8;
+    display: list-item;
+    width: 98%;
+    height: 20px;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+#left input[type="submit"]{
+    color: #4b4b4b;
+    font-weight: bold;
+    background-color: #99999994;
+    border-radius: 5px;
+    font-size: 15px; 
+    height: 30px;
+    width: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+#left input[type="submit"]:hover{
+    background-color: #aaa;
+}
+.options{
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.options input{
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #c4c4c494;
+    border-radius: 50%;
+}
+
+.options:hover input ~ .checkmark {
+    background-color: #c4c4c4;
+}
+
+/* When the radio button is checked, add a blue background */
+.options input:checked ~ .checkmark {
+    background-color: #434343;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.options input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.options .checkmark:after {
+    top: 9px;
+    left: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+}
+
+.inputForm{
+    background-color: whitesmoke; 
+    width: 90%;;
+    border-radius: 4px;
+    height: 25px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.inputFormtext{
+    background-color: #F0F0E8;
+    border-radius: 4px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.left_content {
+    background-color: transparent;
+    margin-left: 23%;
+}
+
+.column{
+    display: block;
+}

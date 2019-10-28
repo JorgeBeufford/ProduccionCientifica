@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:body>
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">Trabajos dirigidos/tutorías - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="content">
+                <h:form id="TutoriasForm">
+                    <div id="left">
+                        <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
+                    </div>
+                    <div id="right" class="left_content">                       
+                        <h:dataTable id="TrabajosDirigidosList" value="#{cControladoraPerfil.unionesUT}" var="item"
+                                     class="table table-striped">
+                            <f:facet name="header">
+                                <h2>Investigación</h2>
+                            </f:facet>
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Trabajos dirigidos/Tutorías"/>
+                                </f:facet>
+                                <b><i><h:outputText value="#{item.idTutoriaUT.nombre}"/></i></b><br/>
+                                <h:outputText value="Tipo de producto; #{item.idTutoriaUT.tipoProducto}"/><br/>
+                                <h:outputText value="Tipo de orientación: #{item.idTutoriaUT.tipoOrientacion}"/><br/>
+                                <h:outputText value="Estudiante: #{item.idTutoriaUT.nombreEstudiante}"/><br/>
+                                <h:outputText value="Paginas: #{item.idTutoriaUT.numpag}"/><br/>
+                                <h:outputText value="#{item.idTutoriaUT.fechaInicio}">
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </h:outputText>
+                                <a> - </a>
+                                <h:outputText value="#{item.idTutoriaUT.fechaFinalizacion}">
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </h:outputText><br/> 
+                                <h:outputText value="#{item.idTutoriaUT.institucion}"/>
+                                <h:outputText value=", programa de #{item.idTutoriaUT.programa}"/><br/>
+                                <h:outputText value="Estado: #{item.idTutoriaUT.estado}"/><br/>
+                                <h:outputText value="Palabras clave: #{item.idTutoriaUT.palabrasClave}"/>
+                            </p:column>
+                            <p:dataTable id="TrabaajosDirigidos" value="#{cControladoraPerfil.unionesUT}" var="item"
+                                         class="table table-striped" rendered="false">
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_tipoProducto}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.tipoProducto}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_nombre}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Fecha de inicio"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Fecha de finalización"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.fechaFinalizacion}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_nombreEstudiante}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.nombreEstudiante}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_tipoOrientacion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.tipoOrientacion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_numpag}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.numpag}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_institucion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.institucion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_programa}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.programa}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_estado}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.estado}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCTutoriaTitle_coautores}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idTutoriaUT.coautores}"/>
+                                </p:column>
+                            </p:dataTable>
+                            <f:facet name="footer">
+                                <h:commandLink title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}">
+                                    <h:outputText value="Excel"/>
+                                    <h:graphicImage value="/resources/images/excel.png" width="30"/>
+                                    <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos dirigidos" />
+                                </h:commandLink>
+                            </f:facet>
+                        </h:dataTable>
+                    </div>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>
+

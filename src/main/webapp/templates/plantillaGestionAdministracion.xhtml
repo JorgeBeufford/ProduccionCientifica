@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <f:event type="preRenderView" listener="#{controladorInicial.verificarAdministracion()}"/>
+        <h:outputStylesheet library="css" name="cssLayout.css"/>
+        <h:outputStylesheet library="css" name="default.css"/> 
+        <h:outputScript library="js" name="jsfcrud.js"/>
+        <script src="https://kit.fontawesome.com/9787306461.js" crossorigin="anonymous"></script>
+        <link rel="icon" type="image/png" href="../../resources/images/ESCUDOPNG.png"/>
+        <title><ui:insert name="pageTitle">Default title</ui:insert></title>
+    </h:head>
+    <h:body>
+        <p:growl id="growl" life="3000" />
+        <h:form>
+            <p:sidebar widgetVar="sidebar1" baseZIndex="10000" class="left-side-panel">
+                <br/>
+                <h:graphicImage value="/resources/images/ESCUDOPNG.png" class="fotoVicerrectoria"/>
+                <br/>
+                <br/>
+                <h3>#{controladorInicial.usuario.nombres}</h3>
+                <br/>
+                <h:outputLink value="/Directorio/faces/forgotSesion.xhtml" dir="RTL">
+                    Cambiar de contraseña
+                    <i class="icono fas fa-key"></i>                    
+                </h:outputLink>               
+                <br/>
+                <h:commandLink actionListener="#{controladorInicial.cerrarSesion()}" value="Cerrar Sesión" action="/Directorio/faces/login?faces-redirect=true" dir="RTL">
+                    <i class="icono fas fa-sign-out-alt"></i>
+                </h:commandLink>
+            </p:sidebar>
+        </h:form>
+        <header>
+            <h:form>
+                <ui:insert name="top"/>
+                <div class="header-nav container logo-nav-container">
+                    <div class="navbar">
+                        <ul class="menu">
+                            <li id="inicio">
+                                <h:outputLink value="/Directorio/faces/index.xhtml">                                    
+                                    <i class="icono fas fa-home"></i>
+                                    INICIO
+                                </h:outputLink>
+                            </li>
+                            <li id="gestion" class="active">
+                                <h:outputLink value="/Directorio/faces/Administracion/inicio.xhtml">
+                                    <i class="icono fas fa-tasks"></i>
+                                    Gestión vicerrectoría
+                                </h:outputLink>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div style="display: inline-flex">
+                            <p:inputText value="#{controladorInicial.textoBusqueda}" placeholder="Buscar en directorio" class="inputForm_busqueda" style="float: left"/>
+                            <p:selectOneMenu id="txtBuscarPor" value="#{controladorInicial.buscarPor}" style="border-radius: 0; min-width: min-content; float: left" >                                    
+                               <f:selectItem itemLabel="Publicaciones" itemValue="PB"/>
+                                <f:selectItem itemLabel="Investigadores" itemValue="IN"/>
+                                <f:selectItem itemLabel="Grupos" itemValue="GI"/>                                
+                                <f:selectItem itemLabel="Proyectos" itemValue="PY"/>                               
+                            </p:selectOneMenu>
+                            <h:commandButton action="#{controladorInicial.buscar()}" value="" class="fas fa-search botonBusqueda"/>
+                        </div>
+                        <div class="navbar" style="display: inline-flex">
+                            <ul class="menu">
+                                <li type="none">                                   
+                                    <a href="javascript:PF('sidebar1').show()" target="_self">
+                                        <i class="icono fas fa-users"></i>
+                                        Vicerrectoría
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+        </header>
+        <div id="center" class="container-center">
+            <div id="bread">
+                <ui:insert name="breadCrumb"/>
+                
+            </div>
+            <div id="left-gestion">
+                <ui:insert name="left"/>
+                <h:form>
+                    <p:panelMenu style="width:auto">
+                        <p:submenu label="Generación de informes">
+                            <p:submenu label="Producción bibliográfica">
+                                <p:menuitem value="Informe por artículos" outcome="/Administracion/Informes/informeArticulo"/>
+                                <p:menuitem value="Informe por libros" outcome="/Administracion/Informes/informeLibro"/>
+                                <p:menuitem value="Informe por capitulos de libros" outcome="/Administracion/Informes/informeCapituloLibro"/>
+                                <p:menuitem value="Informe por producto bibliográfico en general" outcome="/Administracion/Informes/informe"/>
+                            </p:submenu>
+                            <p:menuitem value="Informe por proyectos" outcome="/Administracion/Informes/informeProyecto"/>
+                        </p:submenu>
+                        <p:submenu label="Administracion de grupos de investigación">
+                            <p:menuitem value="Grupos de investigación" outcome="/Administracion/GruposInvestigacion/List"/>
+                            <p:menuitem value="Investigadores" outcome="/Administracion/Investigadores/investigadores"/>
+                        </p:submenu>
+                        <p:submenu label="Programas">
+                            <p:menuitem value="Producción por programas" outcome="/Administracion/Programas/Programas"/>                           
+                        </p:submenu>
+                        <p:submenu label="Líneas de investigación">
+                            <p:submenu label="Jerarquización de conocimiento">
+                                <p:menuitem value="Gran Area de conocimiento"/>
+                                <p:menuitem value="Area de conocimiento"/>
+                                <p:menuitem value="Especialización de conocimiento"/>
+                            </p:submenu>
+                            <p:menuitem value="Línea de investigación" outcome="/Administracion/LineaInvestigacion/lineaInvestigacion"/>
+                        </p:submenu>
+                        <p:submenu label="Solicutudes pendientes" >
+                            <p:menuitem value="Ver solicitudes pendientes" />
+                        </p:submenu>
+                    </p:panelMenu>
+                </h:form>
+            </div>
+            <div id="content" class="left_content">
+                <ui:insert name="content"/>
+            </div>
+        </div>
+        <footer>
+            <ui:insert name="bottom"/>
+            <div class="container-footer">                
+                <a href="https://unicartagena.edu.co/" target="_blank" title="Universidad de Cartagena" style="float: left">
+                    <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
+                </a>
+                <div style="display: block; float: right; margin: 0 auto">                   
+                    <h:outputLink value="/Directorio/faces/index.xhtml">Manual de usuario</h:outputLink><br/>
+                    <h:outputLink value="/Directorio/faces/index.xhtml">Glosario</h:outputLink><br/>
+                    <h:outputLink value="/Directorio/faces/index.xhtml">Acerca de este sitio web</h:outputLink><br/>                  
+                </div>               
+            </div>
+            <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
+                <div class="container-footer">
+                    <p>© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
+                        Conoce nuestros <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank">
+                            Terminos de uso y Politicas de privacidad</h:outputLink>.
+                    </p>
+                </div>
+            </div>
+        </footer> 
+    </h:body>
+</html>

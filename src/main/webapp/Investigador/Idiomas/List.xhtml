@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+        <ui:define name="pageTitle">Idiomas - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="content">
+            <h:form id="CuUsuarioIdiomaListForm">
+                <p:dataTable id="datalist" value="#{cuUsuarioIdiomaController.items}" var="item"
+                             selectionMode="single" selection="#{cuUsuarioIdiomaController.selected}"
+                             paginator="true"
+                             rowKey="#{item.idUI}"
+                             rows="10"
+                             rowsPerPageTemplate="10,20,30,40,50"
+                             >
+                    <f:facet name="header">
+                        Idiomas
+                    </f:facet>
+                    <p:ajax event="rowSelect"   update="createButton deleteButton"/>
+                    <p:ajax event="rowUnselect" update="createButton deleteButton"/>
+                    <p:column>
+                        <f:facet name="header">
+                            <h:outputText value="#{bundle.ListCuUsuarioIdiomaTitle_idIdioma}"/>
+                        </f:facet>
+                        <h:outputText value="#{item.idIdiomaUI.lengua}"/>
+                    </p:column>
+                    <f:facet name="footer">
+                        <p:commandButton id="createButton" icon="ui-icon-plus"   value="Insertar idioma" actionListener="#{cuUsuarioIdiomaController.prepareCreate}" update=":CuUsuarioIdiomaCreateForm" oncomplete="PF('CuUsuarioIdiomaCreateDialog').show()"/>
+                        <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar idioma" actionListener="#{cuUsuarioIdiomaController.destroy}" update=":growl,datalist" disabled="#{empty cuUsuarioIdiomaController.selected}"/>
+                    </f:facet>
+                </p:dataTable>
+            </h:form>
+
+            <ui:include src="Create.xhtml"/>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+            <ui:define name="pageTitle">
+                Informe Proyectos - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+            <ui:define name="content">
+                <h:form>
+                    <p:dataTable id="listaProyectos" value="#{cProyectoController.items}" var="item"                                 
+                                 paginator="true" draggableColumns="true"
+                                 rowKey="#{item.idProyecto}"
+                                 rows="10" class="table table-striped presentacion"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+                        <f:facet name="header">
+                            <p:outputPanel>
+                                <p:outputLabel value="Buscar un proyecto"/>
+                                <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
+                                <p:commandButton id="toggler" type="button" value="Columnas"/>
+                                <p:columnToggler datasource="listaProyectos" trigger="toggler" />
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column sortBy="#{item.titulo}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.titulo}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.tipo}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_tipo}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipo}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fechaInicio}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_fechaInicio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaInicio}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.fechaFinal}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_fechaFinal}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaFinal}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.participacion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_participacion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.participacion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.financiado}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_financiado}"/>
+                            </f:facet>
+                            <p:selectBooleanCheckbox value="#{item.financiado}" disabled="true"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fuenteFinanciacion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_fuenteFinanciacion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fuenteFinanciacion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.participacionInstitucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_participacionInstitucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.participacionInstitucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.institucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.numeroCC}">
+                            <f:facet name="header">
+                                <h:outputText value="Numero de contrato"/>
+                            </f:facet>
+                            <h:outputText value="#{item.numeroCC}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.otraInstitucion}">
+                            <f:facet name="header">
+                                <h:outputText value="Otras intituciones participantes"/>
+                            </f:facet>
+                            <h:outputText value="#{item.otraInstitucion}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.coautores}">
+                            <f:facet name="header">
+                                <h:outputText value="Autor(es)"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="listaProyectos" fileName="Produccion Academica - Proyectos" />
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

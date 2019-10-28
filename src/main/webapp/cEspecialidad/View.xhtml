@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CEspecialidadViewDlg" widgetVar="CEspecialidadViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCEspecialidadTitle}">
+            <h:form id="CEspecialidadViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cEspecialidadController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCEspecialidadLabel_nombre}"/>
+                        <h:outputText value="#{cEspecialidadController.selected.nombre}" title="#{bundle.ViewCEspecialidadTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCEspecialidadLabel_idEspecialidad}"/>
+                        <h:outputText value="#{cEspecialidadController.selected.idEspecialidad}" title="#{bundle.ViewCEspecialidadTitle_idEspecialidad}"/>
+                        <h:outputText value="#{bundle.ViewCEspecialidadLabel_idArea}"/>
+                        <h:outputText value="#{cEspecialidadController.selected.idArea}" title="#{bundle.ViewCEspecialidadTitle_idArea}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CEspecialidadViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

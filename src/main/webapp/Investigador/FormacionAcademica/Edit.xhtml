@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CFormaciónAcademicaEditDlg" widgetVar="CFormaciónAcademicaEditDialog" modal="true" resizable="false" appendTo="@(body)" header="Editar Formación Académica"
+                  style="background-color: white">
+            <h:form id="CFormaciónAcademicaEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cFormacionAcademicaController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_tituloObtenido}" for="tituloObtenido" />
+                        <p:inputTextarea rows="4" cols="30" id="tituloObtenido" value="#{cFormacionAcademicaController.selected.tituloObtenido}" title="#{bundle.EditCFormaciónAcademicaTitle_tituloObtenido}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_tituloObtenido}"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_tipoFormacion}" for="tipoFormacion" />
+                        <p:inputTextarea rows="4" cols="30" id="tipoFormacion" value="#{cFormacionAcademicaController.selected.tipoFormacion}" title="#{bundle.EditCFormaciónAcademicaTitle_tipoFormacion}" />
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_institucion}" for="institucion" />
+                        <p:inputText id="institucion" value="#{cFormacionAcademicaController.selected.institucion}" title="#{bundle.EditCFormaciónAcademicaTitle_institucion}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_institucion}"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_pais}" for="pais" />
+                        <p:inputText id="pais" value="#{cFormacionAcademicaController.selected.pais}" title="#{bundle.EditCFormaciónAcademicaTitle_pais}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_pais}"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_provincia}" for="provincia" />
+                        <p:inputText id="provincia" value="#{cFormacionAcademicaController.selected.provincia}" title="#{bundle.EditCFormaciónAcademicaTitle_provincia}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_provincia}"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_ciudad}" for="ciudad" />
+                        <p:inputText id="ciudad" value="#{cFormacionAcademicaController.selected.ciudad}" title="#{bundle.EditCFormaciónAcademicaTitle_ciudad}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_ciudad}"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_fechaInicio}" for="fechaInicio" />
+                        <p:calendar id="fechaInicio" pattern="MM/dd/yyyy" value="#{cFormacionAcademicaController.selected.fechaInicio}" title="#{bundle.EditCFormaciónAcademicaTitle_fechaInicio}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_fechaInicio}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_fechaFinal}" for="fechaFinal" />
+                        <p:calendar id="fechaFinal" pattern="MM/dd/yyyy" value="#{cFormacionAcademicaController.selected.fechaFinal}" title="#{bundle.EditCFormaciónAcademicaTitle_fechaFinal}" required="true" requiredMessage="#{bundle.EditCFormaciónAcademicaRequiredMessage_fechaFinal}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCFormaciónAcademicaLabel_tesis}" for="tesis" />
+                        <p:inputTextarea rows="4" cols="30" id="tesis" value="#{cFormacionAcademicaController.selected.tesis}" title="#{bundle.EditCFormaciónAcademicaTitle_tesis}" />
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cFormacionAcademicaController.update}" value="#{bundle.Save}" update="display,:CFormaciónAcademicaListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CFormaciónAcademicaEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CFormaciónAcademicaEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

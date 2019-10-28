@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CPublicacionBibliograficaViewDlg" widgetVar="CPublicacionBibliograficaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCPublicacionBibliograficaTitle}">
+            <h:form id="CPublicacionBibliograficaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cPublicacionBibliograficaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_tipo}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.tipo}" title="#{bundle.ViewCPublicacionBibliograficaTitle_tipo}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_titulo}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.titulo}" title="#{bundle.ViewCPublicacionBibliograficaTitle_titulo}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_publicacionTipo}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.publicacionTipo}" title="#{bundle.ViewCPublicacionBibliograficaTitle_publicacionTipo}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_paginaInicial}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.paginaInicial}" title="#{bundle.ViewCPublicacionBibliograficaTitle_paginaInicial}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_paginalFinal}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.paginalFinal}" title="#{bundle.ViewCPublicacionBibliograficaTitle_paginalFinal}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_idioma}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.idioma}" title="#{bundle.ViewCPublicacionBibliograficaTitle_idioma}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_anio}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.anio}" title="#{bundle.ViewCPublicacionBibliograficaTitle_anio}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_medioDivulgacion}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.medioDivulgacion}" title="#{bundle.ViewCPublicacionBibliograficaTitle_medioDivulgacion}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_medioPublicacion}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.medioPublicacion}" title="#{bundle.ViewCPublicacionBibliograficaTitle_medioPublicacion}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_nombreDivulgador}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.nombreDivulgador}" title="#{bundle.ViewCPublicacionBibliograficaTitle_nombreDivulgador}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_codigoDivulgador}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.codigoDivulgador}" title="#{bundle.ViewCPublicacionBibliograficaTitle_codigoDivulgador}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_pais}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.pais}" title="#{bundle.ViewCPublicacionBibliograficaTitle_pais}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_volumen}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.volumen}" title="#{bundle.ViewCPublicacionBibliograficaTitle_volumen}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_serie}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.serie}" title="#{bundle.ViewCPublicacionBibliograficaTitle_serie}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_edicion}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.edicion}" title="#{bundle.ViewCPublicacionBibliograficaTitle_edicion}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_link}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.link}" title="#{bundle.ViewCPublicacionBibliograficaTitle_link}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_resumen}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.resumen}" title="#{bundle.ViewCPublicacionBibliograficaTitle_resumen}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_palabrasClave}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.palabrasClave}" title="#{bundle.ViewCPublicacionBibliograficaTitle_palabrasClave}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_doi}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.doi}" title="#{bundle.ViewCPublicacionBibliograficaTitle_doi}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_coautores}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.coautores}" title="#{bundle.ViewCPublicacionBibliograficaTitle_coautores}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_facultad}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.facultad}" title="#{bundle.ViewCPublicacionBibliograficaTitle_facultad}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_idPublicacion}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.idPublicacion}" title="#{bundle.ViewCPublicacionBibliograficaTitle_idPublicacion}"/>
+                        <h:outputText value="#{bundle.ViewCPublicacionBibliograficaLabel_libroPerteneciente}"/>
+                        <h:outputText value="#{cPublicacionBibliograficaController.selected.libroPerteneciente}" title="#{bundle.ViewCPublicacionBibliograficaTitle_libroPerteneciente}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CPublicacionBibliograficaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

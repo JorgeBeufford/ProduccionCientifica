@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+            <ui:define name="pageTitle">
+                Orientaciones - Directorio Investigativo Institucional de la Universidad de Cartagena
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="CTutoriaListForm">
+                    <p:dataTable id="datalist" value="#{cControladoraDirigidos.tutorias}" var="item"
+                                 selectionMode="single" selection="#{cControladoraDirigidos.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.idTutoria}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+
+                        <p:ajax event="rowSelect"   update="editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="editButton deleteButton"/>
+
+                        <f:facet name="header">
+                            <h:outputText value="Trabajos dirigidos/Tutorías"/>
+                        </f:facet>
+
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Trabajos dirigidos/Tutorías"/>
+                            </f:facet>                            
+                            <h:outputText value="#{item.nombre}"/><br/>
+                            <h:outputText value="Tipo de producto; #{item.tipoProducto}"/><br/>
+                            <h:outputText value="Tipo de orientación: #{item.tipoOrientacion}"/><br/>
+                            <h:outputText value="Estudiante: #{item.nombreEstudiante}"/><br/>
+                            <h:outputText value="Paginas: #{item.numpag}"/><br/>
+                            <h:outputText value="#{item.fechaInicio}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                            <a> - </a>
+                            <h:outputText value="#{item.fechaFinalizacion}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText><br/> 
+                            <h:outputText value="#{item.institucion}"/>
+                            <h:outputText value=", programa de #{item.programa}"/><br/>
+                            <h:outputText value="Estado: #{item.estado}"/><br/>
+                            <h:outputText value="Palabras clave: #{item.palabrasClave}"/>
+                        </p:column>
+                        <f:facet name="footer">                               
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar" update=":CTutoriaEditForm" disabled="#{empty cControladoraDirigidos.selected}" oncomplete="location.reload();"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{cControladoraDirigidos.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraDirigidos.selected}"/>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>
+                <h:form id="CTutoriaCreateForm" rendered="#{cControladoraDirigidos.renderCreate}">
+                    <h:panelGroup>
+                        <h2 style="text-align: center">Nuevo trabajo dirigido/tutoría</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación ingrese los datos del trabajo o tutoría dirigido. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Guardar".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" width="100%" cellspacing="5">                            
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoProducto}" for="tipoProducto" />
+                            <p:selectOneMenu id="tipoProducto" value="#{cControladoraDirigidos.tutoria.tipoProducto}" title="#{bundle.CreateCTutoriaTitle_tipoProducto}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoProducto}" class="inputForm">
+                                <f:selectItem itemLabel="Tesis de doctorado" itemValue="Tesis de doctorado"/>
+                                <f:selectItem itemLabel="Trabajo de grado de maestría o especialidad clínica" itemValue="Trabajo de grado de maestría o especialidad clínica"/>
+                                <f:selectItem itemLabel="Trabajo de grado de pregrado" itemValue="Trabajo de grado de pregrado"/>
+                                <f:selectItem itemLabel="Monografía de conclusión de curso de perfeccionamiento / especialización" itemValue="Monografía de conclusión de curso de perfeccionamiento / especialización"/>
+                                <f:selectItem itemLabel="Iniciación científica" itemValue="Iniciación científica"/>
+                                <f:selectItem itemLabel="Trabajos dirigidos / Tutorías de otro tipo" itemValue="Trabajos dirigidos / Tutorías de otro tipo"/>                                
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombre}" for="nombre" />
+                            <p:inputTextarea rows="4" cols="30" id="nombre" value="#{cControladoraDirigidos.tutoria.nombre}" title="#{bundle.CreateCTutoriaTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaInicio}" for="fechaInicio" />
+                            <p:calendar id="fechaInicio" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaInicio}" title="#{bundle.EditCTutoriaTitle_fechaInicio}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaInicio}" showOn="button" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaFinalizacion}" for="fechaFinalizacion" />
+                            <p:calendar id="fechaFinalizacion" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaFinalizacion}" title="#{bundle.EditCTutoriaTitle_fechaFinalizacion}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaFinalizacion}" showOn="button" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombreEstudiante}" for="nombreEstudiante" />
+                            <p:inputTextarea rows="4" cols="30" id="nombreEstudiante" value="#{cControladoraDirigidos.tutoria.nombreEstudiante}" title="#{bundle.CreateCTutoriaTitle_nombreEstudiante}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombreEstudiante}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoOrientacion}" for="tipoOrientacion" />
+                            <p:selectOneMenu id="tipoOrientacion" value="#{cControladoraDirigidos.tutoria.tipoOrientacion}" title="#{bundle.CreateCTutoriaTitle_tipoOrientacion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoOrientacion}" class="inputForm">
+                                <f:selectItem itemLabel="Tutor/director principal" itemValue="Tutor/director principal"/>
+                                <f:selectItem itemLabel="Cotutor/codirector" itemValue="Cotutor/codirector"/>
+                                <f:selectItem itemLabel="Asesor de orientación" itemValue="Asesor de orientación"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_numpag}" for="numpag" />
+                            <p:inputText id="numpag" value="#{cControladoraDirigidos.tutoria.numpag}" title="#{bundle.CreateCTutoriaTitle_numpag}" class="inputForm" style="width: 50px"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_institucion}" for="institucion" />
+                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cControladoraDirigidos.tutoria.institucion}" title="#{bundle.CreateCTutoriaTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_programa}" for="programa" />
+                            <p:inputTextarea rows="4" cols="30" id="programa" value="#{cControladoraDirigidos.tutoria.programa}" title="#{bundle.CreateCTutoriaTitle_programa}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_programa}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_estado}" for="estado" />
+                            <p:selectOneMenu id="estado" value="#{cControladoraDirigidos.tutoria.estado}" title="#{bundle.CreateCTutoriaTitle_estado}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_estado}" class="inputForm">
+                                <f:selectItem itemLabel="Aprobada" itemValue="Aprobada"/>
+                                <f:selectItem itemLabel="Distinción meritoria" itemValue="Distinción meritoria"/>
+                                <f:selectItem itemLabel="Distinción laureada" itemValue="Distinción laureada"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" width="100%" cellspacing="5">                                                        
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_palabrasClave}" for="palabrasClave" />
+                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.tutoria.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_resumen}" for="resumen" />
+                            <p:inputTextarea rows="10" cols="30" id="resumen" value="#{cControladoraDirigidos.tutoria.resumen}" title="#{bundle.CreateCTutoriaTitle_resumen}" class="inputForm"/>
+                            <p:outputLabel value="Directores y co-directores" for="txtCoautores" />
+                            <p:autoComplete id="txtCoautores" value="#{cControladoraDirigidos.coautores}" completeMethod="#{cControladoraDirigidos.completeCoautor}" multiple="true" class="inputForm"
+                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
+                                            minQueryLength="3">
+                                <h:outputText value="#{coautor.displayName}"/>
+                            </p:autoComplete>
+                            <h:panelGrid cellspacing="5">
+                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:selectOneMenu id="txtGranArea" value="#{cControladoraDirigidos.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                    <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
+                                    <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                    <p:ajax update="txtArea txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtArea" value="#{cControladoraDirigidos.area}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
+                                    <f:selectItems value="#{cControladoraDirigidos.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <p:ajax update="txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraDirigidos.especilidad}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
+                                    <f:selectItems value="#{cControladoraDirigidos.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{cControladoraDirigidos.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:autoComplete id="txtEspecialidades" value="#{cControladoraDirigidos.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                                            itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
+                            </p:autoComplete>
+                        </h:panelGrid>                        
+                    </h:panelGroup>
+                    <hr/>
+                    <br/>
+                    <p:commandButton actionListener="#{cControladoraDirigidos.crear()}" value="Guardar" update="CTutoriaCreateForm,:CTutoriaListForm:datalist,:growl"/>
+                    <p:commandButton value="Cancelar" type="reset" />
+                </h:form>
+                <h:form id="CTutoriaEditForm" rendered="#{cControladoraDirigidos.renderEdit}">
+                    <h:panelGroup>
+                        <h2 style="text-align: center">Edición trabajo dirigido/tutoría</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" width="100%">                            
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoProducto}" for="tipoProducto" />
+                            <p:selectOneMenu id="tipoProducto" value="#{cControladoraDirigidos.tutoria.tipoProducto}" title="#{bundle.CreateCTutoriaTitle_tipoProducto}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoProducto}" class="inputForm">
+                                <f:selectItem itemLabel="Tesis de doctorado" itemValue="Tesis de doctorado"/>
+                                <f:selectItem itemLabel="Trabajo de grado de maestría o especialidad clínica" itemValue="Trabajo de grado de maestría o especialidad clínica"/>
+                                <f:selectItem itemLabel="Trabajo de grado de pregrado" itemValue="Trabajo de grado de pregrado"/>
+                                <f:selectItem itemLabel="Monografía de conclusión de curso de perfeccionamiento / especialización" itemValue="Monografía de conclusión de curso de perfeccionamiento / especialización"/>
+                                <f:selectItem itemLabel="Iniciación científica" itemValue="Iniciación científica"/>
+                                <f:selectItem itemLabel="Trabajos dirigidos / Tutorías de otro tipo" itemValue="Trabajos dirigidos / Tutorías de otro tipo"/>                                
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombre}" for="nombre" />
+                            <p:inputTextarea rows="4" cols="30" id="nombre" value="#{cControladoraDirigidos.tutoria.nombre}" title="#{bundle.CreateCTutoriaTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaInicio}" for="fechaInicio" />
+                            <p:calendar id="fechaInicio" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaInicio}" title="#{bundle.EditCTutoriaTitle_fechaInicio}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaInicio}" showOn="button" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaFinalizacion}" for="fechaFinalizacion" />
+                            <p:calendar id="fechaFinalizacion" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaFinalizacion}" title="#{bundle.EditCTutoriaTitle_fechaFinalizacion}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaFinalizacion}" showOn="button" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombreEstudiante}" for="nombreEstudiante" />
+                            <p:inputTextarea rows="4" cols="30" id="nombreEstudiante" value="#{cControladoraDirigidos.tutoria.nombreEstudiante}" title="#{bundle.CreateCTutoriaTitle_nombreEstudiante}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombreEstudiante}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoOrientacion}" for="tipoOrientacion" />
+                            <p:selectOneMenu id="tipoOrientacion" value="#{cControladoraDirigidos.tutoria.tipoOrientacion}" title="#{bundle.CreateCTutoriaTitle_tipoOrientacion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoOrientacion}" class="inputForm">
+                                <f:selectItem itemLabel="Tutor/director principal" itemValue="Tutor/director principal"/>
+                                <f:selectItem itemLabel="Cotutor/codirector" itemValue="Cotutor/codirector"/>
+                                <f:selectItem itemLabel="Asesor de orientación" itemValue="Asesor de orientación"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_numpag}" for="numpag" />
+                            <p:inputText id="numpag" value="#{cControladoraDirigidos.tutoria.numpag}" title="#{bundle.CreateCTutoriaTitle_numpag}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_institucion}" for="institucion" />
+                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cControladoraDirigidos.tutoria.institucion}" title="#{bundle.CreateCTutoriaTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_programa}" for="programa" />
+                            <p:inputTextarea rows="4" cols="30" id="programa" value="#{cControladoraDirigidos.tutoria.programa}" title="#{bundle.CreateCTutoriaTitle_programa}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_programa}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_estado}" for="estado" />
+                            <p:selectOneMenu id="estado" value="#{cControladoraDirigidos.tutoria.estado}" title="#{bundle.CreateCTutoriaTitle_estado}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_estado}" class="inputForm">
+                                <f:selectItem itemLabel="Aprobada" itemValue="Aprobada"/>
+                                <f:selectItem itemLabel="Distinción meritoria" itemValue="Distinción meritoria"/>
+                                <f:selectItem itemLabel="Distinción laureada" itemValue="Distinción laureada"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" width="100%">
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_palabrasClave}" for="palabrasClave" />
+                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.tutoria.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_resumen}" for="resumen" />
+                            <p:inputTextarea rows="10" cols="30" id="resumen" value="#{cControladoraDirigidos.tutoria.resumen}" title="#{bundle.CreateCTutoriaTitle_resumen}" class="inputForm"/>
+                        </h:panelGrid>                        
+                    </h:panelGroup>
+                    <p:commandButton actionListener="#{cControladoraDirigidos.editar()}" value="Actualizar" update="CTutoriaEditForm,:CTutoriaListForm:datalist,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton value="Cancelar" type="reset" actionListener="#{cControladoraDirigidos.setRenderEdit(false)}" update="CTutoriaCreateForm" onclick="location.reload();"/>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

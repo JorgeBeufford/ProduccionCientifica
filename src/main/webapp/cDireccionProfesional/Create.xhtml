@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CDireccionProfesionalCreateDlg" widgetVar="CDireccionProfesionalCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCDireccionProfesionalTitle}">
+            <h:form id="CDireccionProfesionalCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cDireccionProfesionalController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_institucion}" for="institucion" />
+                        <p:inputText id="institucion" value="#{cDireccionProfesionalController.selected.institucion}" title="#{bundle.CreateCDireccionProfesionalTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCDireccionProfesionalRequiredMessage_institucion}"/>
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_direccion}" for="direccion" />
+                        <p:inputTextarea rows="4" cols="30" id="direccion" value="#{cDireccionProfesionalController.selected.direccion}" title="#{bundle.CreateCDireccionProfesionalTitle_direccion}" />
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_provincia}" for="provincia" />
+                        <p:inputText id="provincia" value="#{cDireccionProfesionalController.selected.provincia}" title="#{bundle.CreateCDireccionProfesionalTitle_provincia}" required="true" requiredMessage="#{bundle.CreateCDireccionProfesionalRequiredMessage_provincia}"/>
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_ciudad}" for="ciudad" />
+                        <p:inputText id="ciudad" value="#{cDireccionProfesionalController.selected.ciudad}" title="#{bundle.CreateCDireccionProfesionalTitle_ciudad}" required="true" requiredMessage="#{bundle.CreateCDireccionProfesionalRequiredMessage_ciudad}"/>
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_idUsuario}" for="idUsuario" />
+                        <p:inputText id="idUsuario" value="#{cDireccionProfesionalController.selected.idUsuario}" title="#{bundle.CreateCDireccionProfesionalTitle_idUsuario}" required="true" requiredMessage="#{bundle.CreateCDireccionProfesionalRequiredMessage_idUsuario}"/>
+                        <p:outputLabel value="#{bundle.CreateCDireccionProfesionalLabel_CUsuario}" for="CUsuario" />
+                        <p:selectOneMenu id="CUsuario" value="#{cDireccionProfesionalController.selected.CUsuario}" required="true" requiredMessage="#{bundle.EditCDireccionProfesionalRequiredMessage_CUsuario}">
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="CUsuarioItem"
+                                           itemValue="#{CUsuarioItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cDireccionProfesionalController.create}" value="#{bundle.Save}" update="display,:CDireccionProfesionalListForm:datalist,:growl" oncomplete="handleSubmit(args,'CDireccionProfesionalCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CDireccionProfesionalCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

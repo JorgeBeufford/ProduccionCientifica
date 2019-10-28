@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CContenidoViewDlg" widgetVar="CContenidoViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCContenidoTitle}"
+                  style="background-color: white">
+            <h:form id="CContenidoViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cContenidoController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_tipoProducto}"/>
+                        <h:outputText value="#{cContenidoController.selected.tipoProducto}" title="#{bundle.ViewCContenidoTitle_tipoProducto}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_nombre}"/>
+                        <h:outputText value="#{cContenidoController.selected.nombre}" title="#{bundle.ViewCContenidoTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_ambito}"/>
+                        <h:outputText value="#{cContenidoController.selected.ambito}" title="#{bundle.ViewCContenidoTitle_ambito}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_fecha}"/>
+                        <h:outputText value="#{cContenidoController.selected.fecha}" title="#{bundle.ViewCContenidoTitle_fecha}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_medio}"/>
+                        <h:outputText value="#{cContenidoController.selected.medio}" title="#{bundle.ViewCContenidoTitle_medio}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_institucion}"/>
+                        <h:outputText value="#{cContenidoController.selected.institucion}" title="#{bundle.ViewCContenidoTitle_institucion}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_lugar}"/>
+                        <h:outputText value="#{cContenidoController.selected.lugar}" title="#{bundle.ViewCContenidoTitle_lugar}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_link}"/>
+                        <h:outputText value="#{cContenidoController.selected.link}" title="#{bundle.ViewCContenidoTitle_link}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_duracion}"/>
+                        <h:outputText value="#{cContenidoController.selected.duracion}" title="#{bundle.ViewCContenidoTitle_duracion}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_entidadEmisora}"/>
+                        <h:outputText value="#{cContenidoController.selected.entidadEmisora}" title="#{bundle.ViewCContenidoTitle_entidadEmisora}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_palabrasClave}"/>
+                        <h:outputText value="#{cContenidoController.selected.palabrasClave}" title="#{bundle.ViewCContenidoTitle_palabrasClave}"/>
+                        <h:outputText value="#{bundle.ViewCContenidoLabel_doiId}"/>
+                        <h:outputText value="#{cContenidoController.selected.doiId}" title="#{bundle.ViewCContenidoTitle_doiId}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CContenidoViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

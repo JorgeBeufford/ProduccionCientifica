@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+            <ui:define name="pageTitle">
+                Datos Personales  - Directorio Investigativo Institucional de la Universidad de Cartagena
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="IdentificacionViewForm" rendered="#{cControladoraIdentificacion.renderCreate}">
+                    <h2 style="text-align: center">Datos Personales</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <p align="justify">
+                            Aquí están registrados sus datos personales. Si desea editarlos, haga clic en Editar.                            
+                        </p>                        
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_nombres}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.nombres}" title="#{bundle.ViewCUsuarioTitle_nombres}"/>
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_apellidos}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.apellidos}" title="#{bundle.ViewCUsuarioTitle_apellidos}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.tipoDocumento}" title="#{bundle.ViewCUsuarioTitle_tipoDocumento}"/>                            <h:outputText value="#{cControladoraIdentificacion.usuario.codigo}" title="#{bundle.ViewCUsuarioTitle_codigo}"/>
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_foto}"/>
+                            <h:graphicImage value="#{cControladoraIdentificacion.foto()}" class="foto-perfil"/>
+                            <h:outputText value="Correo institucional:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.correoInstitucional}" title="#{bundle.ViewCUsuarioTitle_correoInstitucional}"/>
+                            <h:outputText value="Nombre en citaciones:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.nombreCitaciones}" title="#{bundle.ViewCUsuarioTitle_nombreCitaciones}"/>
+                            <h:outputText value="Pais de nacimiento:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.paisNacimiento}" title="#{bundle.ViewCUsuarioTitle_paisNacimiento}"/>
+                            <h:outputText value="Provincia:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.provinciaNacimiento}" title="#{bundle.ViewCUsuarioTitle_provinciaNacimiento}"/>
+                            <h:outputText value="Ciudad:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.ViewCUsuarioTitle_ciudadNacimiento}"/>
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_fechaNacimiento}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.fechaNacimiento}" title="#{bundle.ViewCUsuarioTitle_fechaNacimiento}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>                            
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_cvLAC}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.cvLAC}" title="#{bundle.ViewCUsuarioTitle_cvLAC}"/>
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_authorIDSCOPUS}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.authorIDSCOPUS}" title="#{bundle.ViewCUsuarioTitle_authorIDSCOPUS}"/>
+                            <h:outputText value="#{bundle.ViewCUsuarioLabel_codigoORCID}"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.codigoORCID}" title="#{bundle.ViewCUsuarioTitle_codigoORCID}"/>                            
+                            <h:outputText value="Programa:"/>
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.programa}" title="#{bundle.ViewCUsuarioTitle_programa}"/>                            
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    <br/>
+                    <p:commandButton id="editButton" icon="ui-icon-pencil" value="Editar datos básicos" update=":IdentificacionEditForm" actionListener="#{cControladoraIdentificacion.setRenderEdit(true)}" oncomplete="location.reload();"/>
+                </h:form>
+                <h:form id="IdentificacionEditForm" enctype="multipart/form-data" rendered="#{cControladoraIdentificacion.renderEdit}">
+                    <h2 style="text-align: center">Datos Personales</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <p align="justify">
+                            A continuación podrá modificar los datos básicos de su currículo.
+                        </p>
+                    </p:outputPanel>
+                    <h:panelGrid columns="2" cellspacing="5" >
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_nombres}" for="nombres" />
+                        <p:inputText id="nombres" value="#{cControladoraIdentificacion.usuario.nombres}" title="#{bundle.EditCUsuarioTitle_nombres}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_nombres}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_apellidos}" for="apellidos" />
+                        <p:inputText id="apellidos" value="#{cControladoraIdentificacion.usuario.apellidos}" title="#{bundle.EditCUsuarioTitle_apellidos}" class="inputForm"/>                        
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_foto}" for="fileFoto" />
+                        <p:fileUpload id="fileFoto" style="height: 25px; font-size: 17.6px;" 
+                                      value="#{cControladoraIdentificacion.file}" mode="simple" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_correoInstitucional}" for="correoInstitucional" />
+                        <p:inputText id="correoInstitucional" value="#{cControladoraIdentificacion.usuario.correoInstitucional}" title="#{bundle.EditCUsuarioTitle_correoInstitucional}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_correoInstitucional}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_nombreCitaciones}" for="nombreCitaciones" />
+                        <p:inputText id="nombreCitaciones" value="#{cControladoraIdentificacion.usuario.nombreCitaciones}" title="#{bundle.EditCUsuarioTitle_nombreCitaciones}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_nombreCitaciones}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_tipoDocumento}" for="txtTipoDoc" />
+                        <p:selectOneMenu id="txtTipoDoc" requiredMessage="Campo requerido" required="true" value="#{cControladoraIdentificacion.usuario.tipoDocumento}" class="inputForm">
+                            <f:selectItem itemValue="Cedula de Ciudadania" itemLabel="Cedula de Ciudadania"/>
+                            <f:selectItem itemValue="Tarjeta de Identidad" itemLabel="Tarjeta de Identidad"/>
+                            <f:selectItem itemValue="Cedula de Extranjería" itemLabel="Cedula de Extranjería"/>
+                            <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte"/>
+                        </p:selectOneMenu> 
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_paisNacimiento}" for="paisNacimiento" />
+                        <p:inputText id="paisNacimiento" value="#{cControladoraIdentificacion.usuario.paisNacimiento}" title="#{bundle.EditCUsuarioTitle_paisNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_paisNacimiento}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_provinciaNacimiento}" for="provinciaNacimiento" />
+                        <p:inputText id="provinciaNacimiento" value="#{cControladoraIdentificacion.usuario.provinciaNacimiento}" title="#{bundle.EditCUsuarioTitle_provinciaNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_provinciaNacimiento}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_ciudadNacimiento}" for="ciudadNacimiento" />
+                        <p:inputText id="ciudadNacimiento" value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.EditCUsuarioTitle_ciudadNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_ciudadNacimiento}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_fechaNacimiento}" for="fechaNacimiento" />
+                        <p:calendar id="fechaNacimiento" pattern="MM/dd/yyyy" value="#{cControladoraIdentificacion.usuario.fechaNacimiento}" title="#{bundle.EditCUsuarioTitle_fechaNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_fechaNacimiento}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_sexo}" for="txtSexo" />
+                        <p:selectOneMenu id="txtSexo" value="#{cControladoraIdentificacion.usuario.sexo}" class="inputForm">
+                            <f:selectItem itemValue="Hombre" itemLabel="Hombre"/>
+                            <f:selectItem itemValue="Mujer" itemLabel="Mujer"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_cvLAC}" for="cvLAC" />
+                        <p:inputText id="cvLAC" value="#{cControladoraIdentificacion.usuario.cvLAC}" title="#{bundle.EditCUsuarioTitle_cvLAC}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_authorIDSCOPUS}" for="authorIDSCOPUS" />
+                        <p:inputText id="authorIDSCOPUS" value="#{cControladoraIdentificacion.usuario.authorIDSCOPUS}" title="#{bundle.EditCUsuarioTitle_authorIDSCOPUS}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_codigoORCID}" for="codigoORCID" />
+                        <p:inputText id="codigoORCID" value="#{cControladoraIdentificacion.usuario.codigoORCID}" title="#{bundle.EditCUsuarioTitle_codigoORCID}" class="inputForm"/>                        
+                        <p:outputLabel value="Programa" for="txtPrograma" />
+                        <p:selectOneMenu id="txtPrograma" requiredMessage="Campo requerido" required="true" value="#{cControladoraIdentificacion.usuario.programa}" class="inputForm">
+                            <f:selectItems value="#{cProgramaController.itemsAvailableSelectMany}" 
+                                           var="programa"
+                                           itemLabel="#{programa.nombre}"
+                                           itemValue="#{programa.nombre}"/>
+                        </p:selectOneMenu>
+                    </h:panelGrid>
+                    <p:commandButton actionListener="#{cControladoraIdentificacion.editarUsuario()}" value="Actualizar perfil" update=":IdentificacionViewForm,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton value="Cancelar" actionListener="#{cControladoraIdentificacion.setRenderEdit(false)}" update=":IdentificacionViewForm" onclick="location.reload();"/>
+                </h:form>
+                <br/>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

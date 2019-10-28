@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CTutoriaViewDlg" widgetVar="CTutoriaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCTutoriaTitle}">
+            <h:form id="CTutoriaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cTutoriaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_idTutoria}"/>
+                        <h:outputText value="#{cTutoriaController.selected.idTutoria}" title="#{bundle.ViewCTutoriaTitle_idTutoria}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_tipoProducto}"/>
+                        <h:outputText value="#{cTutoriaController.selected.tipoProducto}" title="#{bundle.ViewCTutoriaTitle_tipoProducto}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_nombre}"/>
+                        <h:outputText value="#{cTutoriaController.selected.nombre}" title="#{bundle.ViewCTutoriaTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_fechaInicio}"/>
+                        <h:outputText value="#{cTutoriaController.selected.fechaInicio}" title="#{bundle.ViewCTutoriaTitle_fechaInicio}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_fechaFinalizacion}"/>
+                        <h:outputText value="#{cTutoriaController.selected.fechaFinalizacion}" title="#{bundle.ViewCTutoriaTitle_fechaFinalizacion}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_nombreEstudiante}"/>
+                        <h:outputText value="#{cTutoriaController.selected.nombreEstudiante}" title="#{bundle.ViewCTutoriaTitle_nombreEstudiante}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_tipoOrientacion}"/>
+                        <h:outputText value="#{cTutoriaController.selected.tipoOrientacion}" title="#{bundle.ViewCTutoriaTitle_tipoOrientacion}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_numpag}"/>
+                        <h:outputText value="#{cTutoriaController.selected.numpag}" title="#{bundle.ViewCTutoriaTitle_numpag}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_institucion}"/>
+                        <h:outputText value="#{cTutoriaController.selected.institucion}" title="#{bundle.ViewCTutoriaTitle_institucion}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_programa}"/>
+                        <h:outputText value="#{cTutoriaController.selected.programa}" title="#{bundle.ViewCTutoriaTitle_programa}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_estado}"/>
+                        <h:outputText value="#{cTutoriaController.selected.estado}" title="#{bundle.ViewCTutoriaTitle_estado}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_coautores}"/>
+                        <h:outputText value="#{cTutoriaController.selected.coautores}" title="#{bundle.ViewCTutoriaTitle_coautores}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_palabrasClave}"/>
+                        <h:outputText value="#{cTutoriaController.selected.palabrasClave}" title="#{bundle.ViewCTutoriaTitle_palabrasClave}"/>
+                        <h:outputText value="#{bundle.ViewCTutoriaLabel_resumen}"/>
+                        <h:outputText value="#{cTutoriaController.selected.resumen}" title="#{bundle.ViewCTutoriaTitle_resumen}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CTutoriaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

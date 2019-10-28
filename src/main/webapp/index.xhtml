@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+    </h:head>
+    <h:body>
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="content">
+                <center>
+                    <div style="display: flex; margin: 90px 10px 20px 10px; width: 95%;"> 
+                        <h:graphicImage value="/resources/images/images/bienvenidos.png" style="width: 70%; margin-right: 35px"/>
+                        <p:outputPanel style="text-align: justify; font-size: 17.5px">
+                            El Directorio Investigativo Institucional de la Universidad de Cartagena brinda información cuantitativa sobre los investigadores en activo en la universidad.                                                
+                            Tiene como objetivos principales incrementar la visibilidad y el impacto en un contexto digital de procesos resultados de investigación, dar a conocer nuestros investigadores, grupos de investigación y facilitar el acceso de información sobre la producción científica. 
+                        </p:outputPanel>
+                    </div>
+                </center>
+                <h:dataTable value="#{controladorInicial.facultades}" var="facultad" width="100%" class="presentacion">
+                    <h:column>
+                        <h1>#{facultad.nombre}</h1>
+                        <h:dataTable value="#{controladorInicial.conseguirGrupo(facultad)}" var="grupo">
+                            <h:column>
+                                <h:link outcome="#{controladorInicial.direccionarGrupos(grupo)}" class="presentacion">
+                                    <li>#{grupo.nombre}</li>
+                                </h:link>
+                            </h:column>
+                        </h:dataTable>
+                        <hr style="border-color: #ffdd57;"/>
+                    </h:column>
+                </h:dataTable>
+                <!--<br />
+                <h:link outcome="/cArea/List" value="Show All CArea Items"/>
+                <br />
+                <h:link outcome="/cContenido/List" value="Show All CContenido Items"/>
+                <br />
+                <h:link outcome="/cEspecialidad/List" value="Show All CEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cEventoCientifico/List" value="Show All CEventoCientifico Items"/>
+                <br />
+                <h:link outcome="/cFacultad/List" value="Show All CFacultad Items"/>
+                <br />
+                <h:link outcome="/cGranArea/List" value="Show All CGranArea Items"/>
+                <br />
+                <h:link outcome="/cGrupoDeInvestigacion/List" value="Show All CGrupoDeInvestigacion Items"/>
+                <br />
+                <h:link outcome="/cProducto/List" value="Show All CProducto Items"/>
+                <br />
+                <h:link outcome="/cProyecto/List" value="Show All CProyecto Items"/>
+                <br />
+                <h:link outcome="/cPrograma/List" value="Show All Programas Items"/>
+                <br />
+                <h:link outcome="/cuContenidoEspecialidad/List" value="Show All CuContenidoEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cuProyectoEspecialidad/List" value="Show All CuProyectoEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cuPublicacionEspecialidad/List" value="Show All CuPublicacionEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cuUsuarioEspecialidad/List" value="Show All CuUsuarioEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cuUsuarioGi/List" value="Show All CuUsuarioGi Items"/>
+                <br />
+                <h:link outcome="/cuUsuarioProyecto/List" value="Show All CuUsuarioProyecto Items"/>
+                <br />
+                <h:link outcome="/cuUsuarioPublicacion/List" value="Show All CuUsuarioPublicacion Items"/>
+                <br />
+                <h:link outcome="/cUsuario/List" value="Show All CUsuario Items"/>
+                <br />
+                <h:link outcome="/cPublicacionBibliografica/List" value="Show All CPublicacionBibliografica Items"/>
+                <br />
+                <h:link outcome="/cuGrupoLinea/List" value="Show All CuGrupoLinea Items"/>                
+                <br />
+                <h:link outcome="/cPrograma/List" value="Show All CPrograma Items"/>
+                <br />
+                <h:link outcome="/cTutoria/List" value="Show All CTutoria Items"/>
+                <br />
+                <h:link outcome="/cuTutoriaEspecialidad/List" value="Show All CuTutoriaEspecialidad Items"/>
+                <br />
+                <h:link outcome="/cuUsuarioTutoria/List" value="Show All CuUsuarioTutoria Items"/>
+                <br />-->
+            </ui:define> 
+        </ui:composition>        
+    </h:body>
+</html>
+

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CSesionEditDlg" widgetVar="CSesionEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCSesionTitle}">
+            <h:form id="CSesionEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cSesionController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_codigo}" for="codigo" />
+                        <p:inputText id="codigo" value="#{cSesionController.selected.codigo}" title="#{bundle.EditCSesionTitle_codigo}" required="true" requiredMessage="#{bundle.EditCSesionRequiredMessage_codigo}"/>
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_correo}" for="correo" />
+                        <p:inputText id="correo" value="#{cSesionController.selected.correo}" title="#{bundle.EditCSesionTitle_correo}" required="true" requiredMessage="#{bundle.EditCSesionRequiredMessage_correo}"/>
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_contrasenia}" for="contrasenia" />
+                        <p:inputText id="contrasenia" value="#{cSesionController.selected.contrasenia}" title="#{bundle.EditCSesionTitle_contrasenia}" />
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_idGoogle}" for="idGoogle" />
+                        <p:inputText id="idGoogle" value="#{cSesionController.selected.idGoogle}" title="#{bundle.EditCSesionTitle_idGoogle}" />
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_primeraSesion}" for="primeraSesion" />
+                        <p:selectBooleanCheckbox id="primeraSesion" value="#{cSesionController.selected.primeraSesion}" required="true" requiredMessage="#{bundle.EditCSesionRequiredMessage_primeraSesion}"/>
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_ultimaSesion}" for="ultimaSesion" />
+                        <p:calendar id="ultimaSesion" pattern="MM/dd/yyyy HH:mm:ss" value="#{cSesionController.selected.ultimaSesion}" title="#{bundle.EditCSesionTitle_ultimaSesion}"  showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCSesionLabel_CUsuario}" for="CUsuario" />
+                        <p:selectOneMenu id="CUsuario" value="#{cSesionController.selected.CUsuario}" required="true" requiredMessage="#{bundle.EditCSesionRequiredMessage_CUsuario}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="CUsuarioItem"
+                                           itemValue="#{CUsuarioItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cSesionController.update}" value="#{bundle.Save}" update="display,:CSesionListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CSesionEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CSesionEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

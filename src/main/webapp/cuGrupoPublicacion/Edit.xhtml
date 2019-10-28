@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuGrupoPublicacionEditDlg" widgetVar="CuGrupoPublicacionEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuGrupoPublicacionTitle}">
+            <h:form id="CuGrupoPublicacionEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoPublicacionController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuGrupoPublicacionLabel_idGP}" for="idGP" />
+                        <p:inputText id="idGP" value="#{cuGrupoPublicacionController.selected.idGP}" title="#{bundle.EditCuGrupoPublicacionTitle_idGP}" required="true" requiredMessage="#{bundle.EditCuGrupoPublicacionRequiredMessage_idGP}"/>
+                        <p:outputLabel value="#{bundle.EditCuGrupoPublicacionLabel_idGrupoGP}" for="idGrupoGP" />
+                        <p:selectOneMenu id="idGrupoGP" value="#{cuGrupoPublicacionController.selected.idGrupoGP}" required="true" requiredMessage="#{bundle.EditCuGrupoPublicacionRequiredMessage_idGrupoGP}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectOne}"
+                                           var="idGrupoGPItem"
+                                           itemValue="#{idGrupoGPItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuGrupoPublicacionLabel_idPublicacionGP}" for="idPublicacionGP" />
+                        <p:selectOneMenu id="idPublicacionGP" value="#{cuGrupoPublicacionController.selected.idPublicacionGP}" required="true" requiredMessage="#{bundle.EditCuGrupoPublicacionRequiredMessage_idPublicacionGP}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cPublicacionBibliograficaController.itemsAvailableSelectOne}"
+                                           var="idPublicacionGPItem"
+                                           itemValue="#{idPublicacionGPItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuGrupoPublicacionController.update}" value="#{bundle.Save}" update="display,:CuGrupoPublicacionListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuGrupoPublicacionEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuGrupoPublicacionEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioGiViewDlg" widgetVar="CuUsuarioGiViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCuUsuarioGiTitle}">
+            <h:form id="CuUsuarioGiViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioGiController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCuUsuarioGiLabel_cargo}"/>
+                        <h:outputText value="#{cuUsuarioGiController.selected.cargo}" title="#{bundle.ViewCuUsuarioGiTitle_cargo}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioGiLabel_idUGI}"/>
+                        <h:outputText value="#{cuUsuarioGiController.selected.idUGI}" title="#{bundle.ViewCuUsuarioGiTitle_idUGI}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioGiLabel_codigoGI}"/>
+                        <h:outputText value="#{cuUsuarioGiController.selected.codigoGI}" title="#{bundle.ViewCuUsuarioGiTitle_codigoGI}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioGiLabel_codigoUsuario}"/>
+                        <h:outputText value="#{cuUsuarioGiController.selected.codigoUsuario}" title="#{bundle.ViewCuUsuarioGiTitle_codigoUsuario}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CuUsuarioGiViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

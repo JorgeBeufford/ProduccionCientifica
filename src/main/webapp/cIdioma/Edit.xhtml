@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CIdiomaEditDlg" widgetVar="CIdiomaEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCIdiomaTitle}">
+            <h:form id="CIdiomaEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cIdiomaController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCIdiomaLabel_lengua}" for="lengua" />
+                        <p:inputText id="lengua" value="#{cIdiomaController.selected.lengua}" title="#{bundle.EditCIdiomaTitle_lengua}" required="true" requiredMessage="#{bundle.EditCIdiomaRequiredMessage_lengua}"/>
+                        <p:outputLabel value="#{bundle.EditCIdiomaLabel_id}" for="id" />
+                        <p:inputText id="id" value="#{cIdiomaController.selected.id}" title="#{bundle.EditCIdiomaTitle_id}" required="true" requiredMessage="#{bundle.EditCIdiomaRequiredMessage_id}"/>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cIdiomaController.update}" value="#{bundle.Save}" update="display,:CIdiomaListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CIdiomaEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CIdiomaEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

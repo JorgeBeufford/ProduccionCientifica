@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CProgramaViewDlg" widgetVar="CProgramaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCProgramaTitle}">
+            <h:form id="CProgramaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cProgramaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCProgramaLabel_nombre}"/>
+                        <h:outputText value="#{cProgramaController.selected.nombre}" title="#{bundle.ViewCProgramaTitle_nombre}"/>
+                        <h:outputText value="#{bundle.ViewCProgramaLabel_codigo}"/>
+                        <h:outputText value="#{cProgramaController.selected.codigo}" title="#{bundle.ViewCProgramaTitle_codigo}"/>
+                        <h:outputText value="#{bundle.ViewCProgramaLabel_codFacultadP}"/>
+                        <h:outputText value="#{cProgramaController.selected.codFacultadP}" title="#{bundle.ViewCProgramaTitle_codFacultadP}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CProgramaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

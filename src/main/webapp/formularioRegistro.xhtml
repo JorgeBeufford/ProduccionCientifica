@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./templates/plantillaFormularioRegistro.xhtml">
+            <ui:define name="pageTitle">
+                Formulario de registro  - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+            <ui:define name="content">
+                <h:form enctype="multipart/form-data">
+                    <p:breadCrumb homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Formulario de registro" class="presentacion"/>
+                    </p:breadCrumb>
+                    <h1 style="margin-bottom: 0">Registrarse</h1>
+                    <hr style="border-color: #ffdd57;"/>
+                    <p:outputPanel>Rellene el formulario para su registro en la plataforma</p:outputPanel>
+                    <h2>Perfil</h2>
+                    <h:panelGrid columns="2" cellpadding="5" width="100%">
+                        <p:outputLabel for="txtNombres" >Nombres</p:outputLabel>
+                        <p:inputText id="txtNombres" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.nombres}"/>
+                        <p:outputLabel for="txtApellidos">Apellidos</p:outputLabel>
+                        <p:inputText id="txtApellidos" class="inputForm" requiredMessage="Campo requerido" required="true"  value="#{controladorFormularioRegistro.selected.apellidos}"/>
+                        <p:outputLabel for="txtPrograma"  value="Programa: "/>
+                        <p:selectOneMenu id="txtPrograma" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.programa}">
+                            <f:selectItems value="#{cProgramaController.itemsAvailableSelectMany}" 
+                                           var="programa"
+                                           itemLabel="#{programa.nombre}"
+                                           itemValue="#{programa.nombre}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel for="txtNombreCita" >Nombre en citaciones</p:outputLabel>
+                        <p:inputText id="txtNombreCita" class="inputForm" value="#{controladorFormularioRegistro.selected.nombreCitaciones}"/>
+                        <p:outputLabel for="fileFoto" >Foto de perfil (Opcional)</p:outputLabel>
+                        <p:fileUpload id="fileFoto" style="height: 25px; font-size: 17.6px;" 
+                                      value="#{controladorFormularioRegistro.file}" mode="simple" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"/>
+                        <p:outputLabel for="txtNacionalidad" >Nacionalidad</p:outputLabel>
+                        <p:inputText id="txtNacionalidad" class="inputForm" value="#{controladorFormularioRegistro.selected.paisNacimiento}" requiredMessage="Campo requerido" required="true"/>
+                        <p:outputLabel for="txtTipoDoc" >Tipo de documento</p:outputLabel>
+                        <p:selectOneMenu id="txtTipoDoc" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.tipoDocumento}">
+                            <f:selectItem itemValue="Cedula de Ciudadania" itemLabel="Cedula de Ciudadania"/>
+                            <f:selectItem itemValue="Tarjeta de Identidad" itemLabel="Tarjeta de Identidad"/>
+                            <f:selectItem itemValue="Cedula de Extranjería" itemLabel="Cedula de Extranjería"/>
+                            <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte"/>
+                        </p:selectOneMenu> 
+                        <p:outputLabel for="txtCodigo" >Numero de cedula</p:outputLabel>
+                        <p:inputText id="txtCodigo" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.codigo}"/>
+                        <p:outputLabel for="txtSexo" >Sexo</p:outputLabel>
+                        <p:selectOneMenu id="txtSexo" class="inputForm" value="#{controladorFormularioRegistro.selected.sexo}">
+                            <f:selectItem itemValue="Hombre" itemLabel="Hombre"/>
+                            <f:selectItem itemValue="Mujer" itemLabel="Mujer"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel class="h2" for="linkCVLaC">CVLaC</p:outputLabel>
+                        <p:inputText id="linkCVLaC" class="inputForm" value="#{controladorFormularioRegistro.selected.cvLAC}"/>
+                        <p:outputLabel class="h2" for="linkORCID">Código ORCID</p:outputLabel>
+                        <p:inputText id="linkORCID" class="inputForm" value="#{controladorFormularioRegistro.selected.codigoORCID}"/>
+                        <p:outputLabel class="h2" for="linkSCOPUS">Author ID SCOPUS</p:outputLabel>
+                        <p:inputText id="linkSCOPUS" class="inputForm" value="#{controladorFormularioRegistro.selected.authorIDSCOPUS}"/>
+                        <p:outputLabel for="txtMunicipio" >Municipio</p:outputLabel>
+                        <p:inputText id="txtMunicipio" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.provinciaNacimiento}"/>
+                        <p:outputLabel for="txtDepartamento" >Departamento</p:outputLabel>
+                        <p:inputText id="txtDepartamento" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.ciudadNacimiento}"/>
+                        <p:outputLabel for="txtFechaNac" >Fecha de nacimiento</p:outputLabel>
+                        <p:calendar  id="txtFechaNac" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0" value="#{controladorFormularioRegistro.selected.fechaNacimiento}"/>
+                        <p:outputLabel for="txtGrupo" value="Grupo(s) de investigación"/>
+                        <p:selectManyMenu id="txtGrupo" value="#{controladorFormularioRegistro.gruposUsuario}" required="true" requiredMessage="Por favor introdusca el grupo al que pertenece" style="max-width: 400px; width: 400px" 
+                                          converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectMany}" var="item" itemLabel="#{item.nombre}" itemValue="#{item}"/>
+                        </p:selectManyMenu>
+                    </h:panelGrid>
+                    <br/>
+                    <h:commandButton id="btnRegistrar" value="Registrarse" class="btnformulario" actionListener="#{controladorFormularioRegistro.crearRegistro()}"/>
+                    <h:commandButton id="btnCancelar" type="button" value="Cancelar" class="btnformulario" actionListener="#{controladorFormularioRegistro.cancelarRegistro()}" />
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

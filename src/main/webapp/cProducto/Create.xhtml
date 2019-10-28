@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CProductoCreateDlg" widgetVar="CProductoCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCProductoTitle}">
+            <h:form id="CProductoCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cProductoController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_producto}" for="producto" />
+                        <p:inputText id="producto" value="#{cProductoController.selected.producto}" title="#{bundle.CreateCProductoTitle_producto}" required="true" requiredMessage="#{bundle.CreateCProductoRequiredMessage_producto}"/>
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_titulo}" for="titulo" />
+                        <p:inputText id="titulo" value="#{cProductoController.selected.titulo}" title="#{bundle.CreateCProductoTitle_titulo}" required="true" requiredMessage="#{bundle.CreateCProductoRequiredMessage_titulo}"/>
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_tipo}" for="tipo" />
+                        <p:inputText id="tipo" value="#{cProductoController.selected.tipo}" title="#{bundle.CreateCProductoTitle_tipo}" required="true" requiredMessage="#{bundle.CreateCProductoRequiredMessage_tipo}"/>
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_fecha}" for="fecha" />
+                        <p:calendar id="fecha" pattern="MM/dd/yyyy" value="#{cProductoController.selected.fecha}" title="#{bundle.EditCProductoTitle_fecha}" required="true" requiredMessage="#{bundle.EditCProductoRequiredMessage_fecha}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_idioma}" for="idioma" />
+                        <p:inputText id="idioma" value="#{cProductoController.selected.idioma}" title="#{bundle.CreateCProductoTitle_idioma}" />
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_pais}" for="pais" />
+                        <p:inputText id="pais" value="#{cProductoController.selected.pais}" title="#{bundle.CreateCProductoTitle_pais}" />
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_libro}" for="libro" />
+                        <p:inputText id="libro" value="#{cProductoController.selected.libro}" title="#{bundle.CreateCProductoTitle_libro}" />
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_idProducto}" for="idProducto" />
+                        <p:inputText id="idProducto" value="#{cProductoController.selected.idProducto}" title="#{bundle.CreateCProductoTitle_idProducto}" required="true" requiredMessage="#{bundle.CreateCProductoRequiredMessage_idProducto}"/>
+                        <p:outputLabel value="#{bundle.CreateCProductoLabel_idECP}" for="idECP" />
+                        <p:selectOneMenu id="idECP" value="#{cProductoController.selected.idECP}" required="true" requiredMessage="#{bundle.EditCProductoRequiredMessage_idECP}">
+                            <f:selectItems value="#{cEventoCientificoController.itemsAvailableSelectOne}"
+                                           var="idECPItem"
+                                           itemValue="#{idECPItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cProductoController.create}" value="#{bundle.Save}" update="display,:CProductoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CProductoCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CProductoCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

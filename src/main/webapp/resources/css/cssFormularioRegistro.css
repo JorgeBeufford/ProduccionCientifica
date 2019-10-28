@@ -1,0 +1,328 @@
+/* 
+    Created on : 11/06/2019, 04:16:06 PM
+    Author     : JORGE HERNANDEZ
+*/
+body {
+    background-color: #ffffff;
+    font-size: 15px;
+    font-family: Lato,sans-serif;
+    color: #000000;  
+    /*    background-image: url(../../resources/images/fondo.png);*/
+    margin: 0
+}
+
+h1 {
+    font-family: Lato,sans-serif;
+    font-size:  2.188rem;
+    line-height: 2.5rem;;
+    font-weight: 900;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 0px;
+    color: inherit;
+}
+h2{
+    font-family: Lato,sans-serif;
+    border: none;
+    color: #353536; 
+    font-size: 18px;
+}
+
+.logo-img{
+    width: 27%;
+    position: initial;
+}
+
+.logo-img-UDC{
+    width: 86%;
+    height: 86%;
+    position: initial;
+}
+
+a:link, a:visited {
+    color: #045491;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+a:link:hover, a:visited:hover  {
+    color: #045491;
+    font-weight : normal;
+    text-decoration : underline;
+}
+
+header {
+    position: relative;
+    margin: 0px 0px 5px 0px;
+    padding: 9px 0px 9px 0px;
+    border-color: #000000;
+    border-radius: 0;
+    background: url(../../resources/images/mercedCorregida.jpg);
+    background-color: rgba(0,0,0,0.2); 
+    background-blend-mode: soft-light;
+    background-size: 100% auto;
+    background-position: top center;
+}
+
+.container{
+    text-align: center;
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.container-footer{
+    width: 50%;
+    margin: 0 auto;
+}
+
+footer{
+    position: relative;
+    background-color: #10151c;
+    padding: 9px 0px 0px 0px;
+    margin: 10px 0px 0px 0px;
+}
+
+footer div{
+    display: flex;
+    justify-content: space-between;
+}
+
+footer div p{
+    text-align: center;
+    color: #666666;
+    font-size: 12px;
+}
+
+footer a:link, footer a:visited {
+    font-size: 12px;
+    color: #d9dee4;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+footer a:link:hover, footer a:visited:hover  {
+    color: #ffdd57;
+    font-weight : normal;
+    text-decoration : underline;
+}
+
+#center{
+    position: relative;
+    padding-top: 5px ;
+    width: 61%;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+.inputForm{
+    background-color: whitesmoke; 
+    width: 90%;;
+    border-radius: 4px;
+    height: 25px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.inputFormtext{
+    background-color: #F0F0E8;
+    border-radius: 4px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+
+.inputFormSelect{
+    background-color: #F0F0E8; 
+    width: 90%;
+    font-size: 16px;
+    border-radius: 4px;
+    height: 31px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.aForm{
+    font-size: 16px;
+}
+.center_content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    align-content: center;
+    background-clip: padding-box;
+    background-clip: padding-box;
+    background-color: white;
+    border: 8px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    padding: 25px 25px 45px;
+}
+.form{
+    text-align: center;
+    width: 60%; 
+}
+.center_content form {
+    text-align: left;
+    background: #eee none repeat scroll 0 0;
+    padding: 25px 25px 45px 25px;
+    font-family: "Open Sans",sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    color: #555;
+}
+.center_content form label {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-family: "Open Sans",sans-serif;
+    display: block;
+
+}
+.center_content form input{
+    padding: 5px;
+    margin-bottom: 20px;
+    border-color: transparent;
+    display: block;
+    width: 98%;
+    height: 40px;
+    font-size: 15px;
+    vertical-align: middle
+}
+.loginbtn{
+    padding: 5px; 
+    background-color: #F8BD01; 
+    color: white; 
+    height: 30px;
+    width: 30%;
+    height: 52px;
+    border-radius: 5px;
+    font-size: 17px
+
+}
+.loginbtn:hover{
+    padding: 5px; 
+    background-color: yellowgreen; 
+    color: white; 
+    cursor: pointer;
+}
+
+.btnformulario{
+    align-items: flex-start;
+    color: #4b4b4b;
+    font-weight: bold;
+    background-color: #99999994;
+    border-radius: 5px;
+    font-size: 16px; 
+    height: 30px;
+    width: 30%;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+.btnformulario:hover{
+    background-color: #aaa;
+}
+.small{
+    text-align: justify;
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+}
+p {
+    display: block;
+}
+
+.ui-inputfield.ui-state-focus{
+    -webkit-box-shadow: inset 0 2px 2px #8f8f8f;;
+    box-shadow: inset 0 2px 2px #8f8f8f;;
+}
+
+.ui-widget{
+    font-family: Lato, sans-serif;
+}
+
+/*.ui-widget-header{
+    color: inherit;
+    font-weight: bold;
+}*/
+.ui-widget-content {
+    border: 0;
+    background: #ffffff;
+
+}
+
+.ui-widget-overlay{
+    opacity: .30;
+}
+
+.ui-widget-content a{
+    font-family: Lato, sans-serif;
+    color: #000000;
+}
+
+.ui-state-default{
+    background: whitesmoke;
+    text-shadow: none;
+    border: none;
+}
+
+/*.ui-state-default .ui-icon{
+    background-image: none;
+}*/
+
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active{
+    color: #000000;
+}
+
+.ui-state-hover{
+    background: #c4c4c459;
+    border: none;
+}
+
+.ui-state-focus{
+    background: #c4c4c459;
+    border: none;
+    box-shadow: none;
+}
+
+.ui.multiselectlistbox-item ui-state-hover{
+    background: whitesmoke;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+.ui-state-active{
+    background: #c4c4c459;
+    color: #4f4f4f;
+    text-shadow: none;
+    border: none;
+    box-shadow: none;
+}
+
+.ui-state-active a:link{
+    color: #4c3000;
+    text-shadow: none;
+}
+
+.ui-tabs-outline{
+    outline: none;
+}
+
+.ui-helper-reset {
+    font-size: 16px;
+}
+.presentacion{
+    font-size: 17px; 
+    color: inherit;
+    background: none;
+}
+
+.presentacion:link, .presentacion:visited{
+    color: #171616;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+.presentacion:link:hover, .presentacion:visited:hover{
+    color: #171616;
+    font-weight : normal;
+    text-decoration : underline;
+}

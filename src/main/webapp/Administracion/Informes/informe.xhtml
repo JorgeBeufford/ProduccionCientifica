@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+            <ui:define name="pageTitle"> Informe Bilbiográfico General - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="content">
+                <h:form id="CPublicacionBibliograficaListForm">                    
+                    <p:dataTable id="produccionAcademica" value="#{controladorInforme.resultados}" var="resultado"
+                                 paginator="true"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 class="table table-striped presentacion">
+                        <f:facet name="header">
+                            <f:facet name="header">
+                                <p:outputPanel>
+                                    <p:outputLabel value="Buscar un artículos:"/>
+                                    <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
+                                    <p:commandButton id="toggler" type="button" value="Columnas"/>
+                                    <p:columnToggler datasource="produccionAcademica" trigger="toggler" />
+                                </p:outputPanel>
+                            </f:facet>
+                        </f:facet>
+                        <p:column sortBy="#{resultado.titulo}">
+                            <f:facet name="header">
+                                <h:outputText value="Producto"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.titulo}"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.publicacionTipo}">
+                            <f:facet name="header">
+                                <h:outputText value="Tipo de producto"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.publicacionTipo}"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.anio}">
+                            <f:facet name="header">
+                                <h:outputText value="Año"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.anio}"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.facultad}">
+                            <f:facet name="header">
+                                <h:outputText value="Facultad"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.facultad}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="produccionAcademica" fileName="Produccion Academica - Productos bibliográficos" />
+                            </h:commandLink>
+                        </f:facet>                            
+                    </p:dataTable>
+                </h:form>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

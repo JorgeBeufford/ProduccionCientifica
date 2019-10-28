@@ -1,0 +1,251 @@
+/* 
+    Created on : 11/06/2019, 04:16:06 PM
+    Author     : JORGE HERNANDEZ
+*/
+body {
+    background-color: #ffffff;
+    font-size: 14px;
+    font-family: Verdana, "Verdana CE",  Arial, "Arial CE", "Lucida Grande CE", lucida, "Helvetica CE", sans-serif;
+    color: #000000;  
+/*    background-image: url(../../resources/images/fondo.png);*/
+    margin: 0
+}
+
+h1 {
+    font-family: "Open Sans",sans-serif;
+    font-size: 28px;
+    font-weight: 700 !important;
+    color: #555;
+    margin-top: 0;
+}
+
+.h2{
+    margin-block-start: 0;
+    margin-block-end: 0;
+    font-weight: bold;
+}
+
+.logo-img{
+    width: 27%;
+    position: initial;
+}
+
+.logo-img-UDC{
+    width: 350px;
+    position: initial;
+}
+
+a:link, a:visited {
+    color: #045491;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+a:link:hover, a:visited:hover  {
+    color: #045491;
+    font-weight : normal;
+    text-decoration : underline;
+}
+
+header {
+    position: relative;
+    margin: 0px 0px 5px 0px;
+    padding: 9px 0px 9px 0px;
+    border-color: #000000;
+    border-radius: 0;
+    background: url(../../resources/images/mercedCorregida.jpg);
+    background-color: rgba(0,0,0,0.2); 
+    background-blend-mode: soft-light;
+    background-size: 100% auto;
+    background-position: top center;
+}
+
+.container{
+    text-align: center;
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.container-footer{
+    width: 42%;
+    margin: 0 auto;
+}
+
+footer{
+    position: relative;
+    background-color: #10151c;
+    padding: 9px 0px 0px 0px;
+    margin: 10px 0px 0px 0px;
+}
+
+footer div{
+    display: flex;
+}
+
+footer div p{
+    text-align: center;
+    color: #666666;
+    font-size: 13px;
+}
+
+footer a:link, footer a:visited {
+    font-size: 14px;
+    color: white;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+footer a:link:hover, footer a:visited:hover  {
+    color: #ffdd57;
+    font-weight : normal;
+    text-decoration : underline;
+}
+
+#center{
+    position: relative;
+    width: 40%;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+.inputForm{
+    background-color: #F0F0E8; 
+    width: 90%;;
+    border-radius: 4px;
+    height: 25px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.inputFormSelect{
+    background-color: #F0F0E8; 
+    width: 90%;
+    font-size: 16px;
+    border-radius: 4px;
+    height: 31px;
+    font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 17.6px;
+}
+
+.aForm{
+    font-size: 16px;
+}
+.center_content {
+    align-items: center;
+    text-align: center;
+    align-content: center;
+    background-clip: padding-box;
+    background-clip: padding-box;
+    background-color: rgba(0, 0, 0, 0.02);
+    border: 8px solid #9999991c;
+    border-radius: 3px;
+    padding: 25px 25px 45px;
+}
+.form{
+    width: 100%;
+    text-align: center;
+}
+.center_contentform {
+    display: block;
+    text-align: left;
+    background: #eee none repeat scroll 0 0;
+    padding: 25px 25px 25px 25px;
+    font-family: "Open Sans",sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    color: #555;
+}
+.center_contentform label {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-family: "Open Sans",sans-serif;
+    display: block;
+
+}
+.center_contentform input{
+    padding: 5px;
+    margin-bottom: 20px;
+    border-color: transparent;
+    display: block;
+    width: 98%;
+    height: 40px;
+    font-size: 15px;
+    vertical-align: middle
+}
+.loginbtn{
+    padding: 5px; 
+    background-color: #F8BD01; 
+    color: white; 
+    height: 30px;
+    width: 30%;
+    height: 52px;
+    border-radius: 5px;
+    font-size: 17px
+
+}
+.loginbtn:hover{
+    padding: 5px; 
+    background-color: yellowgreen; 
+    color: white; 
+    cursor: pointer;
+}
+
+.btnformulario{
+    align-items: flex-start;
+    color: #4b4b4b;
+    font-weight: bold;
+    background-color: #99999994;
+    border-radius: 5px;
+    font-size: 16px; 
+    height: 30px;
+    width: 30%;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+.btnformulario:hover{
+    background-color: #aaa;
+}
+.small{
+    text-align: justify;
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+}
+p {
+    display: block;
+}
+
+.ui-inputfield, .ui-inputtext, .ui-widget, .ui-state-default, .ui-corner-all, .ui-state-focus{
+    box-shadow: none;
+    background-color: #F0F0E8;
+    -webkit-box-shadow: none;
+    border-top-color: #9a9a9a;
+    border-left-color: #9a9a9a;
+    border-width: 2px 0 0 2px;
+}
+
+.ui-inputfield.ui-state-focus{
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    -webkit-appearance: textfield;
+}
+
+.presentacion{
+    font-size: 17px; 
+    color: inherit;
+    background: none;
+}
+
+.presentacion:link, .presentacion:visited{
+    color: #171616;
+    font-weight : normal;
+    text-decoration: none;
+}
+
+.presentacion:link:hover, .presentacion:visited:hover{
+    color: #171616;
+    font-weight : normal;
+    text-decoration : underline;
+}

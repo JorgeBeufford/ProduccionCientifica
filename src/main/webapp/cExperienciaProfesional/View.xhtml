@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CExperienciaProfesionalViewDlg" widgetVar="CExperienciaProfesionalViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCExperienciaProfesionalTitle}">
+            <h:form id="CExperienciaProfesionalViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cExperienciaProfesionalController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_institucion}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.institucion}" title="#{bundle.ViewCExperienciaProfesionalTitle_institucion}"/>
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_fechaInicio}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.fechaInicio}" title="#{bundle.ViewCExperienciaProfesionalTitle_fechaInicio}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_fechaFinal}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.fechaFinal}" title="#{bundle.ViewCExperienciaProfesionalTitle_fechaFinal}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_descripcion}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.descripcion}" title="#{bundle.ViewCExperienciaProfesionalTitle_descripcion}"/>
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_idExperiencia}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.idExperiencia}" title="#{bundle.ViewCExperienciaProfesionalTitle_idExperiencia}"/>
+                        <h:outputText value="#{bundle.ViewCExperienciaProfesionalLabel_idUsuarioEx}"/>
+                        <h:outputText value="#{cExperienciaProfesionalController.selected.idUsuarioEx}" title="#{bundle.ViewCExperienciaProfesionalTitle_idUsuarioEx}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CExperienciaProfesionalViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

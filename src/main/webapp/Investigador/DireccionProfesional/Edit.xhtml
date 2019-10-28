@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+        <p:dialog id="CDireccionProfesionalEditDlg" widgetVar="CDireccionProfesionalEditDialog" modal="true" resizable="false" appendTo="@(content)" header="Editar Dirección Profesional"
+                  style="background-color: white">
+            <h:form id="CDireccionProfesionalEditForm">
+                <h:panelGroup id="display">
+                    <h:panelGrid columns="2" rendered="#{cDireccionProfesionalController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCDireccionProfesionalLabel_institucion}" for="institucion" />
+                        <p:inputText id="institucion" value="#{cDireccionProfesionalController.selected.institucion}" title="#{bundle.EditCDireccionProfesionalTitle_institucion}" required="true" requiredMessage="#{bundle.EditCDireccionProfesionalRequiredMessage_institucion}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCDireccionProfesionalLabel_direccion}" for="direccion" />
+                        <p:inputTextarea rows="4" cols="30" id="direccion" value="#{cDireccionProfesionalController.selected.direccion}" title="#{bundle.EditCDireccionProfesionalTitle_direccion}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCDireccionProfesionalLabel_provincia}" for="provincia" />
+                        <p:inputText id="provincia" value="#{cDireccionProfesionalController.selected.provincia}" title="#{bundle.EditCDireccionProfesionalTitle_provincia}" required="true" requiredMessage="#{bundle.EditCDireccionProfesionalRequiredMessage_provincia}" class="inputForm"/>
+                        <p:outputLabel value="#{bundle.EditCDireccionProfesionalLabel_ciudad}" for="ciudad" />
+                        <p:inputText id="ciudad" value="#{cDireccionProfesionalController.selected.ciudad}" title="#{bundle.EditCDireccionProfesionalTitle_ciudad}" required="true" requiredMessage="#{bundle.EditCDireccionProfesionalRequiredMessage_ciudad}" class="inputForm"/>
+                    </h:panelGrid>
+                    <p:commandButton actionListener="#{cDireccionProfesionalController.update}" value="#{bundle.Save}" update="display,:CDireccionProfesionalListForm,:growl" oncomplete="handleSubmit(args, 'CDireccionProfesionalEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CDireccionProfesionalEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+    </ui:composition>
+</html>

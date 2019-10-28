@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CProyectoViewDlg" widgetVar="CProyectoViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCProyectoTitle}">
+            <h:form id="CProyectoViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cProyectoController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_titulo}"/>
+                        <h:outputText value="#{cProyectoController.selected.titulo}" title="#{bundle.ViewCProyectoTitle_titulo}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_tipo}"/>
+                        <h:outputText value="#{cProyectoController.selected.tipo}" title="#{bundle.ViewCProyectoTitle_tipo}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_fechaInicio}"/>
+                        <h:outputText value="#{cProyectoController.selected.fechaInicio}" title="#{bundle.ViewCProyectoTitle_fechaInicio}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_fechaFinal}"/>
+                        <h:outputText value="#{cProyectoController.selected.fechaFinal}" title="#{bundle.ViewCProyectoTitle_fechaFinal}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_participacion}"/>
+                        <h:outputText value="#{cProyectoController.selected.participacion}" title="#{bundle.ViewCProyectoTitle_participacion}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_financiado}"/>
+                        <p:selectBooleanCheckbox value="#{cProyectoController.selected.financiado}" disabled="true"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_fuenteFinanciacion}"/>
+                        <h:outputText value="#{cProyectoController.selected.fuenteFinanciacion}" title="#{bundle.ViewCProyectoTitle_fuenteFinanciacion}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_participacionInstitucion}"/>
+                        <h:outputText value="#{cProyectoController.selected.participacionInstitucion}" title="#{bundle.ViewCProyectoTitle_participacionInstitucion}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_institucion}"/>
+                        <h:outputText value="#{cProyectoController.selected.institucion}" title="#{bundle.ViewCProyectoTitle_institucion}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_numeroCC}"/>
+                        <h:outputText value="#{cProyectoController.selected.numeroCC}" title="#{bundle.ViewCProyectoTitle_numeroCC}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_otraInstitucion}"/>
+                        <h:outputText value="#{cProyectoController.selected.otraInstitucion}" title="#{bundle.ViewCProyectoTitle_otraInstitucion}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_resumen}"/>
+                        <h:outputText value="#{cProyectoController.selected.resumen}" title="#{bundle.ViewCProyectoTitle_resumen}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_palabrasClave}"/>
+                        <h:outputText value="#{cProyectoController.selected.palabrasClave}" title="#{bundle.ViewCProyectoTitle_palabrasClave}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_coautores}"/>
+                        <h:outputText value="#{cProyectoController.selected.coautores}" title="#{bundle.ViewCProyectoTitle_coautores}"/>
+                        <h:outputText value="#{bundle.ViewCProyectoLabel_idProyecto}"/>
+                        <h:outputText value="#{cProyectoController.selected.idProyecto}" title="#{bundle.ViewCProyectoTitle_idProyecto}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CProyectoViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuGrupoLineaEditDlg" widgetVar="CuGrupoLineaEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuGrupoLineaTitle}">
+            <h:form id="CuGrupoLineaEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoLineaController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuGrupoLineaLabel_idGL}" for="idGL" />
+                        <p:inputText id="idGL" value="#{cuGrupoLineaController.selected.idGL}" title="#{bundle.EditCuGrupoLineaTitle_idGL}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idGL}"/>
+                        <p:outputLabel value="#{bundle.EditCuGrupoLineaLabel_codigoGL}" for="codigoGL" />
+                        <p:selectOneMenu id="codigoGL" value="#{cuGrupoLineaController.selected.codigoGL}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_codigoGL}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectOne}"
+                                           var="codigoGLItem"
+                                           itemValue="#{codigoGLItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuGrupoLineaLabel_idLineaGL}" for="idLineaGL" />
+                        <p:selectOneMenu id="idLineaGL" value="#{cuGrupoLineaController.selected.idLineaGL}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idLineaGL}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cLineaController.itemsAvailableSelectOne}"
+                                           var="idLineaGLItem"
+                                           itemValue="#{idLineaGLItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuGrupoLineaController.update}" value="#{bundle.Save}" update="display,:CuGrupoLineaListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuGrupoLineaEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuGrupoLineaEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <script src="https://apis.google.com/js/platform.js" async="async" defer="defer"></script>
+        <meta name="google-signin-client_id" content="42356110595-k66oqt3mtv4vqa4nd1jsh4223ra8dlle.apps.googleusercontent.com"/>
+    </h:head>
+    <h:body>
+        <ui:composition template="./templates/plantillaLogin.xhtml">            
+            <ui:define name="pageTitle">Inicio de Sesión - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>                       
+            <ui:define name="content">
+                <h:form>
+                    <p:breadCrumb homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Iniciar sesión" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <div class="center_content">
+                    <center>
+                        <div class="form">
+                            <h1>Acceder</h1> 
+                            <h:form class="center_contentform">
+                                <p:messages showDetail="true" />
+
+                                <p:message for="txtUsuario" display="text" />
+                                <h:outputLabel for="txtUsuario" value="Correo electrónico"/>
+                                <h:inputText id="txtUsuario" requiredMessage="Campo requerido" required="true" value="#{controladorLogin.selected.correo}"/>
+
+                                <p:message for="txtClave" display="text"/>
+                                <h:outputLabel for="txtClave" value="Contraseña"/> 
+                                <h:inputSecret id="txtClave" requiredMessage="Campo requerido" required="true" value="#{controladorLogin.selected.contrasenia}"/>
+
+                                <p:spacer height="5px"/>
+                                <h:commandButton id="loginbtn" class="loginbtn" value="Iniciar Sesión" action="#{controladorLogin.iniciarSesion()}"/>
+                                <h:link outcome="forgot" value="Olvidé mi contraseña" style="display: block; text-align: left; padding: 5px;"/>
+                                <p:separator/>
+                                <h:link outcome="registro" value="Registrarse" style="display: block; text-align: center"/>
+                            </h:form>    
+                        </div>
+                    </center>
+                </div>
+            </ui:define>
+
+            <ui:define name="bottom">
+
+            </ui:define>
+        </ui:composition> 
+    </h:body>
+
+</html>
+

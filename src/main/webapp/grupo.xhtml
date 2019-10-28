@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:body>
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">#{cControladoraGrupo.grupo.nombre} - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="content">
+                <h:form id="GrupoDeinvestigacion">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="#{cControladoraGrupo.grupo.nombre}" class="presentacion"/>
+                    </p:breadCrumb>
+                    <h1>#{cControladoraGrupo.grupo.nombre}</h1>
+                    <hr style="border-color: #ffdd57;"/>
+                    <h:outputLabel value="Codigo: " class="presentacionLabel"/>
+                    <h:outputText value="#{cControladoraGrupo.grupo.codigo}" class="presentacion"/>
+                    <br/>
+                    <br/>
+                    <h:outputLabel value="Líder: " class="presentacionLabel"/>
+                    <h:link rendered="#{cControladoraGrupo.direccionarLider()!=''}" outcome="#{cControladoraGrupo.direccionarLider()}" value="#{cControladoraGrupo.lider().displayName()}" target="_blank" class="presentacion"/>
+                    <br/>
+                    <br/>
+                    <h:outputLabel value="Sitio del grupo en Colciencias: " class="presentacionLabel"/>
+                    <a href="#{cControladoraGrupo.grupo.grupLAC}" target="_blank" class="presentacion">
+                        #{cControladoraGrupo.grupo.grupLAC}
+                    </a>
+                    <br/>
+                    <br/>
+                    <h:outputLabel value="Presentacion:" class="presentacionLabel"/>
+                    <h:outputText value="#{cControladoraGrupo.grupo.presentacion}" escape="false" class="presentacion"/>
+                    <h:outputText value="#{cControladoraGrupo.grupo.descripcion}" escape="false" class="presentacion"/>
+                    <h:outputLabel value="Lineas de investigación: " class="presentacionLabel" style="display: block"/>
+                    <br/>
+                    <h:dataTable value="#{cControladoraGrupo.unionesGL}" var="Glinea" class="presentacion">
+                        <h:column>
+                            <li type="1">#{Glinea.idLineaGL.nombre}</li>
+                        </h:column>
+                    </h:dataTable>
+                    <br/>
+                    <br/>
+                    <h:outputLabel value="Integrantes: " class="presentacionLabel"/>
+                    <br/>
+                    <h:dataTable value="#{cControladoraGrupo.unionesUGI}" var="usuario" class="presentacion">
+                        <h:column>
+                            <h:link rendered="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)!=''}" outcome="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)}" target="_blank" class="presentacion">
+                                <li>#{usuario.codigoUsuario.displayName()}</li>
+                            </h:link>
+                        </h:column>
+                    </h:dataTable>
+                    <br/>
+                    <h:outputLabel value="Publicaciones: " class="presentacionLabel"/>
+                    <br/>
+                    <br/>
+                    <p:outputPanel>
+                        <ul>
+                            <h:dataTable id="ArticulosList" value="#{cControladoraGrupo.articulos}" var="item" class="table table-striped">
+                                <f:facet name="header">
+                                    <h:outputText value="Artículos de revista"/>
+                                </f:facet>
+                                <h:column>
+                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                </h:column>
+                                <h:column>  
+                                    <h:outputText value="#{item.coautores}"/>
+                                    <h:outputText value="(#{item.anio})."/>
+                                    <b><i><h:outputText value="#{item.titulo}"/></i></b>
+                                    <h:outputText value=". #{item.nombreDivulgador}, #{item.volumen}"/>
+                                    <h:outputText rendered="#{item.serie != ''}" value="(#{item.serie})"/>
+                                    <h:outputText value=", #{item.paginaInicial} - #{item.paginalFinal}."/>
+                                    <br/>
+                                    <h:outputLink value="#{item.link}" target="_blank" rendered="#{item.link!=''}" class="busqueda">
+                                        <i class="icono fas fa-link"></i>
+                                        Link
+                                    </h:outputLink>                               
+                                </h:column>
+                                <p:dataTable id="Articulos" value="#{cControladoraGrupo.articulos}" var="item"
+                                             class="table table-striped" rendered="false">
+                                    <p:column sortBy="#{item.titulo}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Título"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.titulo}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.coautores}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Autor(es)"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.anio}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Año"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.anio}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.idioma}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Idioma"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.idioma}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.nombreDivulgador}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Revista indexada"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.nombreDivulgador}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.codigoDivulgador}">
+                                        <f:facet name="header">
+                                            <h:outputText value="ISSN"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.codigoDivulgador}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.pais}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Pais"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.pais}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.facultad}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Facultad"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
+                                    </p:column>
+                                </p:dataTable>
+                                <f:facet name="footer">
+                                    <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}" class="reporte2">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
+                                        <p:dataExporter type="xls" target="Articulos" fileName="Articulos-#{cControladoraGrupo.grupo.nombre}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </h:dataTable>
+                        </ul>
+                    </p:outputPanel>
+                    <br/>
+                    <hr/>
+                    <br/>
+                    <p:outputPanel>
+                        <ul>
+                            <h:dataTable id="LibrosList" value="#{cControladoraGrupo.libros}" var="item" class="table table-striped presentacion">
+                                <f:facet name="header">
+                                    <h:outputText value="Libros"/>
+                                </f:facet>
+                                <h:column>
+                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                </h:column>
+                                <h:column>
+                                    <h:outputText value="(#{item.anio})."/>
+                                    <b><i><h:outputText value="#{item.titulo}"/></i></b>
+                                    <h:outputText rendered="#{item.pais!=''}" value=". #{item.pais}, "/>
+                                    <h:outputText value="#{item.nombreDivulgador}."/>
+                                    <br/>                                    
+                                    <h:outputLink value="#{item.link}" target="_blank" rendered="#{item.link!=''}" class="presentacion">
+                                        <i class="icono fas fa-link"></i>
+                                        Link                                        
+                                    </h:outputLink>
+                                </h:column>
+                                <p:dataTable id="Libros" value="#{cControladoraGrupo.libros}" var="item"
+                                             class="table table-striped" rendered="false">
+                                    <p:column sortBy="#{item.titulo}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Libro"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.titulo}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.coautores}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Autor(es)"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.anio}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Año"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.anio}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.idioma}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Idioma"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.idioma}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.nombreDivulgador}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Editorial"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.nombreDivulgador}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.codigoDivulgador}">
+                                        <f:facet name="header">
+                                            <h:outputText value="ISBN"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.codigoDivulgador}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.pais}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Pais"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.pais}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.facultad}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Facultad"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
+                                    </p:column>
+                                </p:dataTable>
+                                <f:facet name="footer">
+                                    <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}" class="reporte2">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
+                                        <p:dataExporter type="xls" target="Libros" fileName="Libros-#{cControladoraGrupo.grupo.nombre}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </h:dataTable>
+                        </ul>
+                    </p:outputPanel>
+                    <br/>
+                    <hr/>
+                    <br/>
+                    <p:outputPanel>
+                        <ul>
+                            <h:dataTable id="CapitulosLibrosList" value="#{cControladoraGrupo.capituloLibros}" var="item" class="table table-striped">
+                                <f:facet name="header">
+                                    <h:outputText value="Capítulos de libro"/>
+                                </f:facet>
+                                <h:column>
+                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                </h:column>
+                                <h:column>
+                                    <h:outputText value="(#{item.anio})."/>
+                                    <b><i><h:outputText value="#{item.titulo}"/></i></b>
+                                    <h:outputText value=". #{item.libroPerteneciente}. "/>
+                                    <h:outputText value="(#{item.edicion} ed. Serie #{item.serie}, págs #{item.paginaInicial} - #{item.paginalFinal}). "/>
+                                    <h:outputText value="#{item.pais}."/>
+                                    <br/>
+                                    <h:outputLink value="#{item.link}" target="_blank" rendered="#{item.link!=''}" class="presentacion">
+                                        <i class="icono fas fa-link"></i>
+                                        Link 
+                                    </h:outputLink>
+                                </h:column>
+                                <p:dataTable id="CapitulosLibros" value="#{cControladoraGrupo.capituloLibros}" var="item"
+                                             class="table table-striped" rendered="false">
+                                    <p:column sortBy="#{item.titulo}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Libro"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.titulo}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.coautores}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Autor(es)"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.anio}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Año"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.anio}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.idioma}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Idioma"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.idioma}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.libroPerteneciente}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Libro"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.libroPerteneciente}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.codigoDivulgador}">
+                                        <f:facet name="header">
+                                            <h:outputText value="ISBN"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.codigoDivulgador}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.pais}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Pais"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.pais}" style="font-size: 14px"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.facultad}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Facultad"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
+                                    </p:column>
+                                </p:dataTable>
+                                <f:facet name="footer">
+                                    <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}" class="reporte2">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
+                                        <p:dataExporter type="xls" target="CapitulosLibros" fileName="CapitulosLibro-#{cControladoraGrupo.grupo.nombre}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </h:dataTable>
+                        </ul>
+                    </p:outputPanel>
+                    <br/>                    
+                    <h:outputLabel value="Proyectos :" class="presentacionLabel"/>
+                    <br/>
+                    <br/>
+                    <p:outputPanel>
+                        <ul>
+                            <h:dataTable id="ProyectosList" value="#{cControladoraGrupo.unionesUPr}" var="proyecto" class="table table-striped">
+                                <f:facet name="header">
+                                    <h:outputText value="Proyectos"/>
+                                </f:facet>
+                                <h:column>
+                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                </h:column>
+                                <h:column>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.coautores}"/>
+                                    <b><h:outputText value="#{proyecto.idProyectoUPr.titulo} "/></b>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                    </h:outputText>
+                                    <a> - </a>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.fechaFinal}">
+                                        <f:convertDateTime parent="MM/dd/yyyy"/>
+                                    </h:outputText>
+                                    <h:outputLabel value="Tipo de proyecto: "/>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.tipo}"/><br/>
+                                    <h:outputLabel value="Instución participante: "/>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.institucion}, "/>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.participacionInstitucion}"/><br/>
+                                    <h:outputLabel value="Otras instituciones participantes : "/>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.otraInstitucion}"/><br/>                            
+                                    <h:outputLabel value="Palabras clave"/>
+                                    <h:outputText value="#{proyecto.idProyectoUPr.palabrasClave}}"/>
+                                </h:column>
+                                <p:dataTable id="Proyectos" value="#{cControladoraPerfil.unionesUPr}" var="item"
+                                             class="table table-striped" rendered="false">
+                                    <p:column sortBy="#{item.titulo}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.titulo}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.tipo}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_tipo}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.tipo}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.fechaInicio}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_fechaInicio}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.fechaInicio}">
+                                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column sortBy="#{item.fechaFinal}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_fechaFinal}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.fechaFinal}">
+                                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column sortBy="#{item.participacion}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_participacion}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.participacion}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.financiado}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_financiado}"/>
+                                        </f:facet>
+                                        <p:selectBooleanCheckbox value="#{item.financiado}" disabled="true"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.fuenteFinanciacion}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_fuenteFinanciacion}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.fuenteFinanciacion}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.participacionInstitucion}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_participacionInstitucion}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.participacionInstitucion}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.institucion}">
+                                        <f:facet name="header">
+                                            <h:outputText value="#{bundle.ListCProyectoTitle_institucion}"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.institucion}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.numeroCC}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Numero de contrato"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.numeroCC}"/>
+                                    </p:column>
+                                    <p:column sortBy="#{item.otraInstitucion}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Otras intituciones participantes"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.otraInstitucion}"/>
+                                    </p:column>                        
+                                    <p:column sortBy="#{item.coautores}">
+                                        <f:facet name="header">
+                                            <h:outputText value="Autor(es)"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores}"/>
+                                    </p:column>
+                                </p:dataTable>
+                                <f:facet name="footer">
+                                    <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}" class="reporte2">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
+                                        <p:dataExporter type="xls" target="Proyectos" fileName="Proyectos-#{cControladoraGrupo.grupo.nombre}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </h:dataTable>
+                        </ul>
+                    </p:outputPanel>
+                </h:form>
+                <br/>
+                <br/>
+            </ui:define>
+        </ui:composition>    
+    </h:body>
+</html>
+

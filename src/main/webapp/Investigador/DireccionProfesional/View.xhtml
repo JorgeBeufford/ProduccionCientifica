@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+        <ui:define name="pageTitle">Dirección profesional - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="content">
+            <h:form id="CDireccionProfesionalListForm">
+                <p:outputPanel>
+                    <h2 style="text-align: center">Dirección profesional</h2>
+                    <hr/>
+                    <p>En esta pantalla puede ver los detalles de la dirección.Si desea editarlos, haga clic en "Editar dirección profesional".</p>                  
+                    <h:panelGrid columns="2" cellpadding="5" rendered="#{cDireccionProfesionalController.selected != null}">                    
+                        <h:outputText value="#{bundle.ViewCDireccionProfesionalLabel_institucion}"/>
+                        <h:outputText value="#{cDireccionProfesionalController.selected.institucion}" title="#{bundle.ViewCDireccionProfesionalTitle_institucion}"/>
+                        <h:outputText value="#{bundle.ViewCDireccionProfesionalLabel_direccion}"/>
+                        <h:outputText value="#{cDireccionProfesionalController.selected.direccion}" title="#{bundle.ViewCDireccionProfesionalTitle_direccion}"/>
+                        <h:outputText value="#{bundle.ViewCDireccionProfesionalLabel_provincia}"/>
+                        <h:outputText value="#{cDireccionProfesionalController.selected.provincia}" title="#{bundle.ViewCDireccionProfesionalTitle_provincia}"/>
+                        <h:outputText value="#{bundle.ViewCDireccionProfesionalLabel_ciudad}"/>
+                        <h:outputText value="#{cDireccionProfesionalController.selected.ciudad}" title="#{bundle.ViewCDireccionProfesionalTitle_ciudad}"/>
+                    </h:panelGrid>                    
+                    <h:outputText rendered="#{cDireccionProfesionalController.selected == null}">
+                        <li type="disc">No ha regitrado dirección profesional</li>
+                    </h:outputText>             
+                    <br/>
+                </p:outputPanel>
+                <p:commandButton id="createButton" icon="ui-icon-plus"   value="Registrar dirección profesional" actionListener="#{cDireccionProfesionalController.prepareCreate}" update=":CDireccionProfesionalCreateForm" oncomplete="PF('CDireccionProfesionalCreateDialog').show()" rendered="#{cDireccionProfesionalController.selected == null}"/>
+                <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar dirección profesional" update=":CDireccionProfesionalEditForm" oncomplete="PF('CDireccionProfesionalEditDialog').show()" rendered="#{cDireccionProfesionalController.selected != null}"/>
+            </h:form>
+            <ui:include src="Create.xhtml"/>
+            <ui:include src="Edit.xhtml"/>
+        </ui:define>
+    </ui:composition>
+
+</html>

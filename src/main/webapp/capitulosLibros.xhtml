@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">Capitulos de libro - #{cControladoraPerfil.investigador.displayName()}</ui:define>
+            <ui:define name="content">
+                <h:form id="CapitulosLibrosForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" url="ficha.xhtml?cod=#{cControladoraPerfil.investigador.codigo}" class="presentacion"/>
+                        <p:menuitem value="Capítulos de libro" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <div class="content">
+                    <div id="left">
+                        <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
+                    </div>
+                    <div style="width: 76%;">
+                        <p:outputPanel>
+                            <ul style="margin: 0">
+                                <h:dataTable id="CapitulosLibrosList" value="#{cControladoraPerfil.capituloLibros}" var="item"
+                                             class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="N°"/>
+                                        </f:facet>
+                                        <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Capitulos de libro"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores}"/>
+                                        <h:outputText value="(#{item.anio})."/>
+                                        <b><i><h:outputText value="#{item.titulo}"/></i></b>
+                                        <h:outputText value=". #{item.libroPerteneciente}. "/>
+                                        <h:outputText value="(#{item.edicion} ed. Serie #{item.serie}, págs #{item.paginaInicial} - #{item.paginalFinal}). "/>
+                                        <h:outputText value="#{item.pais}."/>
+                                        <br/>
+                                        <h:form style="margin-top: 7px">
+                                            <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">
+                                                <i class="icono fas fa-key"></i>
+                                                Palabras clave
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarGrupos(#{item.idPublicacion})" class="linkInfo" target="_self">
+                                                <i class="icono fas fa-users"></i>
+                                                Grupo(s)
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarResum(#{item.idPublicacion})" class="linkInfo" rendered="#{item.resumen !=''}" target="_self">
+                                                <i class="icono far fa-file-alt"></i>
+                                                Resumen
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarAreas(#{item.idPublicacion})"  class="linkInfo" rendered="#{!empty item.cuPublicacionEspecialidadList}" target="_self">
+                                                <i class="icono fas fa-code-branch"></i>
+                                                Áreas
+                                            </p:commandLink>
+                                            <h:outputLink value="#{item.link}" rendered="#{item.link != ''}" class="linkInfo">
+                                                <i class="icono fas fa-link"></i>
+                                                Link                                        
+                                            </h:outputLink>                                        
+                                        </h:form>
+                                        <div id="palabrasClave-#{item.idPublicacion}" class="infoClave hidden">                                            
+                                            <ui:repeat value="#{cControladoraPerfil.palabrasClaveResultadoPublicacion(item)}" var="palabraClave">                                            
+                                                <h:link value="#{palabraClave}, "  outcome="#{cControladoraPerfil.buscarPorPalabraClavePublicaciones(palabraClave)}" class="busqueda"/>
+                                            </ui:repeat>                                            
+                                        </div>
+                                        <div id="grupos-#{item.idPublicacion}" class="infoClave hidden">
+                                            <ui:repeat value="#{cControladoraPerfil.gruposResultadoPublicacion(item)}" var="grupo">
+                                                <ul>
+                                                    <li type="disc">
+                                                        <a href="#{cControladoraPerfil.direccionarGrupos(grupo)}" class="busqueda">
+                                                            #{grupo.nombre} 
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </ui:repeat>
+                                        </div>
+                                        <div id="resumen-#{item.idPublicacion}" class="infoClave hidden">
+                                            #{item.resumen}
+                                        </div>
+                                        <div id="areas-#{item.idPublicacion}" class="infoClave hidden">
+                                            <ul>
+                                                <ui:repeat value="#{item.cuPublicacionEspecialidadList}" var="especialidad">
+                                                    <li type="disc">                                                
+                                                        #{especialidad.idEspecialidadPE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadPE.idArea.nombre} - #{especialidad.idEspecialidadPE.nombre}                                                
+                                                    </li>
+                                                </ui:repeat>
+                                            </ul>
+                                        </div>
+                                    </h:column>
+                                </h:dataTable>
+                            </ul>
+                        </p:outputPanel>
+                        <h:form>
+                            <p:dataTable id="CapitulosLibros" value="#{cControladoraPerfil.capituloLibros}" var="resultado"
+                                         class="table table-striped" rendered="#{cControladoraPerfil.renderizarReporte()}"
+                                         paginator="true" draggableColumns="true"
+                                         rowsPerPageTemplate="10,50,70,90,200">
+                                <f:facet name="header">
+                                    <p:outputPanel>
+                                        <p:outputLabel value="Buscar:"/>
+                                        <p:inputText onkeyup="PF('CapitulosLibros').filter()" placeholder="Introdusca un palabra"/>
+                                        <p:commandButton id="toggler" type="button" value="Columnas"/>
+                                        <p:columnToggler datasource="CapitulosLibros" trigger="toggler" />
+                                    </p:outputPanel>
+                                </f:facet>
+                                <p:column sortBy="#{resultado.titulo}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Libro"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.coautores}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Autor(es)"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.coautores}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.anio}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Año"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.idioma}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Idioma"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.idioma}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.libroPerteneciente}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Libro"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.libroPerteneciente}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.codigoDivulgador}">
+                                    <f:facet name="header">
+                                        <h:outputText value="ISBN"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.codigoDivulgador}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.pais}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Pais"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.pais}" style="font-size: 14px"/>
+                                </p:column>
+                                <p:column sortBy="#{resultado.facultad}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Facultad"/>
+                                    </f:facet>
+                                    <h:outputText value="#{resultado.facultad}" style="font-size: 14px"/>
+                                </p:column>
+                                <f:facet name="footer">
+                                    <p:outputPanel>
+                                        <h:commandLink value="Generar reporte" title="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" style="float: right" class="reporte">                                    
+                                            <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                            <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                        </h:commandLink>
+                                    </p:outputPanel>
+                                </f:facet>
+                            </p:dataTable>
+                        </h:form>
+                    </div>
+                </div>
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

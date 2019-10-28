@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioTutoriaViewDlg" widgetVar="CuUsuarioTutoriaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCuUsuarioTutoriaTitle}">
+            <h:form id="CuUsuarioTutoriaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioTutoriaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCuUsuarioTutoriaLabel_idUT}"/>
+                        <h:outputText value="#{cuUsuarioTutoriaController.selected.idUT}" title="#{bundle.ViewCuUsuarioTutoriaTitle_idUT}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioTutoriaLabel_permiso}"/>
+                        <p:selectBooleanCheckbox value="#{cuUsuarioTutoriaController.selected.permiso}" disabled="true"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioTutoriaLabel_idUsuarioUT}"/>
+                        <h:outputText value="#{cuUsuarioTutoriaController.selected.idUsuarioUT}" title="#{bundle.ViewCuUsuarioTutoriaTitle_idUsuarioUT}"/>
+                        <h:outputText value="#{bundle.ViewCuUsuarioTutoriaLabel_idTutoriaUT}"/>
+                        <h:outputText value="#{cuUsuarioTutoriaController.selected.idTutoriaUT}" title="#{bundle.ViewCuUsuarioTutoriaTitle_idTutoriaUT}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CuUsuarioTutoriaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

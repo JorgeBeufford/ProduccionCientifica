@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+            <ui:define name="pageTitle">
+                Informe Artículos - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+            <ui:define name="content">                
+                <h:form id="CPublicacionBibliograficaListForm">
+                    <h2>Producción de artículos - Artículos</h2>
+                    <hr/>
+                    <p:dataTable id="produccionAcademica" value="#{controladorInforme.articulos}" var="resultado"
+                                 paginator="true" draggableColumns="true" widgetVar="tablaGrupos"
+                                 rows="10" rowsPerPageTemplate="10,50,100,200"
+                                 class="table table-striped" filteredValue="#{controladorInforme.filtrados}">
+                        <f:facet name="header">
+                            <p:outputPanel>
+                                <p:outputLabel value="Buscar un artículos:"/>
+                                <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
+                                <p:commandButton id="toggler" type="button" value="Columnas"/>
+                                <p:columnToggler datasource="produccionAcademica" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{controladorInforme.onToggle}" />
+                                </p:columnToggler>
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column sortBy="#{resultado.titulo}" exportable="#{controladorInforme.list[0]}" filterMatchMode="contains" filterBy="#{resultado.titulo}">
+                            <f:facet name="header">
+                                <h:outputText value="Título"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.coautores}" exportable="#{controladorInforme.list[1]}">
+                            <f:facet name="header">
+                                <h:outputText value="Autor(es)"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.coautores}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.anio}" exportable="#{controladorInforme.list[2]}">
+                            <f:facet name="header">
+                                <h:outputText value="Año"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.idioma}" exportable="#{controladorInforme.list[3]}">
+                            <f:facet name="header">
+                                <h:outputText value="Idioma"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.idioma}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.nombreDivulgador}" exportable="#{controladorInforme.list[4]}">
+                            <f:facet name="header">
+                                <h:outputText value="Revista indexada"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.nombreDivulgador}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.codigoDivulgador}" exportable="#{controladorInforme.list[5]}">
+                            <f:facet name="header">
+                                <h:outputText value="ISSN"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.codigoDivulgador}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.pais}" exportable="#{controladorInforme.list[6]}">
+                            <f:facet name="header">
+                                <h:outputText value="Pais"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.pais}" style="font-size: 14px"/>
+                        </p:column>
+                        <p:column sortBy="#{resultado.facultad}" exportable="#{controladorInforme.list[7]}">
+                            <f:facet name="header">
+                                <h:outputText value="Facultad"/>
+                            </f:facet>
+                            <h:outputText value="#{resultado.facultad}" style="font-size: 14px"/>
+                        </p:column>
+                        <f:facet name="footer" >
+                            <h:commandLink value="Generar reporte" title="Produccion Academica - Artículos" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="produccionAcademica" fileName="Producción Académica - Articulos" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>     
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

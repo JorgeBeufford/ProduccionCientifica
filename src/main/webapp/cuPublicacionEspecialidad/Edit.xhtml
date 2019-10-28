@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuPublicacionEspecialidadEditDlg" widgetVar="CuPublicacionEspecialidadEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuPublicacionEspecialidadTitle}">
+            <h:form id="CuPublicacionEspecialidadEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuPublicacionEspecialidadController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuPublicacionEspecialidadLabel_idPE}" for="idPE" />
+                        <p:inputText id="idPE" value="#{cuPublicacionEspecialidadController.selected.idPE}" title="#{bundle.EditCuPublicacionEspecialidadTitle_idPE}" required="true" requiredMessage="#{bundle.EditCuPublicacionEspecialidadRequiredMessage_idPE}"/>
+                        <p:outputLabel value="#{bundle.EditCuPublicacionEspecialidadLabel_idPublicacionPE}" for="idPublicacionPE" />
+                        <p:selectOneMenu id="idPublicacionPE" value="#{cuPublicacionEspecialidadController.selected.idPublicacionPE}" required="true" requiredMessage="#{bundle.EditCuPublicacionEspecialidadRequiredMessage_idPublicacionPE}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cPublicacionBibliograficaController.itemsAvailableSelectOne}"
+                                           var="idPublicacionPEItem"
+                                           itemValue="#{idPublicacionPEItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuPublicacionEspecialidadLabel_idEspecialidadPE}" for="idEspecialidadPE" />
+                        <p:selectOneMenu id="idEspecialidadPE" value="#{cuPublicacionEspecialidadController.selected.idEspecialidadPE}" required="true" requiredMessage="#{bundle.EditCuPublicacionEspecialidadRequiredMessage_idEspecialidadPE}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cEspecialidadController.itemsAvailableSelectOne}"
+                                           var="idEspecialidadPEItem"
+                                           itemValue="#{idEspecialidadPEItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuPublicacionEspecialidadController.update}" value="#{bundle.Save}" update="display,:CuPublicacionEspecialidadListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuPublicacionEspecialidadEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuPublicacionEspecialidadEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

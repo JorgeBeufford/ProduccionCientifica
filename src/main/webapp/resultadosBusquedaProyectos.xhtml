@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+        <ui:composition template="#{controladorInicial.templateInicial()}">
+            <ui:define name="pageTitle">
+                Busqueda de proyectos
+            </ui:define>
+            <ui:define name="content">
+                <h:form>
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Búsqueda" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
+                    <div style="width: 22%">
+                        <p:outputPanel>
+                            <b>Proyectos</b>
+                            <hr style="border-color: #ffdd57;"/>
+                        </p:outputPanel>
+                        <h:form>
+                            <p:outputLabel value="Filtro por programa"/><br/><br/>
+                            <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusqueda.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
+                                <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
+                                <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
+                                               itemLabel="#{facultad.nombre}"
+                                               itemValue="#{facultad}"/>
+                                <p:ajax update="filtroPrograma"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusqueda.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false">
+                                <f:selectItem itemLabel="Programa" itemValue="#{null}"/>                                
+                                <f:selectItems value="#{cControladoraBusqueda.facultad.CProgramaList}" var="programa"
+                                               itemLabel="#{programa.nombre}"
+                                               itemValue="#{programa}"/>
+                            </p:selectOneMenu>
+                            <br/>
+                            <hr style="border-color: #ffdd57;"/>
+                            <p:outputLabel value="Filtro por área de conocimiento"/><br/><br/>
+                            <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusqueda.granArea}" style="width: 85%" autoWidth="false">
+                                <f:selectItem itemLabel="Gran área de conocimiento" itemValue=""/>                                    
+                                <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                <p:ajax update="txtArea txtEspecialidad"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="txtArea" value="#{cControladoraBusqueda.area}" style="width: 85%" autoWidth="false">
+                                <f:selectItem itemLabel="Área de conocimiento" itemValue=""/>
+                                <f:selectItems value="#{cControladoraBusqueda.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                <p:ajax update="txtEspecialidad"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraBusqueda.especilidad}" style="width: 85%" autoWidth="false">
+                                <f:selectItem itemLabel="Especialidad" itemValue="#{null}"/>
+                                <f:selectItems value="#{cControladoraBusqueda.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                            </p:selectOneMenu>
+                            <hr style="border-color: #ffdd57;"/>                          
+                            <p:outputLabel for="txtTipoProyecto">Tipo de proyecto:</p:outputLabel><br/><br/>
+                            <p:selectOneMenu id="txtTipoProyecto" style="width: 85%" >
+                                <f:selectItem itemLabel="Seleccione un tipo de proyecto" itemValue=""/>
+                                <f:selectItem itemValue="Investigación y desarrollo" itemLabel="Investigación y desarrollo"/>
+                                <f:selectItem itemValue="Investigación, desarrollo e innovación" itemLabel="Investigación, desarrollo e innovación"/>
+                                <f:selectItem itemValue="Extensión y responsabilidad social en CTel" itemLabel="Extensión y responsabilidad social en CTel"/>
+                                <f:selectItem itemValue="Investigación-Creación" itemLabel="Investigación-Creación"/>
+                            </p:selectOneMenu><br/><br/>
+                            <p:outputLabel value="Año de iniciación:"/><br/><br/>
+                            <p:inputText value="#{cControladoraBusqueda.anioIniProyecto}" class="inputForm_busqueda"/><br/><br/>
+                            <p:outputLabel value="Año de finalización:"/><br/><br/>
+                            <p:inputText value="#{cControladoraBusqueda.anioFinProyecto}" class="inputForm_busqueda"/><br/><br/>
+                            <hr style="border-color: #ffdd57;"/>
+                            <center>
+                                <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusqueda.direccionarResultados()}"/>
+                            </center>
+                        </h:form>
+                    </div>
+                    <div style="width: 76%;">
+                        <p:outputPanel>
+                            Encontrado(s) <b>#{cControladoraBusqueda.resultadosProyectos().size()}</b> proyecto(s) sobre <b>#{cControladoraBusqueda.textoBusqueda}</b>
+                            <hr style="border-color: #ffdd57;"/>
+                        </p:outputPanel>
+                        <br/>
+                        <p:outputPanel>
+                            <h:dataTable id="datalistProyectos" value="#{cControladoraBusqueda.resultadosProyectos()}" var="proyecto"
+                                         class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Fecha de inicio" style="font-size: 18px"/>
+                                    </f:facet>
+                                    <h:outputText value="#{proyecto.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Proyecto" style="font-size: 18px"/>
+                                    </f:facet>
+                                    <b><h:outputText value="#{proyecto.titulo}" style="font-size: 16px"/></b><br/>
+                                    <h:outputText value="Tipo de proyecto: "/>
+                                    <h:outputText value="#{proyecto.tipo}"/><br/>
+                                    <h:outputText value="#{proyecto.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                    </h:outputText>
+                                    <a> - </a>
+                                    <h:outputText value="#{proyecto.fechaFinal}">
+                                        <f:convertDateTime parent="MM/dd/yyyy"/>
+                                    </h:outputText> <br/>
+                                    <h:outputLabel value="Instución participante: "/>
+                                    <h:outputText value="#{proyecto.institucion}, "/>
+                                    <h:outputText value="#{proyecto.participacionInstitucion}"/><br/>
+                                    <h:outputLabel value="Otras instituciones participantes : "/>
+                                    <h:outputText value="#{proyecto.otraInstitucion}"/><br/>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Autor(es)" style="font-size: 18px"/>
+                                    </f:facet>
+                                    <ui:repeat value="#{cControladoraBusqueda.investigadoresResultadoProyecto(proyecto)}" var="autores">                                
+                                        <a href="#{cControladoraBusqueda.direccionarPerfil(autores)}">
+                                            #{autores.displayName()}, 
+                                        </a>                                                         
+                                    </ui:repeat>
+                                </h:column>
+                            </h:dataTable>
+                        </p:outputPanel>
+                        <h:form>
+                            <p:dataTable id="datalist" value="#{cControladoraBusqueda.resultadosProyectos()}" var="item" 
+                                         paginator="true" draggableColumns="true"
+                                         rows="10"
+                                         rowsPerPageTemplate="10,20,30,40,50"
+                                         rendered="#{cControladoraPerfil.renderizarReporte()}"> 
+                                <f:facet name="header">
+                                    <p:outputPanel>                                
+                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: right"/>
+                                        <p:columnToggler datasource="datalist" trigger="toggler" />
+                                    </p:outputPanel>
+                                </f:facet>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.titulo}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_tipo}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.tipo}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_fechaInicio}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_fechaFinal}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.fechaFinal}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>                       
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_institucion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.institucion}"/>
+                                </p:column>  
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCProyectoTitle_numeroCC}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.numeroCC}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Otras instituciones participantes"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.otraInstitucion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Autor(es)"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.coautores}"/>
+                                </p:column>
+                                <f:facet name="footer" >
+                                    <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="datalist" fileName="Proyectos-#{cControladoraBusqueda.textoBusqueda}" />
+                                    </h:commandLink>
+                                </f:facet>
+                            </p:dataTable>                                       
+                        </h:form>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                </div>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>
