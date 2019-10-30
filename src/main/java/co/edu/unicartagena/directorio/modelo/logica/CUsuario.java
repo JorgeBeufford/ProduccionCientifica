@@ -52,6 +52,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CUsuario.findByAdministra", query = "SELECT c FROM CUsuario c WHERE c.administra = :administra"),
     @NamedQuery(name = "CUsuario.findByPrograma", query = "SELECT c FROM CUsuario c WHERE c.programa = :programa")})
 public class CUsuario implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioPU")
+    private List<CuUsuarioPatente> cuUsuarioPatenteList;
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
@@ -475,6 +477,15 @@ public class CUsuario implements Serializable {
     @Override
     public String toString() {
         return "co.edu.unicartagena.directorio.modelo.logica.CUsuario[ codigo=" + codigo + " ]";
+    }
+
+    @XmlTransient
+    public List<CuUsuarioPatente> getCuUsuarioPatenteList() {
+        return cuUsuarioPatenteList;
+    }
+
+    public void setCuUsuarioPatenteList(List<CuUsuarioPatente> cuUsuarioPatenteList) {
+        this.cuUsuarioPatenteList = cuUsuarioPatenteList;
     }
     
 }

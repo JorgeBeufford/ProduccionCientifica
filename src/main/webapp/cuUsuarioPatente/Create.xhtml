@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioPatenteCreateDlg" widgetVar="CuUsuarioPatenteCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuUsuarioPatenteTitle}">
+            <h:form id="CuUsuarioPatenteCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioPatenteController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCuUsuarioPatenteLabel_idPU}" for="idPU" />
+                        <p:inputText id="idPU" value="#{cuUsuarioPatenteController.selected.idPU}" title="#{bundle.CreateCuUsuarioPatenteTitle_idPU}" required="true" requiredMessage="#{bundle.CreateCuUsuarioPatenteRequiredMessage_idPU}"/>
+                        <p:outputLabel value="#{bundle.CreateCuUsuarioPatenteLabel_idUsuarioPU}" for="idUsuarioPU" />
+                        <p:selectOneMenu id="idUsuarioPU" value="#{cuUsuarioPatenteController.selected.idUsuarioPU}" required="true" requiredMessage="#{bundle.EditCuUsuarioPatenteRequiredMessage_idUsuarioPU}">
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="idUsuarioPUItem"
+                                           itemValue="#{idUsuarioPUItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCuUsuarioPatenteLabel_idPatentePU}" for="idPatentePU" />
+                        <p:selectOneMenu id="idPatentePU" value="#{cuUsuarioPatenteController.selected.idPatentePU}" required="true" requiredMessage="#{bundle.EditCuUsuarioPatenteRequiredMessage_idPatentePU}">
+                            <f:selectItems value="#{cPatenteController.itemsAvailableSelectOne}"
+                                           var="idPatentePUItem"
+                                           itemValue="#{idPatentePUItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuUsuarioPatenteController.create}" value="#{bundle.Save}" update="display,:CuUsuarioPatenteListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuUsuarioPatenteCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioPatenteCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

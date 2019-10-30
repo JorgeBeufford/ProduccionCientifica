@@ -6,28 +6,37 @@
       xmlns:p="http://primefaces.org/ui"
       xmlns:f="http://xmlns.jcp.org/jsf/core">
 
-    <body>
-
+    <h:body>
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
-
             <ui:define name="pageTitle">
                 Informe Libros - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
-
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Informe Libros" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CPublicacionBibliograficaListForm">
-                    <h2>Producción académica - Libros</h2>
+                    <h2>Producción libros: #{controladorInforme.libros.size()} libros</h2>
+                    <hr/>
                     <p:dataTable id="produccionAcademica" value="#{controladorInforme.libros}" var="resultado"
                                  paginator="true"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50"
-                                 class="table table-striped presentacion">
+                                 class="table table-striped">
                         <f:facet name="header">
-                            <p:outputPanel>
-                                <p:outputLabel value="Buscar un libro:"/>
-                                <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
-                                <p:commandButton id="toggler" type="button" value="Columnas"/>
+                            <p:outputPanel>                                
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                 <p:columnToggler datasource="produccionAcademica" trigger="toggler" />
+                                <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                    
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="produccionAcademica" fileName="Produccion Academica - Libros" encoding="ISO-8859-10"/>
+                                </h:commandLink>
                             </p:outputPanel>
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
@@ -87,8 +96,6 @@
                     </p:dataTable>
                 </h:form>
             </ui:define>
-
         </ui:composition>
-
-    </body>
+    </h:body>
 </html>

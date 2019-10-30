@@ -60,7 +60,7 @@
                         <div style="display: inline-flex">
                             <p:inputText value="#{controladorInicial.textoBusqueda}" placeholder="Buscar en directorio" class="inputForm_busqueda" style="float: left"/>
                             <p:selectOneMenu id="txtBuscarPor" value="#{controladorInicial.buscarPor}" style="border-radius: 0; min-width: min-content; float: left" >                                    
-                               <f:selectItem itemLabel="Publicaciones" itemValue="PB"/>
+                                <f:selectItem itemLabel="Publicaciones" itemValue="PB"/>
                                 <f:selectItem itemLabel="Investigadores" itemValue="IN"/>
                                 <f:selectItem itemLabel="Grupos" itemValue="GI"/>                                
                                 <f:selectItem itemLabel="Proyectos" itemValue="PY"/>                               
@@ -84,44 +84,57 @@
         <div id="center" class="container-center">
             <div id="bread">
                 <ui:insert name="breadCrumb"/>
-                
+
             </div>
-            <div id="left-gestion">
-                <ui:insert name="left"/>
-                <h:form>
-                    <p:panelMenu style="width:auto">
-                        <p:submenu label="Generación de informes">
-                            <p:submenu label="Producción bibliográfica">
-                                <p:menuitem value="Informe por artículos" outcome="/Administracion/Informes/informeArticulo"/>
-                                <p:menuitem value="Informe por libros" outcome="/Administracion/Informes/informeLibro"/>
-                                <p:menuitem value="Informe por capitulos de libros" outcome="/Administracion/Informes/informeCapituloLibro"/>
-                                <p:menuitem value="Informe por producto bibliográfico en general" outcome="/Administracion/Informes/informe"/>
+            <div class="content">
+                <div id="left-gestion">
+                    <ui:insert name="left"/>
+                    <h:form>
+                        <p:panelMenu style="width:auto">
+                            <p:submenu label="Generación de informes">
+                                <p:submenu label="Generación de nuevo conocimiento">
+                                    <p:menuitem value="Informe por artículos" outcome="/Administracion/Informes/informeArticulo"/>
+                                    <p:menuitem value="Informe por libros" outcome="/Administracion/Informes/informeLibro"/>
+                                    <p:menuitem value="Informe por capitulos de libros" outcome="/Administracion/Informes/informeCapituloLibro"/>
+                                    <p:menuitem value="Informe general" outcome="/Administracion/Informes/informe"/>
+                                </p:submenu>
+                                <p:submenu label="Apropiación social de conocimiento">
+                                    <p:menuitem value="Informe por contenido impreso"/>
+                                    <p:menuitem value="Informe por contenido multimedia"/>
+                                    <p:menuitem value="Eventos científicos" outcome="/Administracion/Informes/informeEventoCientifico"/>
+                                </p:submenu>
+                                <p:submenu label="Formación de recursos humanos">
+                                    <p:menuitem value="Trabajos dirigidos" outcome="/Administracion/Informes/informeTrabajoDirigido"/>                                
+                                </p:submenu>
+                                <p:submenu label="Desarrollo tecnológico e innovación">
+                                    <p:menuitem value="Informe por proyectos" outcome="/Administracion/Informes/informeProyecto"/>
+                                </p:submenu>
+
                             </p:submenu>
-                            <p:menuitem value="Informe por proyectos" outcome="/Administracion/Informes/informeProyecto"/>
-                        </p:submenu>
-                        <p:submenu label="Administracion de grupos de investigación">
-                            <p:menuitem value="Grupos de investigación" outcome="/Administracion/GruposInvestigacion/List"/>
-                            <p:menuitem value="Investigadores" outcome="/Administracion/Investigadores/investigadores"/>
-                        </p:submenu>
-                        <p:submenu label="Programas">
-                            <p:menuitem value="Producción por programas" outcome="/Administracion/Programas/Programas"/>                           
-                        </p:submenu>
-                        <p:submenu label="Líneas de investigación">
-                            <p:submenu label="Jerarquización de conocimiento">
-                                <p:menuitem value="Gran Area de conocimiento"/>
-                                <p:menuitem value="Area de conocimiento"/>
-                                <p:menuitem value="Especialización de conocimiento"/>
+                            <p:submenu label="Administracion de grupos de investigación">
+                                <p:menuitem value="Grupos de investigación" outcome="/Administracion/GruposInvestigacion/List"/>
+                                <p:menuitem value="Investigadores" outcome="/Administracion/Investigadores/investigadores"/>
                             </p:submenu>
-                            <p:menuitem value="Línea de investigación" outcome="/Administracion/LineaInvestigacion/lineaInvestigacion"/>
-                        </p:submenu>
-                        <p:submenu label="Solicutudes pendientes" >
-                            <p:menuitem value="Ver solicitudes pendientes" />
-                        </p:submenu>
-                    </p:panelMenu>
-                </h:form>
-            </div>
-            <div id="content" class="left_content">
-                <ui:insert name="content"/>
+                            <p:submenu label="Programas">
+                                <p:menuitem value="Producción por programas" outcome="/Administracion/Programas/Programas"/>                           
+                            </p:submenu>
+                            <p:submenu label="Líneas de investigación">
+                                <p:submenu label="Jerarquización de conocimiento">
+                                    <p:menuitem value="Gran Area de conocimiento"/>
+                                    <p:menuitem value="Area de conocimiento"/>
+                                    <p:menuitem value="Especialización de conocimiento"/>
+                                </p:submenu>
+                                <p:menuitem value="Línea de investigación" outcome="/Administracion/LineaInvestigacion/lineaInvestigacion"/>
+                            </p:submenu>
+                            <p:submenu label="Solicutudes pendientes" >
+                                <p:menuitem value="Ver solicitudes pendientes" />
+                            </p:submenu>
+                        </p:panelMenu>
+                    </h:form>
+                </div>
+                <div id="content" class="left_content">
+                    <ui:insert name="content"/>
+                </div>
             </div>
         </div>
         <footer>

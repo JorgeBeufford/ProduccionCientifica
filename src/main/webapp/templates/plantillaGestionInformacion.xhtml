@@ -91,7 +91,7 @@
         <div id="center" class="container-center">
             <div id="bread">
                 <ui:insert name="breadCrumb"/>
-                
+
             </div>
             <div id="left-gestion">
                 <ui:insert name="left"/>
@@ -116,7 +116,10 @@
                                 <p:menuitem value="Impreso" outcome="/Investigador/ContenidoImpreso/List"/>
                                 <p:menuitem value="Multimedia" outcome="/Investigador/ContenidoMultimedia/List"/>
                             </p:submenu>
-                            <p:menuitem value="Evento científicos" outcome="/Investigador/EventosCientificos/eventoCientifico"/>
+                            <p:menuitem value="Eventos científicos" outcome="/Investigador/EventosCientificos/eventoCientifico"/>
+                        </p:submenu>
+                        <p:submenu label="Producción técnica">
+                            <p:menuitem value="Patentes" outcome="/Investigador/Patentes/patente"/>
                         </p:submenu>
                         <p:submenu label="Otros">
                             <p:menuitem value="Proyectos" outcome="/Investigador/Proyectos/proyectos"/>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuPatenteEspecialidadEditDlg" widgetVar="CuPatenteEspecialidadEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuPatenteEspecialidadTitle}">
+            <h:form id="CuPatenteEspecialidadEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuPatenteEspecialidadController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuPatenteEspecialidadLabel_idEP}" for="idEP" />
+                        <p:inputText id="idEP" value="#{cuPatenteEspecialidadController.selected.idEP}" title="#{bundle.EditCuPatenteEspecialidadTitle_idEP}" required="true" requiredMessage="#{bundle.EditCuPatenteEspecialidadRequiredMessage_idEP}"/>
+                        <p:outputLabel value="#{bundle.EditCuPatenteEspecialidadLabel_idEspecialidadEP}" for="idEspecialidadEP" />
+                        <p:selectOneMenu id="idEspecialidadEP" value="#{cuPatenteEspecialidadController.selected.idEspecialidadEP}" required="true" requiredMessage="#{bundle.EditCuPatenteEspecialidadRequiredMessage_idEspecialidadEP}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cEspecialidadController.itemsAvailableSelectOne}"
+                                           var="idEspecialidadEPItem"
+                                           itemValue="#{idEspecialidadEPItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuPatenteEspecialidadLabel_idPatenteEP}" for="idPatenteEP" />
+                        <p:selectOneMenu id="idPatenteEP" value="#{cuPatenteEspecialidadController.selected.idPatenteEP}" required="true" requiredMessage="#{bundle.EditCuPatenteEspecialidadRequiredMessage_idPatenteEP}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cPatenteController.itemsAvailableSelectOne}"
+                                           var="idPatenteEPItem"
+                                           itemValue="#{idPatenteEPItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuPatenteEspecialidadController.update}" value="#{bundle.Save}" update="display,:CuPatenteEspecialidadListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuPatenteEspecialidadEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuPatenteEspecialidadEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

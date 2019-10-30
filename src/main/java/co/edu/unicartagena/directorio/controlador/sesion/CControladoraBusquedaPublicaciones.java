@@ -289,7 +289,7 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
 
     public List<CPublicacionBibliografica> getPublicaciones() {
         if (this.publicaciones == null) {
-            this.publicaciones = ejbFacadePublicacion.findAll();
+            this.publicaciones = resultadoPublicaciones();
         }
         return publicaciones;
     }

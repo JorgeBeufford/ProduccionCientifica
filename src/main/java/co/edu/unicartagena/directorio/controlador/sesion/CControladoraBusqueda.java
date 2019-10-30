@@ -16,7 +16,6 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
-import javax.faces.bean.SessionScoped;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 
@@ -27,11 +26,7 @@ import javax.faces.context.FacesContext;
 @ManagedBean(name = "cControladoraBusqueda")
 @ViewScoped
 public class CControladoraBusqueda extends ControladorInicial implements Serializable {
-
-    @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;
-    @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
+    
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade ejbFacadeGrupo;
     @EJB
@@ -46,8 +41,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
 
     protected CFacultad facultad;
     protected CPrograma programa;
-
-    private String líneaInvestigacionInvestigador;
+    
     private String grupoInvestigacion;
 
     private String líneaInvestigacionGrupo;
@@ -118,139 +112,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
         }
 
         return nuevasPalabras.toArray(new String[nuevasPalabras.size()]);
-    }
-
-    public void renderizarProducto() {
-        switch (tipoProducto) {
-            case "TP":
-                renderBibliografico = true;
-                renderProyecto = true;
-                renderTut = true;
-                break;
-            case "PB":
-                renderBibliografico = false;
-                renderProyecto = true;
-                renderTut = true;
-                break;
-            case "PR":
-                renderBibliografico = true;
-                renderProyecto = false;
-                renderTut = true;
-                break;
-            case "TU":
-                renderBibliografico = true;
-                renderProyecto = true;
-                renderTut = false;
-                break;
-        }
-    }
-
-    public List<CUsuario> resultadosInvestigador() {
-        textoBusqueda = textoBusqueda.replace("  ", " ");
-        while (textoBusqueda.substring(0, 1).equals(" ")) {
-            textoBusqueda = textoBusqueda.substring(1, textoBusqueda.length());
-        }
-        String[] palabras = textoBusqueda.split(" ");
-        List<CUsuario> investigadores = ejbFacadeUsuario.findAll();
-        investigadores.remove(ejbFacadeUsuario.find("123456789"));
-        List<CUsuario> resultados = new ArrayList<>();
-
-        if (this.especilidad != null) {
-            boolean esta = false;
-            int i = 0;
-            while (i < investigadores.size()) {
-                for (int j = 0; j < investigadores.get(i).getCuUsuarioEspecialidadList().size(); j++) {
-                    if (investigadores.get(i).getCuUsuarioEspecialidadList().get(j).getIdEspecialidadUE().equals(this.especilidad)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    investigadores.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        }
-
-        if ((this.líneaInvestigacionInvestigador != null) && (!this.líneaInvestigacionInvestigador.equals(""))) {
-            boolean esta = false;
-            int i = 0;
-            while (i < investigadores.size()) {
-                for (int j = 0; j < investigadores.get(i).getCuUsuarioLineaList().size(); j++) {
-                    if (investigadores.get(i).getCuUsuarioLineaList().get(j).getIdLineaUL().getNombre().equalsIgnoreCase(líneaInvestigacionInvestigador)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    investigadores.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        }
-
-        if (this.programa != null) {
-            boolean esta = false;
-            int i = 0;
-            while (i < investigadores.size()) {
-                for (int j = 0; j < investigadores.get(i).getCuUsuarioGiList().size(); j++) {
-                    if (investigadores.get(i).getCuUsuarioGiList().get(j).getCodigoGI().getIdGrupoPrograma().equals(programa)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    investigadores.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        } else if (this.facultad != null) {
-            boolean esta = false;
-            int i = 0;
-            while (i < investigadores.size()) {
-                for (int j = 0; j < investigadores.get(i).getCuUsuarioGiList().size(); j++) {
-                    if (investigadores.get(i).getCuUsuarioGiList().get(j).getCodigoGI().getIdGrupoPrograma().getCodFacultadP().equals(facultad)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    investigadores.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        }
-
-        if (!textoBusqueda.equals("")) {
-            for (CUsuario resultado : investigadores) {
-                if (palabras.length != 0) {
-                    for (String palabra : palabras) {
-                        if (resultado.nombreCompleto().contains(palabra.toUpperCase())) {
-                            resultados.add(resultado);
-                            break;
-                        }
-                    }
-                } else {
-                    if (resultado.nombreCompleto().contains(textoBusqueda.toUpperCase())) {
-                        resultados.add(resultado);
-                    }
-                }
-            }
-
-            for (CUsuario investigadore : investigadores) {
-                for (int j = 0; j < investigadore.getCuUsuarioGiList().size(); j++) {
-                    if ((investigadore.getCuUsuarioGiList().get(j).getCodigoGI().getNombre().toUpperCase().contains(textoBusqueda.toUpperCase())) && (!resultados.contains(investigadore))) {
-                        resultados.add(investigadore);
-                        break;
-                    }
-                }
-            }
-        } else {
-            return investigadores;
-        }
-
-        return resultados;
-    }
+    } 
 
     public List<CProyecto> resultadosProyectos() {
         textoBusqueda = textoBusqueda.toUpperCase();
@@ -345,111 +207,8 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
             }
         }
         return resultados;
-    }
+    }    
 
-    public List<CGrupoDeInvestigacion> resultadosGrupos() {
-        textoBusqueda = textoBusqueda.toUpperCase();
-        textoBusqueda = textoBusqueda.replace("  ", " ");
-        String[] palabras = textoBusqueda.split(" ");
-        List<CGrupoDeInvestigacion> grupos = ejbFacadeGrupo.findAll();
-        List<CGrupoDeInvestigacion> resultados = new ArrayList<>();
-
-        if ((this.líneaInvestigacionGrupo != null) && (!this.líneaInvestigacionGrupo.equals(""))) {
-            int i = 0;
-            boolean esta = false;
-            while (i < grupos.size()) {
-                for (int j = 0; j < grupos.get(i).getCuGrupoLineaList().size(); j++) {
-                    if (grupos.get(i).getCuGrupoLineaList().get(j).getIdLineaGL().getNombre().equals(this.líneaInvestigacionGrupo)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    grupos.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        }
-
-        if (this.programa != null) {
-            int i = 0;
-            while (i < grupos.size()) {
-                if (grupos.get(i).getIdGrupoPrograma().equals(this.programa)) {
-                    i++;
-                } else {
-                    grupos.remove(i);
-                }
-            }
-        }
-
-        if ((this.clasificacion != null) && (this.clasificacion.equals(""))) {
-            int i = 0;
-            while (i < grupos.size()) {
-                if (grupos.get(i).getClasificacion().equals(this.clasificacion)) {
-                    i++;
-                } else {
-                    grupos.remove(i);
-                }
-            }
-        }
-
-        for (CGrupoDeInvestigacion resultado : grupos) {
-            if (palabras.length != 0) {
-                for (String palabra : palabras) {
-                    if (resultado.getNombre().toUpperCase().contains(palabra)) {
-                        if (!resultados.contains(resultado)) {
-                            resultados.add(resultado);
-                        }
-                        break;
-                    }
-                }
-            } else if (resultado.getNombre().toUpperCase().contains(textoBusqueda)) {
-                if (!resultados.contains(resultado)) {
-                    resultados.add(resultado);
-                }
-            }
-        }
-
-        for (CGrupoDeInvestigacion resultado : grupos) {
-            for (CuUsuarioGi integranteGrupo : resultado.getCuUsuarioGiList()) {
-                if (palabras.length != 0) {
-                    for (String palabra : palabras) {
-                        if (integranteGrupo.getCodigoUsuario().nombreCompleto().contains(palabra)) {
-                            if (!resultados.contains(resultado)) {
-                                resultados.add(resultado);
-                            }
-                            break;
-                        }
-                    }
-                } else if (integranteGrupo.getCodigoUsuario().nombreCompleto().contains(textoBusqueda)) {
-                    if (!resultados.contains(resultado)) {
-                        resultados.add(resultado);
-                    }
-                }
-            }
-        }
-
-        return resultados;
-    }
-
-//    public void direccionarResultadosGestionInformacion() throws IOException {
-//        String redireccion = "";
-//        switch (buscarPor) {
-//            case "IN":
-//                redireccion = "/Directorio/faces/resultadosBusquedaInvestigador.xhtml?search=" + textoBusqueda;
-//                break;
-//            case "PB":
-//                redireccion = "/Directorio/faces/resultadosBusquedaPublicacion.xhtml?search=" + textoBusqueda;
-//                break;
-//            case "PY":
-//                redireccion = "/Directorio/faces/resultadosBusquedaProyectos.xhtml?search=" + textoBusqueda;
-//                break;
-//            case "GI":
-//                redireccion = "/Directorio/faces/resultadosBusquedaGrupos.xhtml?search=" + textoBusqueda;
-//                break;
-//        }
-//        FacesContext.getCurrentInstance().getExternalContext().redirect(redireccion);
-//    }
     public String direccionarPerfil(CUsuario usuario) {
         try {
             return "/Directorio/faces/ficha.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();
@@ -582,14 +341,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
 
     public void setPrograma(CPrograma programa) {
         this.programa = programa;
-    }
-
-    public String getLíneaInvestigacionInvestigador() {
-        return líneaInvestigacionInvestigador;
-    }
-
-    public void setLíneaInvestigacionInvestigador(String líneaInvestigacionInvestigador) {
-        this.líneaInvestigacionInvestigador = líneaInvestigacionInvestigador;
     }
 
     public String getGrupoInvestigacion() {

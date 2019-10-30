@@ -22,63 +22,63 @@
                     <div style="width: 22%">
                         <p:outputPanel>
                             <b>Investigadores</b>
-                            <hr style="border-color: #ffdd57;"/>
+                            <hr/>
                         </p:outputPanel>
                         <h:form>
                             <p:outputLabel value="Filtro por programa"/><br/><br/>
-                            <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusqueda.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
+                            <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusquedaInvestigador.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
                                 <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
                                 <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
                                                itemLabel="#{facultad.nombre}"
                                                itemValue="#{facultad}"/>
                                 <p:ajax update="filtroPrograma"/>
                             </p:selectOneMenu>
-                            <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusqueda.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false">
+                            <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusquedaInvestigador.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.facultad == null}">
                                 <f:selectItem itemLabel="Programa" itemValue="#{null}"/>                                
-                                <f:selectItems value="#{cControladoraBusqueda.facultad.CProgramaList}" var="programa"
+                                <f:selectItems value="#{cControladoraBusquedaInvestigador.facultad.CProgramaList}" var="programa"
                                                itemLabel="#{programa.nombre}"
                                                itemValue="#{programa}"/>
                             </p:selectOneMenu>
                             <br/>
-                            <hr style="border-color: #ffdd57;"/>
+                            <hr/>
                             <p:outputLabel value="Filtro por área de conocimiento"/><br/><br/>
-                            <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusqueda.granArea}" style="width: 85%" autoWidth="false">
+                            <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusquedaInvestigador.granArea}" style="width: 85%" autoWidth="false">
                                 <f:selectItem itemLabel="Gran área de conocimiento" itemValue=""/>                                    
                                 <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
                                 <p:ajax update="txtArea txtEspecialidad"/>
                             </p:selectOneMenu>
-                            <p:selectOneMenu id="txtArea" value="#{cControladoraBusqueda.area}" style="width: 85%" autoWidth="false">
+                            <p:selectOneMenu id="txtArea" value="#{cControladoraBusquedaInvestigador.area}" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.granArea == null}">
                                 <f:selectItem itemLabel="Área de conocimiento" itemValue=""/>
-                                <f:selectItems value="#{cControladoraBusqueda.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                <f:selectItems value="#{cControladoraBusquedaInvestigador.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
                                 <p:ajax update="txtEspecialidad"/>
                             </p:selectOneMenu>
-                            <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraBusqueda.especilidad}" style="width: 85%" autoWidth="false">
+                            <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraBusquedaInvestigador.especilidad}" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.area == null || cControladoraBusquedaInvestigador.granArea == null}">
                                 <f:selectItem itemLabel="Especialidad" itemValue="#{null}"/>
-                                <f:selectItems value="#{cControladoraBusqueda.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                <f:selectItems value="#{cControladoraBusquedaInvestigador.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
                             </p:selectOneMenu>
-                            <hr style="border-color: #ffdd57;"/>                          
+                            <hr/>                          
                             <p:outputLabel value="Línea de investigación:"/><br/><br/>
-                            <p:inputText class="inputForm_busqueda" value="#{cControladoraBusqueda.líneaInvestigacionInvestigador}"/><br/><br/>                            
-                            <hr style="border-color: #ffdd57;"/>
+                            <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaInvestigador.linea}"/><br/><br/>                            
+                            <hr/>
                             <center>
-                                <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusqueda.direccionarResultados()}"/>
+                                <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusquedaInvestigador.busquedaAvanzada()}"/>
                             </center>
                         </h:form>
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusqueda.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusqueda.textoBusqueda}</b>
-                            <hr style="border-color: #ffdd57;"/>
+                            Encontrado(s) <b>#{cControladoraBusquedaInvestigador.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusquedaInvestigador.textoBusqueda}</b>
+                            <hr/>
                         </p:outputPanel>
                         <br/>
                         <p:outputPanel>
-                            <h:dataTable id="datalistInvestigadores" value="#{cControladoraBusqueda.resultadosInvestigador()}" var="item" 
+                            <h:dataTable id="datalistInvestigadores" value="#{cControladoraBusquedaInvestigador.resultadosInvestigador()}" var="item" 
                                          class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
                                 <p:column sortBy="#{item.displayName()}">
                                     <f:facet name="header">
                                         <h:outputText value="Investigador"/>
                                     </f:facet>
-                                    <h:outputLink value="#{cControladoraBusqueda.direccionarPerfil(item)}" target="_blank">
+                                    <h:outputLink value="#{cControladoraBusquedaInvestigador.direccionarPerfil(item)}" target="_blank" class="busqueda">
                                         #{item.displayName()}
                                     </h:outputLink>
                                 </p:column>                        
@@ -92,10 +92,11 @@
                                     <f:facet name="header">
                                         <h:outputText value="Grupos de investigación"/>
                                     </f:facet>
-                                    <ui:repeat value="#{cControladoraBusqueda.gruposResultadoInvestigador(item)}" var="grupo">
-                                        <a href="#{cControladoraBusqueda.direccionarGrupos(grupo)}">
-                                            #{grupo.nombre}, 
+                                    <ui:repeat value="#{cControladoraBusquedaInvestigador.gruposResultadoInvestigador(item)}" var="grupo">
+                                        <a href="#{cControladoraBusquedaInvestigador.direccionarGrupos(grupo)}" class="busqueda">
+                                            #{grupo.nombre} 
                                         </a>
+                                        <br/>
                                     </ui:repeat>
                                 </p:column>
                                 <p:column sortBy="#{item.programa}">
@@ -107,7 +108,7 @@
                             </h:dataTable>
                         </p:outputPanel>
                         <h:form>
-                            <p:dataTable id="datalist" value="#{cControladoraBusqueda.resultadosInvestigador()}" var="item"                                 
+                            <p:dataTable id="datalist" value="#{cControladoraBusquedaInvestigador.resultadosInvestigador()}" var="item"                                 
                                          paginator="true" draggableColumns="true"
                                          rowKey="#{item.codigo}"
                                          rows="50"
@@ -115,8 +116,12 @@
                                          rendered="#{cControladoraPerfil.renderizarReporte()}">
                                 <f:facet name="header">
                                     <p:outputPanel>                                
-                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: right"/>
+                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                         <p:columnToggler datasource="datalist" trigger="toggler" />
+                                        <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                
+                                            <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                            <p:dataExporter type="xls" target="datalist" fileName="Investigadores-#{cControladoraBusquedaInvestigador.textoBusqueda}" />
+                                        </h:commandLink>
                                     </p:outputPanel>
                                 </f:facet>
                                 <p:column sortBy="#{item.displayName()}">
@@ -147,14 +152,14 @@
                                     <f:facet name="header">
                                         <h:outputText value="Producción"/>
                                     </f:facet>
-                                    <h:outputLink value="#{cControladoraBusqueda.direccionarPerfil(item)}" target="_blank">
+                                    <h:outputLink value="#{cControladoraBusquedaInvestigador.direccionarPerfil(item)}" target="_blank">
                                         Ver Perfil
                                     </h:outputLink>  
                                 </p:column>
                                 <f:facet name="footer" >
                                     <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                
                                         <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
-                                        <p:dataExporter type="xls" target="datalist" fileName="Investigadores-#{cControladoraBusqueda.textoBusqueda}" />
+                                        <p:dataExporter type="xls" target="datalist" fileName="Investigadores-#{cControladoraBusquedaInvestigador.textoBusqueda}" />
                                     </h:commandLink>
                                 </f:facet>
                             </p:dataTable>                    

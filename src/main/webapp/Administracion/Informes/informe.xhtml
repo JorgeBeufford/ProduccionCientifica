@@ -8,21 +8,34 @@
 
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
-            <ui:define name="pageTitle"> Informe Bilbiográfico General - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="pageTitle"> Informe General - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="informeForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Informe General" class="presentacion"/>   
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CPublicacionBibliograficaListForm">                    
+                    <h2>Productos de generacion de nuevos conocimientos: #{controladorInforme.resultados.size()} productos</h2>
+                    <hr/>
                     <p:dataTable id="produccionAcademica" value="#{controladorInforme.resultados}" var="resultado"
                                  paginator="true"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50"
-                                 class="table table-striped presentacion">
+                                 class="table table-striped">
                         <f:facet name="header">
                             <f:facet name="header">
-                                <p:outputPanel>
-                                    <p:outputLabel value="Buscar un artículos:"/>
-                                    <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
-                                    <p:commandButton id="toggler" type="button" value="Columnas"/>
+                                <p:outputPanel>                                    
+                                    <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                     <p:columnToggler datasource="produccionAcademica" trigger="toggler" />
+                                    <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="produccionAcademica" fileName="Produccion Academica - Productos bibliográficos" encoding="ISO-8859-10"/>
+                                    </h:commandLink>
                                 </p:outputPanel>
                             </f:facet>
                         </f:facet>
@@ -58,10 +71,6 @@
                         </f:facet>                            
                     </p:dataTable>
                 </h:form>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
             </ui:define>
 
         </ui:composition>

@@ -10,27 +10,25 @@
 
     <h:body>    
         <ui:composition template="./../templates/plantillaGestionAdministracion.xhtml">
-
             <ui:define name="pageTitle">Administración - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="/Directorio/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
                         <p:menuitem value="Gestion vicerrectoría" class="presentacion"/>                       
                     </p:breadCrumb>
                 </h:form>
             </ui:define>
             <ui:define name="content">
-                <h3>#{controladorInicial.usuario.nombres}</h3>
-                <hr style="border-color: #ffdd57;"/>
-                <br/>
+                <h3>Vicerrectoría de investigaciones</h3>
+                <hr/>                
                 <p:outputPanel>
                     Fecha de ultimo ingreso al sistema:<br/>
                     <h:outputText value="#{controladorInicial.usuario.CSesion.ultimaSesion}">
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
                     </h:outputText><br/><br/>
                     Para leer y conocer los términos y condiciones del sistema haga en el enlace "Terminos de uso y Politicas de privacidad"<br/>
-                    <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank">
+                    <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank" class="busqueda">
                         Terminos de uso y Politicas de privacidad
                     </h:outputLink>
                 </p:outputPanel>

@@ -236,7 +236,7 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
                 if (this.volumen != null) {
                     informacion = "Vol " + this.volumen + ". ";
                 }
-                if (this.serie != null) {
+                if ((this.serie != null) && (!this.serie.equals(""))) {
                     informacion += "N° " + this.serie + ". ";
                 }
                 if (this.paginaInicial != null) {

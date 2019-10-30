@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CPatenteEditDlg" widgetVar="CPatenteEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCPatenteTitle}">
+            <h:form id="CPatenteEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cPatenteController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_numPatente}" for="numPatente" />
+                        <p:inputText id="numPatente" value="#{cPatenteController.selected.numPatente}" title="#{bundle.EditCPatenteTitle_numPatente}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_numPatente}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_titulo}" for="titulo" />
+                        <p:inputTextarea rows="4" cols="30" id="titulo" value="#{cPatenteController.selected.titulo}" title="#{bundle.EditCPatenteTitle_titulo}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_titulo}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_tipoPatente}" for="tipoPatente" />
+                        <p:inputText id="tipoPatente" value="#{cPatenteController.selected.tipoPatente}" title="#{bundle.EditCPatenteTitle_tipoPatente}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_tipoPatente}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_pais}" for="pais" />
+                        <p:inputText id="pais" value="#{cPatenteController.selected.pais}" title="#{bundle.EditCPatenteTitle_pais}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_pais}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_viaSolicitud}" for="viaSolicitud" />
+                        <p:inputText id="viaSolicitud" value="#{cPatenteController.selected.viaSolicitud}" title="#{bundle.EditCPatenteTitle_viaSolicitud}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_viaSolicitud}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_fechaSolicitud}" for="fechaSolicitud" />
+                        <p:calendar id="fechaSolicitud" pattern="MM/dd/yyyy" value="#{cPatenteController.selected.fechaSolicitud}" title="#{bundle.EditCPatenteTitle_fechaSolicitud}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaSolicitud}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_fechaExamen}" for="fechaExamen" />
+                        <p:calendar id="fechaExamen" pattern="MM/dd/yyyy" value="#{cPatenteController.selected.fechaExamen}" title="#{bundle.EditCPatenteTitle_fechaExamen}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaExamen}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_fechaObtencion}" for="fechaObtencion" />
+                        <p:calendar id="fechaObtencion" pattern="MM/dd/yyyy" value="#{cPatenteController.selected.fechaObtencion}" title="#{bundle.EditCPatenteTitle_fechaObtencion}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaObtencion}" showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_institucion}" for="institucion" />
+                        <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cPatenteController.selected.institucion}" title="#{bundle.EditCPatenteTitle_institucion}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_institucion}"/>
+                        <p:outputLabel value="#{bundle.EditCPatenteLabel_gaceta}" for="gaceta" />
+                        <p:inputTextarea rows="4" cols="30" id="gaceta" value="#{cPatenteController.selected.gaceta}" title="#{bundle.EditCPatenteTitle_gaceta}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_gaceta}"/>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cPatenteController.update}" value="#{bundle.Save}" update="display,:CPatenteListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CPatenteEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CPatenteEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

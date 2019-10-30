@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+            <ui:define name="pageTitle">
+                Informe Trabajos Dirigidos - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Informe Trabajos Dirigidos" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+            <ui:define name="content">
+                <h:form>
+                    <h2>Producción de trabajos dirigidos: #{cTutoriaController.items.size()} trabajos dirigidos</h2>
+                    <hr/>
+                    <p:dataTable id="datalist" value="#{cTutoriaController.items}" var="item"
+                                 paginator="true"
+                                 rowKey="#{item.idTutoria}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
+                                 >
+                        <f:facet name="header">
+                            <p:outputPanel>                                
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                <p:columnToggler datasource="datalist" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{controladorInforme.onToggle}" />
+                                </p:columnToggler>
+                                <h:commandLink value="Generar reporte" title="Trabajos dirigidos" class="reporte">                                
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="datalist" fileName="Producción Académica - Trabajos dirigidos" encoding="ISO-8859-10"/>
+                                </h:commandLink>
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Tipo de producto"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoProducto}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Título"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombre}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Fecha de inicio"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaInicio}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Fecha de finalización"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaFinalizacion}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Estudiante dirigido"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombreEstudiante}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Tipo de orientación"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoOrientacion}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Número de páginas"/>
+                            </f:facet>
+                            <h:outputText value="#{item.numpag}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Intitución"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Programa"/>
+                            </f:facet>
+                            <h:outputText value="#{item.programa}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Estado"/>
+                            </f:facet>
+                            <h:outputText value="#{item.estado}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Coautores"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>                        
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Trabajos dirigidos" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="datalist" fileName="Producción Académica - Trabajos dirigidos" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

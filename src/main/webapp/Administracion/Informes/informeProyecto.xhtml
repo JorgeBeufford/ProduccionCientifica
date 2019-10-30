@@ -11,20 +11,33 @@
             <ui:define name="pageTitle">
                 Informe Proyectos - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Informe Proyectos" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form>
+                    <h2>Producción de proyectos: #{cProyectoController.items.size()} proyectos</h2>
+                    <hr/>                    
                     <p:dataTable id="listaProyectos" value="#{cProyectoController.items}" var="item"                                 
                                  paginator="true" draggableColumns="true"
                                  rowKey="#{item.idProyecto}"
-                                 rows="10" class="table table-striped presentacion"
+                                 rows="10" class="table table-striped"
                                  rowsPerPageTemplate="10,20,30,40,50"
                                  >
                         <f:facet name="header">
-                            <p:outputPanel>
-                                <p:outputLabel value="Buscar un proyecto"/>
-                                <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
-                                <p:commandButton id="toggler" type="button" value="Columnas"/>
+                            <p:outputPanel>                                
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                 <p:columnToggler datasource="listaProyectos" trigger="toggler" />
+                                <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="listaProyectos" fileName="Produccion Academica - Proyectos" />
+                                </h:commandLink>
                             </p:outputPanel>
                         </f:facet>
                         <p:column sortBy="#{item.titulo}">
