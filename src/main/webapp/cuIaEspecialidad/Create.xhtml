@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuIaEspecialidadCreateDlg" widgetVar="CuIaEspecialidadCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuIaEspecialidadTitle}">
+            <h:form id="CuIaEspecialidadCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuIaEspecialidadController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCuIaEspecialidadLabel_idIAE}" for="idIAE" />
+                        <p:inputText id="idIAE" value="#{cuIaEspecialidadController.selected.idIAE}" title="#{bundle.CreateCuIaEspecialidadTitle_idIAE}" required="true" requiredMessage="#{bundle.CreateCuIaEspecialidadRequiredMessage_idIAE}"/>
+                        <p:outputLabel value="#{bundle.CreateCuIaEspecialidadLabel_idEspecialidadIAE}" for="idEspecialidadIAE" />
+                        <p:selectOneMenu id="idEspecialidadIAE" value="#{cuIaEspecialidadController.selected.idEspecialidadIAE}" required="true" requiredMessage="#{bundle.EditCuIaEspecialidadRequiredMessage_idEspecialidadIAE}">
+                            <f:selectItems value="#{cEspecialidadController.itemsAvailableSelectOne}"
+                                           var="idEspecialidadIAEItem"
+                                           itemValue="#{idEspecialidadIAEItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCuIaEspecialidadLabel_idInvestigacionIAE}" for="idInvestigacionIAE" />
+                        <p:selectOneMenu id="idInvestigacionIAE" value="#{cuIaEspecialidadController.selected.idInvestigacionIAE}" required="true" requiredMessage="#{bundle.EditCuIaEspecialidadRequiredMessage_idInvestigacionIAE}">
+                            <f:selectItems value="#{cInvestigacionAnimalController.itemsAvailableSelectOne}"
+                                           var="idInvestigacionIAEItem"
+                                           itemValue="#{idInvestigacionIAEItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuIaEspecialidadController.create}" value="#{bundle.Save}" update="display,:CuIaEspecialidadListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuIaEspecialidadCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuIaEspecialidadCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

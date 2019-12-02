@@ -38,6 +38,11 @@
     <class>co.edu.unicartagena.directorio.modelo.logica.CPatente</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuPatenteEspecialidad</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPatente</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CInvestigacionAnimal</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoIa</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoPatente</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuIaEspecialidad</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioIa</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.schema-generation.database.action" value="create"/>

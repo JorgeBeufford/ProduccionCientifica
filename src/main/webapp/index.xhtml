@@ -25,7 +25,7 @@
                         <ul>
                             <ui:repeat value="#{controladorInicial.conseguirGrupo(facultad)}" var="grupo">                        
                                 <li><h:link value="#{grupo.nombre}" outcome="#{controladorInicial.direccionarGrupos(grupo)}" class="presentacion"/></li>
-                            </ui:repeat>
+                                </ui:repeat>
                         </ul>
                         <hr style="border-color: #ffdd57;"/>
                     </ui:repeat>
@@ -88,7 +88,22 @@
                 -->
             </ui:define> 
         </ui:composition>                
+        <br />
+        <h:link outcome="/cInvestigacionAnimal/List" value="Show All CInvestigacionAnimal Items"/>
+        <br />
+        <h:link outcome="/cuGrupoIa/List" value="Show All CuGrupoIa Items"/>
+        <br />
+        <h:link outcome="/cuGrupoPatente/List" value="Show All CuGrupoPatente Items"/>
+        <br />
+        <h:link outcome="/cuIaEspecialidad/List" value="Show All CuIaEspecialidad Items"/>
+        <br />
+        <h:link outcome="/cuUsuarioIa/List" value="Show All CuUsuarioIa Items"/>
     </h:body>
+
+
+
+
+
 
 
 

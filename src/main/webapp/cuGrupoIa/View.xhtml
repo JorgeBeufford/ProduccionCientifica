@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuGrupoIaViewDlg" widgetVar="CuGrupoIaViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewCuGrupoIaTitle}">
+            <h:form id="CuGrupoIaViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoIaController.selected != null}">
+                        <h:outputText value="#{bundle.ViewCuGrupoIaLabel_idGIA}"/>
+                        <h:outputText value="#{cuGrupoIaController.selected.idGIA}" title="#{bundle.ViewCuGrupoIaTitle_idGIA}"/>
+                        <h:outputText value="#{bundle.ViewCuGrupoIaLabel_idGrupoGIA}"/>
+                        <h:outputText value="#{cuGrupoIaController.selected.idGrupoGIA}" title="#{bundle.ViewCuGrupoIaTitle_idGrupoGIA}"/>
+                        <h:outputText value="#{bundle.ViewCuGrupoIaLabel_idInvestigacionGIA}"/>
+                        <h:outputText value="#{cuGrupoIaController.selected.idInvestigacionGIA}" title="#{bundle.ViewCuGrupoIaTitle_idInvestigacionGIA}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="CuGrupoIaViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

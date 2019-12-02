@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuUsuarioIaEditDlg" widgetVar="CuUsuarioIaEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditCuUsuarioIaTitle}">
+            <h:form id="CuUsuarioIaEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuUsuarioIaController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditCuUsuarioIaLabel_idUIA}" for="idUIA" />
+                        <p:inputText id="idUIA" value="#{cuUsuarioIaController.selected.idUIA}" title="#{bundle.EditCuUsuarioIaTitle_idUIA}" required="true" requiredMessage="#{bundle.EditCuUsuarioIaRequiredMessage_idUIA}"/>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioIaLabel_idUsuarioUIA}" for="idUsuarioUIA" />
+                        <p:selectOneMenu id="idUsuarioUIA" value="#{cuUsuarioIaController.selected.idUsuarioUIA}" required="true" requiredMessage="#{bundle.EditCuUsuarioIaRequiredMessage_idUsuarioUIA}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cUsuarioController.itemsAvailableSelectOne}"
+                                           var="idUsuarioUIAItem"
+                                           itemValue="#{idUsuarioUIAItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.EditCuUsuarioIaLabel_idInvestigacionUIA}" for="idInvestigacionUIA" />
+                        <p:selectOneMenu id="idInvestigacionUIA" value="#{cuUsuarioIaController.selected.idInvestigacionUIA}" required="true" requiredMessage="#{bundle.EditCuUsuarioIaRequiredMessage_idInvestigacionUIA}">
+                            <f:selectItem itemLabel="#{bundle.SelectOneMessage}"/>
+                            <f:selectItems value="#{cInvestigacionAnimalController.itemsAvailableSelectOne}"
+                                           var="idInvestigacionUIAItem"
+                                           itemValue="#{idInvestigacionUIAItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuUsuarioIaController.update}" value="#{bundle.Save}" update="display,:CuUsuarioIaListForm:datalist,:growl" oncomplete="handleSubmit(args, 'CuUsuarioIaEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioIaEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>
