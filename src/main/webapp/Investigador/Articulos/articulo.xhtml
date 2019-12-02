@@ -8,6 +8,15 @@
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
             <ui:define name="pageTitle">Articulos - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Artículos" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CPublicacionBibliograficaListForm">
                     <p:dataTable id="ArticulosList" value="#{controladorArticulo.articulos}" var="item"
@@ -36,6 +45,7 @@
                 </h:form> 
                 <h:form id="CPublicacionBibliograficaCreateForm" rendered="#{controladorArticulo.renderCreate}">                    
                     <h:panelGroup>
+                        <br/>
                         <h2 style="text-align: center">Nuevo artículo</h2>
                         <hr/>
                         <p:outputPanel>
@@ -92,6 +102,7 @@
                             <p:outputLabel for="txtDOI" >DOI (Digital Object Identifier)</p:outputLabel>
                             <p:inputText id="txtDOI" class="inputForm" value="#{controladorArticulo.articulo.doi}"/>
                         </h:panelGrid>
+                        <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">

@@ -44,6 +44,7 @@ public class CuUsuarioGiController extends ControladorInicial implements Seriali
     public void init() {
         this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
     }
+
     public CuUsuarioGi getSelected() {
         return selected;
     }
@@ -113,7 +114,7 @@ public class CuUsuarioGiController extends ControladorInicial implements Seriali
     public void setItems(List<CuUsuarioGi> items) {
         this.items = items;
     }
-    
+
     private void persist(PersistAction persistAction, String successMessage) {
         if (selected != null) {
             setEmbeddableKeys();
@@ -154,6 +155,7 @@ public class CuUsuarioGiController extends ControladorInicial implements Seriali
         }
         return usuarios;
     }
+
     public CuUsuarioGi getCuUsuarioGi(java.lang.Integer id) {
         return getFacade().find(id);
     }

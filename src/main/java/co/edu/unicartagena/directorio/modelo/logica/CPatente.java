@@ -42,6 +42,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CPatente.findByFechaExamen", query = "SELECT c FROM CPatente c WHERE c.fechaExamen = :fechaExamen"),
     @NamedQuery(name = "CPatente.findByFechaObtencion", query = "SELECT c FROM CPatente c WHERE c.fechaObtencion = :fechaObtencion")})
 public class CPatente implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPatenteGPA")
+    private List<CuGrupoPatente> cuGrupoPatenteList;
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -243,6 +245,15 @@ public class CPatente implements Serializable {
     @Override
     public String toString() {
         return "co.edu.unicartagena.directorio.modelo.logica.CPatente[ numPatente=" + numPatente + " ]";
+    }
+
+    @XmlTransient
+    public List<CuGrupoPatente> getCuGrupoPatenteList() {
+        return cuGrupoPatenteList;
+    }
+
+    public void setCuGrupoPatenteList(List<CuGrupoPatente> cuGrupoPatenteList) {
+        this.cuGrupoPatenteList = cuGrupoPatenteList;
     }
     
 }

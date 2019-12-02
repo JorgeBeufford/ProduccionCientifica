@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.ejb.EJBException;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.SessionScoped;
 import javax.faces.context.FacesContext;
@@ -257,8 +258,16 @@ public class ControladorInicial implements Serializable {
     }
 
     public void cerrarSesion() {
-        this.usuario.getCSesion().setUltimaSesion(new Date());
-        this.ejbFacadeSesion.edit(this.usuario.getCSesion());
+        try {
+            this.usuario.getCSesion().setUltimaSesion(new Date());
+        } catch (NullPointerException e) {
+
+        }
+        try {
+            this.ejbFacadeSesion.edit(this.usuario.getCSesion());
+        } catch (EJBException e) {
+
+        }
         FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
     }
 

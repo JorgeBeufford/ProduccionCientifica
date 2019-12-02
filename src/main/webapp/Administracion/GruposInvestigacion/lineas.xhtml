@@ -7,21 +7,18 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core">
     <ui:composition>
 
-        <p:dialog id="CuGrupoLineaCreateDlg" widgetVar="CuGrupoLineaCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuGrupoLineaTitle}">
+        <p:dialog id="CuGrupoLineaCreateDlg" widgetVar="CuGrupoLineaCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="Línea de investigación">
             <h:form id="CuGrupoLineaCreateForm">
                 <h:panelGroup id="display">
-                    <p:panelGrid columns="2" rendered="#{cuGrupoLineaController.selected != null}">
+                    <p:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}">
                         <h:outputLabel value="Grupo de investigacion: "/>
                         <h:outputText value="#{cGrupoDeInvestigacionController.selected.nombre}"/>
-                        <p:outputLabel value="#{bundle.CreateCuGrupoLineaLabel_idLinea}" for="idLinea" />
-                        <p:selectOneMenu id="idLinea" value="#{cuGrupoLineaController.selected.idLineaGL}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idLinea}">
-                            <f:selectItems value="#{cuGrupoLineaController.lineasAvailableSelectOne}"
-                                           var="idLineaItem"
-                                           itemValue="#{idLineaItem}"
-                                           itemLabel="#{idLineaItem.nombre}"/>
-                        </p:selectOneMenu>
+                        <p:outputLabel value="Línea de investigación:" for="idLinea" />
+                        <h:inputText id="idLinea" value="#{cGrupoDeInvestigacionController.lineaDeInvestigacion.nombre}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idLinea}" class="inputForm"/>
+                        <p:outputLabel value="Estado Activo:"/>
+                        <p:selectBooleanCheckbox id="activo" value="#{cGrupoDeInvestigacionController.lineaDeInvestigacion.activo}" required="true" requiredMessage="#{bundle.EditCLineaRequiredMessage_activo}"/>
                     </p:panelGrid>
-                    <p:commandButton actionListener="#{cuGrupoLineaController.create}" value="#{bundle.Save}" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuGrupoLineaCreateDialog');"/>
+                    <p:commandButton actionListener="#{cGrupoDeInvestigacionController.insertarLinea()}" value="#{bundle.Save}" update="display,:CGrupoDeInvestigacionEditForm:dataLineas,:growl" oncomplete="handleSubmit(args,'CuGrupoLineaCreateDialog');"/>
                     <p:commandButton value="#{bundle.Cancel}" onclick="CuGrupoLineaCreateDialog.hide()"/>
                 </h:panelGroup>
             </h:form>

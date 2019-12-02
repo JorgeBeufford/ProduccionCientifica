@@ -10,52 +10,42 @@
             <ui:define name="pageTitle">#{cControladoraGrupo.grupo.nombre} - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
             <ui:define name="content">
                 <h:form id="GrupoDeinvestigacion">
-                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
-                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
-                        <p:menuitem value="#{cControladoraGrupo.grupo.nombre}" class="presentacion"/>
-                    </p:breadCrumb>
-                    <h1>#{cControladoraGrupo.grupo.nombre}</h1>
-                    <hr style="border-color: #ffdd57;"/>
-                    <h:outputLabel value="Codigo: " class="presentacionLabel"/>
-                    <h:outputText value="#{cControladoraGrupo.grupo.codigo}" class="presentacion"/>
-                    <br/>
-                    <br/>
-                    <h:outputLabel value="Líder: " class="presentacionLabel"/>
-                    <h:link rendered="#{cControladoraGrupo.direccionarLider()!=''}" outcome="#{cControladoraGrupo.direccionarLider()}" value="#{cControladoraGrupo.lider().displayName()}" target="_blank" class="presentacion"/>
-                    <br/>
-                    <br/>
-                    <h:outputLabel value="Sitio del grupo en Colciencias: " class="presentacionLabel"/>
-                    <a href="#{cControladoraGrupo.grupo.grupLAC}" target="_blank" class="presentacion">
-                        #{cControladoraGrupo.grupo.grupLAC}
-                    </a>
-                    <br/>
-                    <br/>
-                    <h:outputLabel value="Presentacion:" class="presentacionLabel"/>
-                    <h:outputText value="#{cControladoraGrupo.grupo.presentacion}" escape="false" class="presentacion"/>
-                    <h:outputText value="#{cControladoraGrupo.grupo.descripcion}" escape="false" class="presentacion"/>
-                    <h:outputLabel value="Lineas de investigación: " class="presentacionLabel" style="display: block"/>
-                    <br/>
-                    <h:dataTable value="#{cControladoraGrupo.unionesGL}" var="Glinea" class="presentacion">
-                        <h:column>
-                            <li type="1">#{Glinea.idLineaGL.nombre}</li>
-                        </h:column>
-                    </h:dataTable>
-                    <br/>
-                    <br/>
-                    <h:outputLabel value="Integrantes: " class="presentacionLabel"/>
-                    <br/>
-                    <h:dataTable value="#{cControladoraGrupo.unionesUGI}" var="usuario" class="presentacion">
-                        <h:column>
-                            <h:link rendered="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)!=''}" outcome="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)}" target="_blank" class="presentacion">
-                                <li>#{usuario.codigoUsuario.displayName()}</li>
-                            </h:link>
-                        </h:column>
-                    </h:dataTable>
-                    <br/>
-                    <h:outputLabel value="Publicaciones: " class="presentacionLabel"/>
-                    <br/>
-                    <br/>
                     <p:outputPanel>
+                        <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
+                            <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                            <p:menuitem value="#{cControladoraGrupo.grupo.nombre}" class="presentacion"/>
+                        </p:breadCrumb>
+                        <h1>#{cControladoraGrupo.grupo.nombre}</h1>
+                        <hr style="border-color: #ffdd57;"/>
+                        <h:outputLabel value="Codigo: " class="presentacionLabel"/>
+                        <h:outputText value="#{cControladoraGrupo.grupo.codigo}" class="presentacion"/>
+                        <br/>                        
+                        <h:outputLabel value="Líder: " class="presentacionLabel"/>
+                        <h:link rendered="#{cControladoraGrupo.direccionarLider()!=''}" outcome="#{cControladoraGrupo.direccionarLider()}" value="#{cControladoraGrupo.lider().displayName()}" target="_blank" class="presentacion"/>                        
+                        <br/>
+                        <h:outputLabel value="Sitio del grupo en Colciencias: " class="presentacionLabel"/>
+                        <a href="#{cControladoraGrupo.grupo.grupLAC}" target="_blank" class="presentacion">
+                            #{cControladoraGrupo.grupo.grupLAC}
+                        </a>                      
+                        <br/>
+                        <h:outputLabel value="Clasificación en Colciencias: " class="presentacionLabel"/>
+                        <h:outputText value="#{cControladoraGrupo.grupo.clasificacion}"/> <br/>
+                        <h:outputLabel value="Presentacion:" class="presentacionLabel"/>
+                        <h:outputText value="#{cControladoraGrupo.grupo.presentacion}" escape="false" class="presentacion"/>
+                        <h:outputText value="#{cControladoraGrupo.grupo.descripcion}" escape="false" class="presentacion" style="display: block"/>
+                        <h:outputLabel value="Lineas de investigación: " class="presentacionLabel"/>
+                        <ul>
+                            <ui:repeat value="#{cControladoraGrupo.unionesGL}" var="Glinea">                       
+                                <li type="1"><h:outputText value="#{Glinea.idLineaGL.nombre}" class="presentacion"/></li>                       
+                            </ui:repeat>
+                        </ul>
+                        <h:outputLabel value="Integrantes: " class="presentacionLabel"/>
+                        <ul>
+                            <ui:repeat value="#{cControladoraGrupo.unionesUGI}" var="usuario">
+                                <li><h:link value="#{usuario.codigoUsuario.displayName()}" rendered="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)!=''}" outcome="#{cControladoraGrupo.direccionarIntegrantes(usuario.codigoUsuario)}" target="_blank" class="presentacion"/></li>
+                            </ui:repeat>
+                        </ul>
+                        <h:outputLabel value="Publicaciones: " class="presentacionLabel"/>
                         <ul>
                             <h:dataTable id="ArticulosList" value="#{cControladoraGrupo.articulos}" var="item" class="table table-striped">
                                 <f:facet name="header">
@@ -135,12 +125,7 @@
                                     </h:commandLink>
                                 </f:facet>
                             </h:dataTable>
-                        </ul>
-                    </p:outputPanel>
-                    <br/>
-                    <hr/>
-                    <br/>
-                    <p:outputPanel>
+                        </ul>                                                 
                         <ul>
                             <h:dataTable id="LibrosList" value="#{cControladoraGrupo.libros}" var="item" class="table table-striped presentacion">
                                 <f:facet name="header">
@@ -218,12 +203,7 @@
                                     </h:commandLink>
                                 </f:facet>
                             </h:dataTable>
-                        </ul>
-                    </p:outputPanel>
-                    <br/>
-                    <hr/>
-                    <br/>
-                    <p:outputPanel>
+                        </ul>                    
                         <ul>
                             <h:dataTable id="CapitulosLibrosList" value="#{cControladoraGrupo.capituloLibros}" var="item" class="table table-striped">
                                 <f:facet name="header">
@@ -303,12 +283,7 @@
                                 </f:facet>
                             </h:dataTable>
                         </ul>
-                    </p:outputPanel>
-                    <br/>                    
-                    <h:outputLabel value="Proyectos :" class="presentacionLabel"/>
-                    <br/>
-                    <br/>
-                    <p:outputPanel>
+                        <h:outputLabel value="Proyectos :" class="presentacionLabel"/>
                         <ul>
                             <h:dataTable id="ProyectosList" value="#{cControladoraGrupo.unionesUPr}" var="proyecto" class="table table-striped">
                                 <f:facet name="header">
@@ -426,8 +401,6 @@
                         </ul>
                     </p:outputPanel>
                 </h:form>
-                <br/>
-                <br/>
             </ui:define>
         </ui:composition>    
     </h:body>

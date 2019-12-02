@@ -6,33 +6,29 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:f="http://xmlns.jcp.org/jsf/core">
     <ui:composition>
-
-        <p:dialog id="CuUsuarioGiCreateDlg" widgetVar="CuUsuarioGiCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuUsuarioGiTitle}">
+        <p:dialog id="CuUsuarioGiCreateDlg" widgetVar="CuUsuarioGiCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="Nuevo miembro">
             <h:form id="CuUsuarioGiCreateForm">
                 <h:panelGroup id="display">
-                    <p:panelGrid columns="2" rendered="#{cuUsuarioGiController.selected != null}">
-                        <h:outputLabel value="Grupo de investigacion: " />
-                        <h:outputText value="#{cuUsuarioGiController.selected.codigoGI.nombre}"/>
+                    <p:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}">                        
                         <h:outputLabel value="Investigador: " for="codigoUsuario" />
-                        <h:selectOneMenu id="codigoUsuario" value="#{cuUsuarioGiController.selected.codigoUsuario}" required="true" requiredMessage="#{bundle.EditCuUsuarioGiRequiredMessage_codigoUsuario}">
-                            <f:selectItems value="#{cuUsuarioGiController.usuariosAvailableSelectOne}"
+                        <h:selectOneMenu id="codigoUsuario" value="#{cGrupoDeInvestigacionController.miembro.codigoUsuario}" required="true" requiredMessage="#{bundle.EditCuUsuarioGiRequiredMessage_codigoUsuario}">
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.usuariosDisponibles}"
                                            var="codigoUsuarioItem"
                                            itemValue="#{codigoUsuarioItem}"
                                            itemLabel="#{codigoUsuarioItem.displayName()}"/>
                         </h:selectOneMenu>
                         <h:outputLabel value="#{bundle.CreateCuUsuarioGiLabel_cargo}" for="cargo" />
-                        <h:selectOneMenu id="cargo" value="#{cuUsuarioGiController.selected.cargo}" title="#{bundle.CreateCuUsuarioGiTitle_cargo}">
-                            <f:selectItems value="#{cuUsuarioGiController.cargos()}" var="item"
+                        <h:selectOneMenu id="cargo" value="#{cGrupoDeInvestigacionController.miembro.cargo}" title="#{bundle.CreateCuUsuarioGiTitle_cargo}">
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.cargos()}" var="item"
                                            itemValue="#{item}" 
                                            itemLabel="#{item}"/>
                         </h:selectOneMenu>
                     </p:panelGrid>
-                    <p:commandButton actionListener="#{cuUsuarioGiController.create}" value="#{bundle.Save}" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuUsuarioGiCreateDialog');"/>
-                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioGiCreateDialog.hide()"/>
+                    <p:commandButton actionListener="#{cGrupoDeInvestigacionController.nuevoMiembro()}" value="#{bundle.Save}" update="display,:CGrupoDeInvestigacionEditForm:dataMiembros,:growl" oncomplete="handleSubmit(args,'CuUsuarioGiCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuUsuarioGiCreateDialog.hide()" type="reset"/>
                 </h:panelGroup>
             </h:form>
         </p:dialog>
-
     </ui:composition>
 </html>
 

@@ -3,6 +3,10 @@ package co.edu.unicartagena.directorio.controlador.sesion;
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
 import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil;
 import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAction;
+import co.edu.unicartagena.directorio.modelo.logica.CLinea;
+import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
+import co.edu.unicartagena.directorio.modelo.logica.CuGrupoLinea;
+import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
 import co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade;
 
 import java.io.Serializable;
@@ -14,6 +18,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
@@ -22,19 +27,43 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
+import org.primefaces.event.CellEditEvent;
 
 @Named("cGrupoDeInvestigacionController")
 @SessionScoped
-public class CGrupoDeInvestigacionController implements Serializable {
+public class CGrupoDeInvestigacionController extends ControladorInicial implements Serializable {
 
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade ejbFacade;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioGiFacade ejbFacadeUsuarioGI;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoLineaFacade ejbFacadeGrupoLinea;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CLineaFacade ejbFacadeLinea;
+
+
     private List<CGrupoDeInvestigacion> items = null;
     private CGrupoDeInvestigacion selected;
     private boolean render = false;
     private boolean renderEdit = false;
     private List<CGrupoDeInvestigacion> gruposFiltrados;
+    private List<CuUsuarioGi> miembros = null;
+    private List<CuGrupoLinea> unionesGL = null;
+    private CuGrupoLinea linea;
+    private CLinea lineaDeInvestigacion;
+    private CuUsuarioGi miembro;
+    
+    private FacesContext context = FacesContext.getCurrentInstance();
 
+    @PostConstruct
+    @Override
+    public void init() {
+        this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
+    }
+    
     public CGrupoDeInvestigacionController() {
     }
 
@@ -70,6 +99,22 @@ public class CGrupoDeInvestigacionController implements Serializable {
 
     public void setSelected(CGrupoDeInvestigacion selected) {
         this.selected = selected;
+    }
+
+    public CuUsuarioGi getMiembro() {
+        return miembro;
+    }
+
+    public void setMiembro(CuUsuarioGi miembro) {
+        this.miembro = miembro;
+    }
+
+    public CLinea getLineaDeInvestigacion() {
+        return lineaDeInvestigacion;
+    }
+
+    public void setLineaDeInvestigacion(CLinea lineaDeInvestigacion) {
+        this.lineaDeInvestigacion = lineaDeInvestigacion;
     }
 
     protected void setEmbeddableKeys() {
@@ -133,8 +178,131 @@ public class CGrupoDeInvestigacionController implements Serializable {
 
     public void setRenderEdit(boolean renderEdit) {
         this.renderEdit = renderEdit;
+        if (this.renderEdit) {
+            this.miembros = null;
+        }
     }
 
+    public List<CuUsuarioGi> getMiembros() {
+        if (this.miembros == null) {
+            this.miembros = ejbFacadeUsuarioGI.findAll();
+            int i = 0;
+            while (i < this.miembros.size()) {
+                if (!this.miembros.get(i).getCodigoGI().getCodigo().equals(this.selected.getCodigo())) {
+                    this.miembros.remove(i);
+                } else {
+                    i++;
+                }
+            }
+        }
+        return miembros;
+    }
+
+    public void setMiembros(List<CuUsuarioGi> miembros) {
+        this.miembros = miembros;
+    }
+
+    public List<CuGrupoLinea> getUnionesGL() {
+        if(this.unionesGL == null){
+            this.unionesGL = ejbFacadeGrupoLinea.findAll();
+            int i = 0;
+            while (i < this.unionesGL.size()) {
+                if (!this.unionesGL.get(i).getCodigoGL().getCodigo().equals(this.selected.getCodigo())) {
+                    this.unionesGL.remove(i);
+                } else {
+                    i++;
+                }
+            }
+        }
+        return unionesGL;
+    }
+
+    public void setUnionesGL(List<CuGrupoLinea> unionesGL) {
+        this.unionesGL = unionesGL;
+    }  
+
+    public CuGrupoLinea getLinea() {
+        return linea;
+    }
+
+    public void setLinea(CuGrupoLinea linea) {
+        this.linea = linea;
+    }
+    
+    public List<String> cargos() {
+        List<String> palabras = new ArrayList<>();
+        palabras.add("Lider");
+        palabras.add("Integrante");
+        for (CuUsuarioGi item : miembros) {
+            if (item.getCodigoGI().getCodigo().equals(selected.getCodigo())) {
+                if (item.getCargo().equals("Lider")) {
+                    palabras.remove("Lider");
+                }
+            }
+        }
+        return palabras;
+    }
+
+    public void editarCargo(){
+        this.ejbFacadeUsuarioGI.edit(miembro);
+    }
+    
+    public List<CUsuario> getUsuariosDisponibles() {
+        List<CUsuario> usuarios = ejbFacadeUsuario.findAll();
+        usuarios.remove(this.usuario);
+        for (CuUsuarioGi item : ejbFacadeUsuarioGI.findAll()) {
+            if (item.getCodigoGI().getCodigo().equals(selected.getCodigo())) {
+                if (usuarios.contains(item.getCodigoUsuario())) {
+                    usuarios.remove(item.getCodigoUsuario());
+                }
+            }
+        }
+        return usuarios;
+    }
+    
+    public CuUsuarioGi prepararMiembro(CGrupoDeInvestigacion grupo){
+        miembro = new CuUsuarioGi();
+        miembro.setCodigoGI(grupo);
+        miembro.setIdUGI(ejbFacadeUsuarioGI.maximoValor() + 1);
+        initializeEmbeddableKey();
+        return miembro;
+    }
+    
+    public CuGrupoLinea prepararLinea(CGrupoDeInvestigacion grupo) {
+        this.lineaDeInvestigacion = new CLinea();
+        this.lineaDeInvestigacion.setIdLinea(ejbFacadeLinea.maximoValor()+1);
+        linea = new CuGrupoLinea();
+        linea.setCodigoGL(grupo);
+        linea.setIdGL(ejbFacadeGrupoLinea.maximoValor()+1);
+        initializeEmbeddableKey();
+        return linea;
+    }
+    
+    public void insertarLinea(){
+        this.ejbFacadeLinea.create(lineaDeInvestigacion);
+        this.linea.setIdLineaGL(lineaDeInvestigacion);
+        this.ejbFacadeGrupoLinea.create(linea);
+        this.linea = null;
+        this.lineaDeInvestigacion = null;
+        this.unionesGL = null;
+    }
+    
+    public void eliminarLinea(){
+        this.ejbFacadeGrupoLinea.remove(linea);
+        this.unionesGL = null;
+    }
+    
+    public void nuevoMiembro(){
+        this.ejbFacadeUsuarioGI.create(miembro);
+        this.miembros = null;
+    }
+    
+    public void eliminarMiembro(){
+        this.ejbFacadeUsuarioGI.remove(miembro);
+        this.miembros = null;
+    }
+    
+    @Override
     public String direccionarGrupos(CGrupoDeInvestigacion grupo) {
         return "/Directorio/faces/grupo.xhtml?faces-redirect=true&cod=" + grupo.getCodigo();
     }

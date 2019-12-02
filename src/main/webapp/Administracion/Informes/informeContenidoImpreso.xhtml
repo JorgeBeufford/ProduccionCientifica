@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+
+            <ui:define name="pageTitle">
+                Informe Generación de contenido impreso - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Informe Generación de contenido impreso" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+
+            <ui:define name="content">
+                <h:form>
+                    <h2>Producción de contenido impreso: #{cControladoraInformeContenidoImpreso.items.size()} contenidos impresos generados</h2>
+                    <hr/>
+                    <p:dataTable id="datalist" value="#{cControladoraInformeContenidoImpreso.items}" var="item"                                 
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+                        <f:facet name="header">
+                            <p:outputPanel>                                
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                <p:columnToggler datasource="datalist" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{controladorInforme.onToggle}" />
+                                </p:columnToggler>
+                                <h:commandLink value="Generar reporte" title="Eventos científicos" class="reporte">                                
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="datalist" fileName="Producción Académica - contenido impreso" encoding="ISO-8859-10"/>
+                                </h:commandLink>
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_tipoContenido}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoContenido}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_tipoProducto}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoProducto}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_nombre}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombre}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_ambito}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ambito}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_fecha}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fecha}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_medio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.medio}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_lugar}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lugar}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_link}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.link}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_duracion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.duracion}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Entidad emisora"/>
+                            </f:facet>
+                            <h:outputText value="#{item.entidadEmisora}"/>
+                        </p:column>                        
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="DOI"/>
+                            </f:facet>
+                            <h:outputText value="#{item.doiId}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Coautores"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>                                               
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Eventos científicos" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="datalist" fileName="Producción Académica - contenido impreso" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

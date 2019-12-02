@@ -93,44 +93,46 @@
                 <ui:insert name="breadCrumb"/>
 
             </div>
-            <div id="left-gestion">
-                <ui:insert name="left"/>
-                <h:form>
-                    <p:panelMenu style="width:auto">
-                        <p:submenu label="Datos generales">
-                            <p:menuitem value="Datos básicos" outcome="/Investigador/Identificacion/identificacion"/>
-                            <p:menuitem value="Dirección profesional" outcome="/Investigador/DireccionProfesional/View"/>
-                            <p:menuitem value="Formación academica" outcome="/Investigador/FormacionAcademica/List"/>
-                            <p:menuitem value="Experiencia profesional" outcome="/Investigador/ExperienciaProfesional/List"/>
-                            <p:menuitem value="Áreas de conocimiento" outcome="/Investigador/AreasDeConocimiento/areasConocimiento"/>
-                            <p:menuitem value="Lineas de investigación" outcome="/Investigador/LineaInvestigacion/List"/>
-                            <p:menuitem value="Idiomas" outcome="/Investigador/Idiomas/List"/>                            
-                        </p:submenu>
-                        <p:submenu label="Producción bibliográfica">
-                            <p:menuitem value="Artículos" outcome="/Investigador/Articulos/articulo"/>
-                            <p:menuitem value="Libros" outcome="/Investigador/Libros/libro" />
-                            <p:menuitem value="Capitulo de libros" outcome="/Investigador/CapitulosLibros/capituloLibro"/>
-                        </p:submenu>
-                        <p:submenu label="Apropiación social">
-                            <p:submenu label="Generación de contenido">
-                                <p:menuitem value="Impreso" outcome="/Investigador/ContenidoImpreso/List"/>
-                                <p:menuitem value="Multimedia" outcome="/Investigador/ContenidoMultimedia/List"/>
+            <div class="content">
+                <div id="left-gestion">
+                    <ui:insert name="left"/>
+                    <h:form>
+                        <p:panelMenu style="width:auto">
+                            <p:submenu label="Datos generales">
+                                <p:menuitem value="Datos básicos" outcome="/Investigador/Identificacion/identificacion"/>
+                                <p:menuitem value="Dirección profesional" outcome="/Investigador/DireccionProfesional/View"/>
+                                <p:menuitem value="Formación academica" outcome="/Investigador/FormacionAcademica/List"/>
+                                <p:menuitem value="Experiencia profesional" outcome="/Investigador/ExperienciaProfesional/List"/>
+                                <p:menuitem value="Áreas de conocimiento" outcome="/Investigador/AreasDeConocimiento/areasConocimiento"/>
+                                <p:menuitem value="Lineas de investigación" outcome="/Investigador/LineaInvestigacion/List"/>
+                                <p:menuitem value="Idiomas" outcome="/Investigador/Idiomas/List"/>                            
                             </p:submenu>
-                            <p:menuitem value="Eventos científicos" outcome="/Investigador/EventosCientificos/eventoCientifico"/>
-                        </p:submenu>
-                        <p:submenu label="Producción técnica">
-                            <p:menuitem value="Patentes" outcome="/Investigador/Patentes/patente"/>
-                        </p:submenu>
-                        <p:submenu label="Otros">
-                            <p:menuitem value="Proyectos" outcome="/Investigador/Proyectos/proyectos"/>
-                            <p:menuitem value="Reconocimientos" outcome="/Investigador/Reconocimientos/List"/>
-                            <p:menuitem value="Trabajos dirigidos/Tutorías" outcome="/Investigador/Orientaciones/orientaciones"/>
-                        </p:submenu>
-                    </p:panelMenu>
-                </h:form>
-            </div>
-            <div id="content" class="left_content">
-                <ui:insert name="content"/>
+                            <p:submenu label="Producción bibliográfica">
+                                <p:menuitem value="Artículos" outcome="/Investigador/Articulos/articulo"/>
+                                <p:menuitem value="Libros" outcome="/Investigador/Libros/libro" />
+                                <p:menuitem value="Capitulo de libros" outcome="/Investigador/CapitulosLibros/capituloLibro"/>
+                            </p:submenu>
+                            <p:submenu label="Apropiación social">
+                                <p:submenu label="Generación de contenido">
+                                    <p:menuitem value="Impreso" outcome="/Investigador/ContenidoImpreso/List"/>
+                                    <p:menuitem value="Multimedia" outcome="/Investigador/ContenidoMultimedia/List"/>
+                                </p:submenu>
+                                <p:menuitem value="Eventos científicos" outcome="/Investigador/EventosCientificos/eventoCientifico"/>
+                            </p:submenu>
+                            <p:submenu label="Producción técnica">
+                                <p:menuitem value="Patentes" outcome="/Investigador/Patentes/patente"/>
+                            </p:submenu>
+                            <p:submenu label="Otros">
+                                <p:menuitem value="Proyectos" outcome="/Investigador/Proyectos/proyectos"/>
+                                <p:menuitem value="Reconocimientos" outcome="/Investigador/Reconocimientos/List"/>
+                                <p:menuitem value="Trabajos dirigidos/Tutorías" outcome="/Investigador/Orientaciones/orientaciones"/>
+                            </p:submenu>
+                        </p:panelMenu>
+                    </h:form>
+                </div>
+                <div id="content" class="left_content">
+                    <ui:insert name="content"/>
+                </div>
             </div>
         </div>
         <footer>

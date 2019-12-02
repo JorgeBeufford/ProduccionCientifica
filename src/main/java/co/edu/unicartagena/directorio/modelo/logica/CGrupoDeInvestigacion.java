@@ -38,6 +38,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CGrupoDeInvestigacion.findByFoto", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.foto = :foto"),
     @NamedQuery(name = "CGrupoDeInvestigacion.findByGrupLAC", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.grupLAC = :grupLAC")})
 public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeInvestigacion> {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGIA")
+    private List<CuGrupoIa> cuGrupoIaList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGPA")
+    private List<CuGrupoPatente> cuGrupoPatenteList;
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
@@ -215,6 +219,24 @@ public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeI
         } else {
             return 1;
         }
+    }
+
+    @XmlTransient
+    public List<CuGrupoIa> getCuGrupoIaList() {
+        return cuGrupoIaList;
+    }
+
+    public void setCuGrupoIaList(List<CuGrupoIa> cuGrupoIaList) {
+        this.cuGrupoIaList = cuGrupoIaList;
+    }
+
+    @XmlTransient
+    public List<CuGrupoPatente> getCuGrupoPatenteList() {
+        return cuGrupoPatenteList;
+    }
+
+    public void setCuGrupoPatenteList(List<CuGrupoPatente> cuGrupoPatenteList) {
+        this.cuGrupoPatenteList = cuGrupoPatenteList;
     }
     
 }

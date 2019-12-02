@@ -8,41 +8,48 @@
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
             <ui:define name="pageTitle">Grupos de investigación - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
-
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Grupos de investigación" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CGrupoDeInvestigacionListForm">
-                    <h2>Grupos de investigación</h2>
+                    <h2>Grupos de investigación: #{cGrupoDeInvestigacionController.items.size()}</h2>
+                    <hr/>
                     <p:dataTable id="datalist" value="#{cGrupoDeInvestigacionController.items}" var="item" widgetVar="tablaGrupos"
                                  selectionMode="single" selection="#{cGrupoDeInvestigacionController.selected}"
                                  paginator="true" draggableColumns="true"
                                  rowKey="#{item.codigo}"
                                  rows="10"
-                                 rowsPerPageTemplate="10,20,30,40,50"                                 
+                                 rowsPerPageTemplate="10,50,100,200"                                 
                                  >
 
-                        <p:ajax event="rowSelect"   update="createButton editButton deleteButton aginarUsuarios asignarLineas"/>
-                        <p:ajax event="rowUnselect" update="createButton editButton deleteButton aginarUsuarios asignarLineas"/>
+                        <p:ajax event="rowSelect"   update="createButton editButton deleteButton asignarLineas"/>
+                        <p:ajax event="rowUnselect" update="createButton editButton deleteButton asignarLineas"/>
                         <f:facet name="header">
-                            <p:outputPanel>
-                                <p:outputLabel value="Buscar un grupo:"/>
-                                <p:inputText onkeyup="PF('tablaGrupos').filter()" placeholder="Introdusca un palabra"/>
-                                <p:commandButton id="toggler" type="button" value="Columnas"/>
+                            <p:outputPanel>                               
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                 <p:columnToggler datasource="datalist" trigger="toggler" />
                             </p:outputPanel>                            
                         </f:facet>
-                        <p:column sortBy="#{item.nombre}">
+                        <p:column sortBy="#{item.nombre}" filterMatchMode="contains" filterBy="#{item.nombre}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCGrupoDeInvestigacionTitle_nombre}"/>
                             </f:facet>
                             <h:outputText value="#{item.nombre}"/>
                         </p:column>
-                        <p:column sortBy="#{item.codigo}">
+                        <p:column sortBy="#{item.codigo}" filterMatchMode="contains" filterBy="#{item.codigo}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCGrupoDeInvestigacionTitle_codigo}"/>
                             </f:facet>
                             <h:outputText value="#{item.codigo}"/>
                         </p:column>
-                        <p:column sortBy="#{item.idGrupoPrograma.codFacultadP.nombre}">
+                        <p:column sortBy="#{item.idGrupoPrograma.codFacultadP.nombre}" filterMatchMode="contains" filterBy="#{item.idGrupoPrograma.codFacultadP.nombre}">
                             <f:facet name="header">
                                 <h:outputText value="Facultad"/>
                             </f:facet>
@@ -58,18 +65,15 @@
                         </p:column>
                         <f:facet name="footer">
                             <p:commandButton id="createButton" icon="ui-icon-plus"   value="#{bundle.Create}" actionListener="#{cGrupoDeInvestigacionController.prepareCreate}" oncomplete="location.reload();"/>
-                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" actionListener="#{cGrupoDeInvestigacionController.setRenderEdit(true)}" update=":CGrupoDeInvestigacionEditForm" oncomplete="location.reload();" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cGrupoDeInvestigacionController.destroy}" update=":growl,datalist" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>
-                            <p:commandButton id="aginarUsuarios" value="Asignar miembros" actionListener="#{cuUsuarioGiController.prepareCreate(cGrupoDeInvestigacionController.selected)}" update=":CuUsuarioGiCreateForm" oncomplete="PF('CuUsuarioGiCreateDialog').show()" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" actionListener="#{cGrupoDeInvestigacionController.setRenderEdit(true)}" update=":CGrupoDeInvestigacionEditForm:dataMiembros" oncomplete="location.reload();" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cGrupoDeInvestigacionController.destroy}" update=":growl,datalist" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>                            
                             <p:commandButton id="asignarLineas" value="Asignar líneas" actionListener="#{cuGrupoLineaController.prepareCreate(cGrupoDeInvestigacionController.selected)}" update=":CuGrupoLineaCreateForm" oncomplete="PF('CuGrupoLineaCreateDialog').show()" disabled="#{empty cGrupoDeInvestigacionController.selected}"/>
                         </f:facet>
                     </p:dataTable>
-                </h:form>
-
-                <ui:include src="miembros.xhtml"/>
-                <ui:include src="lineas.xhtml"/>
+                </h:form>      
 
                 <h:form id="CGrupoDeInvestigacionCreateForm" rendered="#{cGrupoDeInvestigacionController.render}" enctype="multipart/form-data">
+                    <br/>
                     <h:panelGroup id="display">
                         <h:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}">
                             <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_nombre}" for="nombre" />
@@ -102,32 +106,103 @@
                         <p:commandButton actionListener="#{cGrupoDeInvestigacionController.create}" value="Guardar" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="location.reload();"/>
                         <p:commandButton actionListener="#{cGrupoDeInvestigacionController.setRender(false)}" value="Cancelar" onclick="location.reload();"/>
                     </h:panelGroup>
-                </h:form>
-
+                </h:form>                
                 <h:form id="CGrupoDeInvestigacionEditForm" rendered="#{cGrupoDeInvestigacionController.renderEdit}" enctype="multipart/form-data">
-                    <h:panelGroup id="display">
-                        <h:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}">
-                            <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_nombre}" for="nombre" />
-                            <p:inputText id="nombre" value="#{cGrupoDeInvestigacionController.selected.nombre}" title="#{bundle.CreateCGrupoDeInvestigacionTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCGrupoDeInvestigacionRequiredMessage_nombre}" class="inputForm"/>
-                            <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_codigo}" for="codigo" />
-                            <p:inputText id="codigo" value="#{cGrupoDeInvestigacionController.selected.codigo}" title="#{bundle.CreateCGrupoDeInvestigacionTitle_codigo}" required="true" requiredMessage="#{bundle.CreateCGrupoDeInvestigacionRequiredMessage_codigo}" class="inputForm"/>
-                            <p:outputLabel for="presentacion" value="Presentación"/>
-                            <p:textEditor id="presentacion" value="#{cGrupoDeInvestigacionController.selected.presentacion}" widgetVar="presentacionWidget" height="300"/>
-                            <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_descripcion}" for="descripcion" />
-                            <p:textEditor id="descripcion" value="#{cGrupoDeInvestigacionController.selected.descripcion}"  widgetVar="descripcionWidget" height="300"/>
-                            <p:outputLabel for="grupLAC" value="Link GrupLAC"/>
-                            <p:inputText id="grupLAC" value="#{cGrupoDeInvestigacionController.selected.grupLAC}" title="GrupLAC" class="inputForm"/>
-                            <p:outputLabel value="Programa pertinente" for="codigoPrograma" />
-                            <p:selectOneMenu id="codigoPrograma" value="#{cGrupoDeInvestigacionController.selected.idGrupoPrograma}" required="true" requiredMessage="#{bundle.EditCGrupoDeInvestigacionRequiredMessage_codigoPrograma}" class="inputForm">
-                                <f:selectItems value="#{cProgramaController.itemsAvailableSelectMany}"
-                                               var="programa"
-                                               itemValue="#{programa}" itemLabel="#{programa.nombre}" actionListener="#{cGrupoDeInvestigacionController.selected.setIdGrupoPrograma(programa)}"/>
-                            </p:selectOneMenu>
-                        </h:panelGrid>
-                        <p:commandButton actionListener="#{cGrupoDeInvestigacionController.update()}" value="Actualizar" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="location.reload();"/>
-                        <p:commandButton actionListener="#{cGrupoDeInvestigacionController.setRenderEdit(false)}" value="Cancelar" onclick="location.reload();"/>
-                    </h:panelGroup>
+                    <br/>
+                    <h2 style="text-align: center">Editar #{cGrupoDeInvestigacionController.selected.nombre}</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <h:panelGroup id="display">
+                            <h:panelGrid columns="2" rendered="#{cGrupoDeInvestigacionController.selected != null}" cellspacing="5">
+                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_nombre}" for="nombre" />
+                                <p:inputText id="nombre" value="#{cGrupoDeInvestigacionController.selected.nombre}" title="#{bundle.CreateCGrupoDeInvestigacionTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCGrupoDeInvestigacionRequiredMessage_nombre}" class="inputForm"/>
+                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_codigo}" for="codigo" />
+                                <p:inputText id="codigo" value="#{cGrupoDeInvestigacionController.selected.codigo}" title="#{bundle.CreateCGrupoDeInvestigacionTitle_codigo}" required="true" requiredMessage="#{bundle.CreateCGrupoDeInvestigacionRequiredMessage_codigo}" class="inputForm"/>
+                                <h:outputLabel for="txtClasificacion" value="Clasificación Colciencias *"/>
+                                <p:selectOneMenu id="txtClasificacion" value="#{cGrupoDeInvestigacionController.selected.clasificacion}" required="true" requiredMessage="Clasificación requerida" class="inputForm" style="width: 20%">
+                                    <f:selectItem itemLabel="A" itemValue="A"/>
+                                    <f:selectItem itemLabel="A1" itemValue="A1"/>
+                                    <f:selectItem itemLabel="B" itemValue="B"/>
+                                    <f:selectItem itemLabel="C" itemValue="C"/>
+                                    <f:selectItem itemLabel="Reconocido" itemValue="Reconocido"/>
+                                    <f:selectItem itemLabel="Sin reconocimiento" itemValue="Sin reconocimiento"/>
+                                    <f:selectItem itemLabel="N/A" itemValue="N/A"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel for="presentacion" value="Presentación"/>
+                                <p:textEditor id="presentacion" value="#{cGrupoDeInvestigacionController.selected.presentacion}" widgetVar="presentacionWidget" height="300"/>
+                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_descripcion}" for="descripcion" />
+                                <p:textEditor id="descripcion" value="#{cGrupoDeInvestigacionController.selected.descripcion}"  widgetVar="descripcionWidget" height="300"/>
+                                <p:outputLabel for="grupLAC" value="Link GrupLAC"/>
+                                <p:inputText id="grupLAC" value="#{cGrupoDeInvestigacionController.selected.grupLAC}" title="GrupLAC" class="inputForm"/>
+                                <p:outputLabel value="Programa pertinente" for="codigoPrograma" />
+                                <p:selectOneMenu id="codigoPrograma" value="#{cGrupoDeInvestigacionController.selected.idGrupoPrograma}" required="true" requiredMessage="#{bundle.EditCGrupoDeInvestigacionRequiredMessage_codigoPrograma}" class="inputForm">
+                                    <f:selectItems value="#{cProgramaController.itemsAvailableSelectMany}"
+                                                   var="programa"
+                                                   itemValue="#{programa}" itemLabel="#{programa.nombre}" actionListener="#{cGrupoDeInvestigacionController.selected.setIdGrupoPrograma(programa)}"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <br/>
+                            <p:commandButton actionListener="#{cGrupoDeInvestigacionController.update()}" value="Actualizar" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="location.reload();"/>
+                            <p:commandButton actionListener="#{cGrupoDeInvestigacionController.setRenderEdit(false)}" value="Cancelar" onclick="location.reload();"/>
+                            <h2 style="text-align: center">Integrantes</h2>
+                            <hr/>
+                            <p:dataTable id="dataMiembros" value="#{cGrupoDeInvestigacionController.miembros}" var="item" widgetVar="tablaMiembros"
+                                         selectionMode="single" selection="#{cGrupoDeInvestigacionController.miembro}"
+                                         paginator="true" draggableColumns="true"
+                                         rowKey="#{item.idUGI}"
+                                         rows="10" rowsPerPageTemplate="10,20,30,40,50" 
+                                         editable="true" editMode="cell">
+                                <p:ajax event="rowSelect"   update="asignarMiembro eliminarMiembro editarCargo"/>
+                                <p:ajax event="rowUnselect" update="asignarMiembro eliminarMiembro editarCargo"/>                                
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Miembro"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.codigoUsuario.displayName()}"/>
+                                </p:column>
+                                <p:column headerText="Cargo">                                 
+                                    <h:outputText value="#{item.cargo}"/>                                        
+                                </p:column>                                
+                                <f:facet name="footer">
+                                    <p:commandButton id="asignarMiembro" icon="ui-icon-plus" value="Nuevo miembro" actionListener="#{cGrupoDeInvestigacionController.prepararMiembro(cGrupoDeInvestigacionController.selected)}" update=":CGrupoDeInvestigacionEditForm" oncomplete="PF('CuUsuarioGiCreateDialog').show()"/>
+                                    <p:commandButton id="eliminarMiembro" icon="ui-icon-trash"  value="Eliminar miembro" actionListener="#{cGrupoDeInvestigacionController.eliminarMiembro()}" update=":growl,dataMiembros" disabled="#{empty cGrupoDeInvestigacionController.miembro}" />
+                                    <p:commandButton id="editarCargo" icon="ui-icon-pencil"  value="Editar cargo" update=":CuUsuarioGiEditForm" disabled="#{empty cGrupoDeInvestigacionController.miembro}" oncomplete="PF('editarCargoDialog').show()"/>
+                                </f:facet>
+                            </p:dataTable>
+                            <br/>
+                            <h2 style="text-align: center">Líneas de investigación</h2>
+                            <hr/>
+                            <p:dataTable id="dataLineas" value="#{cGrupoDeInvestigacionController.unionesGL}" var="item" widgetVar="tablaLineas"
+                                         selectionMode="single" selection="#{cGrupoDeInvestigacionController.linea}"
+                                         paginator="true" draggableColumns="true"
+                                         rowKey="#{item.idGL}"
+                                         rows="10" rowsPerPageTemplate="10,20,30,40,50" 
+                                         editable="true" editMode="cell">
+                                <p:ajax event="rowSelect"   update="agregarLinea eliminarLinea"/>
+                                <p:ajax event="rowUnselect" update="agregarLinea eliminarLinea"/>                                
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Línea"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idLineaGL.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Estado"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.idLineaGL.estado()}"/>
+                                </p:column>
+                                <f:facet name="footer">
+                                    <p:commandButton id="agregarLinea"  icon="ui-icon-plus"     value="Nueva Línea"     actionListener="#{cGrupoDeInvestigacionController.prepararLinea(cGrupoDeInvestigacionController.selected)}" update=":CGrupoDeInvestigacionEditForm" oncomplete="PF('CuGrupoLineaCreateDialog').show()"/>
+                                    <p:commandButton id="eliminarLinea" icon="ui-icon-trash"    value="Eliminar Línea"  actionListener="#{cGrupoDeInvestigacionController.eliminarLinea()}" update=":growl,dataLineas" disabled="#{empty cGrupoDeInvestigacionController.linea}" />
+                                </f:facet>
+                            </p:dataTable>
+                        </h:panelGroup>
+                    </p:outputPanel>
                 </h:form>
+                <ui:include src="miembros.xhtml"/>
+                <ui:include src="lineas.xhtml"/>
+                <ui:include src="editarCargo.xhtml"/>
             </ui:define>
         </ui:composition>
     </h:body>
