@@ -8,6 +8,7 @@
 
     <h:head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <f:event type="preRenderView" listener="#{controladorInicial.verificarInvestigador()}"/>
         <h:outputStylesheet library="css" name="cssLayout.css"/>
         <h:outputStylesheet library="css" name="default.css"/>
         <h:outputScript library="js" name="jsfcrud.js"/>
@@ -26,9 +27,9 @@
                 <br/>
                 <h3>#{controladorInicial.usuario.displayName()}</h3>
                 <br/>
-                <h:outputLink value="/Directorio/faces/index.xhtml">
-                    <i class="icono fas fa-user-cog"></i>
-                    Configuración de cuenta
+                <h:outputLink value="/Directorio/faces/forgotSesion.xhtml">
+                    <i class="icono fas fa-key"></i>
+                    Cambiar de contraseña
                 </h:outputLink>
                 <br/>
                 <h:outputLink value="/Directorio/faces/#{controladorInicial.direccionarPerfil()}" target="_blank">
@@ -94,9 +95,9 @@
                     <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
-                    <h:link outcome="index" value="Manual de usuario"/><br/>
+                    <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
                     <h:link outcome="index" value="Glosario"/><br/>
-                    <h:link outcome="index" value="Acerca de este sitio web"/><br/>                     
+                    <h:link outcome="acercaDe" value="Acerca de este sitio web"/><br/>                     
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">

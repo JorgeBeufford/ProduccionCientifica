@@ -28,9 +28,9 @@
                 <br/>
                 <h3>#{controladorInicial.usuario.displayName()}</h3>
                 <br/>
-                <h:outputLink value="/Directorio/faces/index.xhtml">
-                    <i class="icono fas fa-user-cog"></i>
-                    Configuración de cuenta
+                <h:outputLink value="/Directorio/faces/forgotSesion.xhtml">
+                    <i class="icono fas fa-key"></i>
+                    Cambiar de contraseña
                 </h:outputLink>
                 <br/>
                 <h:outputLink value="/Directorio/faces/#{controladorInicial.direccionarPerfil()}" target="_blank">
@@ -103,6 +103,7 @@
                                 <p:menuitem value="Dirección profesional" outcome="/Investigador/DireccionProfesional/View"/>
                                 <p:menuitem value="Formación academica" outcome="/Investigador/FormacionAcademica/List"/>
                                 <p:menuitem value="Experiencia profesional" outcome="/Investigador/ExperienciaProfesional/List"/>
+                                <p:menuitem value="Reconocimientos" outcome="/Investigador/Reconocimientos/List"/>
                                 <p:menuitem value="Áreas de conocimiento" outcome="/Investigador/AreasDeConocimiento/areasConocimiento"/>
                                 <p:menuitem value="Lineas de investigación" outcome="/Investigador/LineaInvestigacion/List"/>
                                 <p:menuitem value="Idiomas" outcome="/Investigador/Idiomas/List"/>                            
@@ -114,18 +115,22 @@
                             </p:submenu>
                             <p:submenu label="Apropiación social">
                                 <p:submenu label="Generación de contenido">
-                                    <p:menuitem value="Impreso" outcome="/Investigador/ContenidoImpreso/List"/>
-                                    <p:menuitem value="Multimedia" outcome="/Investigador/ContenidoMultimedia/List"/>
+                                    <p:menuitem value="Impreso" outcome="/Investigador/ContenidoImpreso/ContenidoImpreso"/>
+                                    <p:menuitem value="Multimedia" outcome="/Investigador/ContenidoMultimedia/ContenidoMultimedia"/>
                                 </p:submenu>
                                 <p:menuitem value="Eventos científicos" outcome="/Investigador/EventosCientificos/eventoCientifico"/>
                             </p:submenu>
                             <p:submenu label="Producción técnica">
+                                <p:menuitem value="Proyectos" outcome="/Investigador/Proyectos/proyectos"/>
                                 <p:menuitem value="Patentes" outcome="/Investigador/Patentes/patente"/>
                             </p:submenu>
-                            <p:submenu label="Otros">
-                                <p:menuitem value="Proyectos" outcome="/Investigador/Proyectos/proyectos"/>
-                                <p:menuitem value="Reconocimientos" outcome="/Investigador/Reconocimientos/List"/>
+                            <p:submenu label="Formación de recursos humanos">                                                                
                                 <p:menuitem value="Trabajos dirigidos/Tutorías" outcome="/Investigador/Orientaciones/orientaciones"/>
+                            </p:submenu>
+                            <p:submenu label="Nueva Raza">                                                                
+                                <p:menuitem value="Nueva Raza Animal" outcome="/Investigador/NuevaRazaAnimal/nuevaRazaAnimal"/>
+                                <p:menuitem value="Población Mejorada" outcome="/Investigador/PoblacionMejorada/poblacionMejorada"/>
+                                <p:menuitem value="Variedad Vegetal" outcome="/Investigador/VariedadVegetal/variedadVegetal"/>
                             </p:submenu>
                         </p:panelMenu>
                     </h:form>
@@ -142,9 +147,9 @@
                     <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Manual de usuario</h:outputLink><br/>
+                    <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
                     <h:outputLink value="/Directorio/faces/index.xhtml">Glosario</h:outputLink><br/>
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Acerca de este sitio web</h:outputLink><br/>              
+                    <h:outputLink value="/Directorio/faces/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>              
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">

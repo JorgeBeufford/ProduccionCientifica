@@ -8,53 +8,73 @@
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
             <ui:define name="pageTitle">Proyectos - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Proyectos" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="tabla">
-                    <p:dataTable id="datalist" value="#{cControladoraProyecto.proyectos}" var="proyecto" style="font-size: 14px"
+                    <p:dataTable id="datalist" value="#{cControladoraProyecto.items}" var="proyecto" style="font-size: 14px"
                                  selectionMode="single" selection="#{cControladoraProyecto.selected}"
                                  paginator="true"
-                                 rowKey="#{proyecto.idProyecto}"
+                                 rowKey="#{proyecto.idUP}"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <p:ajax event="rowSelect"   update="editButton deleteButton"/>
                         <p:ajax event="rowUnselect" update="editButton deleteButton"/>
 
                         <f:facet name="header">
-                            Proyectos
+                            Proyectos: #{cControladoraProyecto.items.size()}
                         </f:facet>
                         <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="Proyectos"/>
-                            </f:facet>
-                            <h:outputText value="#{proyecto.coautores}"/>
-                            <h:outputText value="#{proyecto.titulo}"/><br/>
-                            <h:outputText value="#{proyecto.fechaInicio}">
-                                <f:convertDateTime pattern="MM/dd/yyyy"/>
-                            </h:outputText>
-                            <a> - </a>
-                            <h:outputText value="#{proyecto.fechaFinal}">
-                                <f:convertDateTime parent="MM/dd/yyyy"/>
-                            </h:outputText> <br/>
-                            <h:outputLabel value="Tipo de proyecto: "/>
-                            <h:outputText value="#{proyecto.tipo}"/><br/>
-                            <h:outputLabel value="Instución participante: "/>
-                            <h:outputText value="#{proyecto.institucion}, "/>
-                            <h:outputText value="#{proyecto.participacionInstitucion}"/><br/>
-                            <h:outputLabel value="Otras instituciones participantes : "/>
-                            <h:outputText value="#{proyecto.otraInstitucion}"/><br/>
-                            <h:outputLabel value="Resumen: "/>
-                            <h:outputText value="#{proyecto.resumen}"/><br/>
-                            <h:outputLabel value="Palabras clave"/>
-                            <h:outputText value="#{proyecto.palabrasClave}"/>
+                            <a>
+                                <f:facet name="header">
+                                    <h:outputText value="Proyectos"/>
+                                </f:facet>                                
+                                <h:outputText value="#{proyecto.idProyectoUPr.titulo}" style="font-weight : bold;"/><br/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.coautores}"/><br/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.fechaInicio}">
+                                    <a>
+                                        <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                    </a>
+                                </h:outputText>
+                                - 
+                                <h:outputText value="#{proyecto.idProyectoUPr.fechaFinal}">
+                                    <a>
+                                        <f:convertDateTime parent="MM/dd/yyyy"/>
+                                    </a>
+                                </h:outputText> <br/>
+                                <h:outputLabel value="Tipo de proyecto: "/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.tipo}"/><br/>
+                                <h:outputLabel value="Instución participante: "/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.institucion}, "/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.participacionInstitucion}"/><br/>
+                                <h:outputLabel value="Otras instituciones participantes : "/>
+                                <h:outputText value="#{proyecto.idProyectoUPr.otraInstitucion}"/><br/>
+                            </a>
                         </p:column>
                         <f:facet name="footer">
                             <p:commandButton id="editButton" icon="ui-icon-pencil" value="Editar" update=":CProyectoEditForm" disabled="#{empty cControladoraProyecto.selected}" actionListener="#{cControladoraProyecto.setRenderEdit(true)}" oncomplete="location.reload();"/>
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{cControladoraProyecto.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraEventoCientifico.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{cControladoraProyecto.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraProyecto.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{cControladoraProyecto.selected.idProyectoUPr.titulo}'?" icon="ui-icon-trash" />
+                            </p:commandButton>                                
                         </f:facet>                        
                     </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
                 </h:form>
                 <h:form id="CProyectoCreateForm" rendered="#{cControladoraProyecto.renderCreate}">
                     <h:panelGroup>
+                        <br/>
                         <h2 style="text-align: center">Nuevo proyecto</h2>
                         <hr/>
                         <p:outputPanel>
@@ -152,6 +172,11 @@
                             <p:autoComplete id="txtEspecialidades" value="#{cControladoraProyecto.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{cControladoraProyecto.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{cControladoraProyecto.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
                         </h:panelGrid>
                     </h:panelGroup>
                     <hr/>
@@ -165,20 +190,20 @@
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel for="txtTipo">Tipo de proyecto:</p:outputLabel>
-                            <p:selectOneMenu id="txtTipo" value="#{cControladoraProyecto.selected.tipo}" required="true">
+                            <p:selectOneMenu id="txtTipo" value="#{cControladoraProyecto.selected.idProyectoUPr.tipo}" required="true">
                                 <f:selectItem itemValue="Investigación y desarrollo" itemLabel="Investigación y desarrollo"/>
                                 <f:selectItem itemValue="Investigación, desarrollo e innovación" itemLabel="Investigación, desarrollo e innovación"/>
                                 <f:selectItem itemValue="Extensión y responsabilidad social en CTel" itemLabel="Extensión y responsabilidad social en CTel"/>
                                 <f:selectItem itemValue="Investigación-Creación" itemLabel="Investigación-Creación"/>
                             </p:selectOneMenu>
                             <p:outputLabel for="txtTitulo">Titulo del proyecto:</p:outputLabel>
-                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" value="#{cControladoraProyecto.selected.titulo}" required="true" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" value="#{cControladoraProyecto.selected.idProyectoUPr.titulo}" required="true" class="inputForm"/>
                             <p:outputLabel for="txtFechaIni">Fecha de inicialización:</p:outputLabel>
-                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.selected.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
+                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
                             <p:outputLabel for="txtFechaFin">Fecha de finalización:</p:outputLabel>
-                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.selected.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
+                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
                             <p:outputLabel for="txtPart" >Participación en el proyecto:</p:outputLabel>
-                            <p:selectOneMenu id="txtPart" value="#{cControladoraProyecto.selected.participacion}" required="true" requiredMessage="Campo Requerido">
+                            <p:selectOneMenu id="txtPart" value="#{cControladoraProyecto.selected.idProyectoUPr.participacion}" required="true" requiredMessage="Campo Requerido">
                                 <f:selectItem itemValue="Investigador principal" itemLabel="Investigador principal"/>
                                 <f:selectItem itemValue="Coinvestigador" itemLabel="Coinvestigador"/>
                                 <f:selectItem itemValue="Asesor" itemLabel="Asesor"/>
@@ -188,9 +213,9 @@
                                 <f:selectItem itemValue="Profesional" itemLabel="Profesional"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="¿El proyecto es financiado?" for="financiado" />
-                            <p:selectBooleanCheckbox id="financiado" value="#{cControladoraProyecto.selected.financiado}" required="true" requiredMessage="Campo Requerido" />
+                            <p:selectBooleanCheckbox id="financiado" value="#{cControladoraProyecto.selected.idProyectoUPr.financiado}" required="true" requiredMessage="Campo Requerido" />
                             <p:outputLabel id="fuenteFinanciacionLabel" value="Fuente de financiación:" for="fuenteFinanciacion" />
-                            <p:selectOneRadio id="fuenteFinanciacion" value="#{cControladoraProyecto.selected.fuenteFinanciacion}" required="true" requiredMessage="Campo Requerido">
+                            <p:selectOneRadio id="fuenteFinanciacion" value="#{cControladoraProyecto.selected.idProyectoUPr.fuenteFinanciacion}" required="true" requiredMessage="Campo Requerido">
                                 <f:selectItem itemValue="1" itemLabel="Interna"/>
                                 <f:selectItem itemValue="2" itemLabel="Externa"/>
                                 <f:selectItem itemValue="0" itemLabel="Propia (Autofinanciado)"/>
@@ -200,34 +225,28 @@
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel value="Tipo de participación de la institución:" for="participacionInstitucion" />
-                            <p:selectOneMenu id="participacionInstitucion" value="#{cControladoraProyecto.selected.participacionInstitucion}" title="Tipo de participación de la institución">
+                            <p:selectOneMenu id="participacionInstitucion" value="#{cControladoraProyecto.selected.idProyectoUPr.participacionInstitucion}" title="Tipo de participación de la institución">
                                 <f:selectItem itemValue="Financiadora" itemLabel="Financiadora"/>
                                 <f:selectItem itemValue="Ejecutora" itemLabel="Ejecutora"/>
                                 <f:selectItem itemValue="Coejecutora" itemLabel="Coejecutora"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="Nombre de la institución:" for="institucion" />
-                            <p:inputText id="institucion" value="#{cControladoraProyecto.selected.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm" />
+                            <p:inputText id="institucion" value="#{cControladoraProyecto.selected.idProyectoUPr.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm" />
                             <p:outputLabel value="Número de contrato:" for="numeroCC" />
-                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.selected.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm"/>
+                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.selected.idProyectoUPr.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm"/>
                             <p:outputLabel value="Otras instituciones participantes:" for="otraInstitucion" />
-                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.selected.otraInstitucion}" rows="6" cols="33" class="inputForm"/>
+                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.selected.idProyectoUPr.otraInstitucion}" rows="6" cols="33" class="inputForm"/>
                         </h:panelGrid>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel value="#{bundle.CreateCProyectoLabel_resumen}" for="resumen" />
-                            <p:inputTextarea rows="6" cols="33" id="resumen" value="#{cControladoraProyecto.selected.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
+                            <p:inputTextarea rows="6" cols="33" id="resumen" value="#{cControladoraProyecto.selected.idProyectoUPr.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
                             <p:outputLabel for="palabrasClave">
                                 Palabras claves<br/>
                                 Ingrese cada palabra clave seguida de comas(,)
                             </p:outputLabel>
-                            <p:inputTextarea rows="6" cols="33" id="palabrasClave" value="#{cControladoraProyecto.selected.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores:"/>
-                            <p:autoComplete id="txtCoautores" value="#{cControladoraProyecto.coautores}" completeMethod="#{controladorArticulo.completeCoautor}" multiple="true"
-                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
-                                            minQueryLength="3">
-                                <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
+                            <p:inputTextarea rows="6" cols="33" id="palabrasClave" value="#{cControladoraProyecto.selected.idProyectoUPr.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>                            
                         </h:panelGrid>
                     </h:panelGroup>
                     <br/>

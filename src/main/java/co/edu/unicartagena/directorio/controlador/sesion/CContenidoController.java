@@ -69,7 +69,6 @@ public class CContenidoController extends ControladorInicial implements Serializ
 
     public CContenido prepareCreateImpreso() {
         selected = new CContenido();
-        selected.setIdUsuario(usuario);
         selected.setIdContenido(ejbFacade.maximoValor() + 1);
         selected.setTipoContenido("Impreso");
         initializeEmbeddableKey();
@@ -78,7 +77,6 @@ public class CContenidoController extends ControladorInicial implements Serializ
 
     public CContenido prepareCreateMultimedia() {
         selected = new CContenido();
-        selected.setIdUsuario(usuario);
         selected.setIdContenido(ejbFacade.maximoValor() + 1);
         selected.setTipoContenido("Multimedia");
         initializeEmbeddableKey();
@@ -128,15 +126,7 @@ public class CContenidoController extends ControladorInicial implements Serializ
 
     public List<CContenido> getItems(String tipo) {
         if (items == null) {
-            items = getFacade().contenidosUsuario(this.usuario.getCodigo());
-            int i = 0;
-            while (i < items.size()) {
-                if (!items.get(i).getTipoContenido().equals(tipo)) {
-                    items.remove(i);
-                } else {
-                    i++;
-                }
-            }
+            items = getFacade().findAll();
         }
         return items;
     }

@@ -138,6 +138,10 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
         this.institucion = institucion;
         this.palabrasClave = palabrasClave;
     }
+    
+    public String informacion(){
+        return "<b>" + this.nombre + "</b><br/>" + this.tipo + this.ambito + "<br/>";
+    }
 
     public String getNombre() {
         return nombre;

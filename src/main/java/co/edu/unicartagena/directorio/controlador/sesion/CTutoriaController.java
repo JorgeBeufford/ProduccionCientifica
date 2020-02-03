@@ -6,10 +6,12 @@ import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAct
 import co.edu.unicartagena.directorio.modelo.persistencia.CTutoriaFacade;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
@@ -18,6 +20,8 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
+import org.primefaces.event.ToggleEvent;
+import org.primefaces.model.Visibility;
 
 @Named("cTutoriaController")
 @SessionScoped
@@ -27,8 +31,26 @@ public class CTutoriaController implements Serializable {
     private co.edu.unicartagena.directorio.modelo.persistencia.CTutoriaFacade ejbFacade;
     private List<CTutoria> items = null;
     private CTutoria selected;
+    private List<Boolean> list;
 
     public CTutoriaController() {
+    }
+    
+    @PostConstruct
+    public void init() {      
+        list = Arrays.asList(true, true, true, true, true, true, true, true, true, true, true);
+    }
+    
+    public void onToggle(ToggleEvent e) {
+        list.set((Integer) e.getData(), e.getVisibility() == Visibility.VISIBLE);
+    }
+
+    public List<Boolean> getList() {
+        return list;
+    }
+
+    public void setList(List<Boolean> list) {
+        this.list = list;
     }
 
     public CTutoria getSelected() {

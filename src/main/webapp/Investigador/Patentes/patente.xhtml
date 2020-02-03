@@ -24,95 +24,196 @@
 
             <ui:define name="content">
                 <h:form id="CPatenteListForm">                
-                    <p:dataTable id="datalist" value="#{cPatenteController.items}" var="item"
-                                 selectionMode="single" selection="#{cPatenteController.selected}"
+                    <p:dataTable id="datalist" value="#{controladorPatente.items}" var="item"
+                                 selectionMode="single" selection="#{controladorPatente.selected}"
                                  paginator="true"
-                                 rowKey="#{item.numPatente}"
+                                 rowKey="#{item.idPU}"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50"
                                  >
+                        <p:ajax event="rowSelect"   update="editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="editButton deleteButton"/>
+                        <f:facet name="header">
+                            Patentes: #{controladorPatente.items.size()}
+                        </f:facet>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Patente"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idPatentePU.APA()}"/>
+                        </p:column>
 
-                        <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
-                        <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
-
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_numPatente}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.numPatente}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_titulo}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.titulo}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_tipoPatente}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.tipoPatente}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_pais}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.pais}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_viaSolicitud}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.viaSolicitud}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_fechaSolicitud}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.fechaSolicitud}">
-                                <f:convertDateTime pattern="MM/dd/yyyy" />
-                            </h:outputText>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_fechaExamen}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.fechaExamen}">
-                                <f:convertDateTime pattern="MM/dd/yyyy" />
-                            </h:outputText>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_fechaObtencion}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.fechaObtencion}">
-                                <f:convertDateTime pattern="MM/dd/yyyy" />
-                            </h:outputText>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_institucion}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.institucion}"/>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCPatenteTitle_gaceta}"/>
-                            </f:facet>
-                            <h:outputText value="#{item.gaceta}"/>
-                        </p:column>
-                        <f:facet name="footer">
-                            <p:commandButton id="createButton" icon="ui-icon-plus"   value="#{bundle.Create}" actionListener="#{cPatenteController.prepareCreate}" update=":CPatenteCreateForm" oncomplete="PF('CPatenteCreateDialog').show()"/>
-                            <p:commandButton id="viewButton"   icon="ui-icon-search" value="#{bundle.View}" update=":CPatenteViewForm" oncomplete="PF('CPatenteViewDialog').show()" disabled="#{empty cPatenteController.selected}"/>
-                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":CPatenteEditForm" oncomplete="PF('CPatenteEditDialog').show()" disabled="#{empty cPatenteController.selected}"/>
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cPatenteController.destroy}" update=":growl,datalist" disabled="#{empty cPatenteController.selected}"/>
+                        <f:facet name="footer">                            
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar" update=":CPatenteEditForm" actionListener="#{controladorPatente.setRenderEdit(true)}" oncomplete="location.reload();" disabled="#{empty controladorPatente.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorPatente.eliminar()}" update=":growl,datalist" disabled="#{empty controladorPatente.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{controladorPatente.selected.idPatentePU.titulo}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
                         </f:facet>
                     </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
                 </h:form>
-
-                <ui:include src="Create.xhtml"/>
-                <ui:include src="Edit.xhtml"/>
-                <ui:include src="View.xhtml"/>
+                <h:form id="CPatenteCreateForm" rendered="#{controladorPatente.renderCreate}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Nueva Patente</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación ingrese los datos de la patente a registrar. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar coinventores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Patente".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel value="Número de la patente" for="numPatente" />
+                            <p:inputText id="numPatente" value="#{controladorPatente.patente.numPatente}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_numPatente}" class="inputForm"/>
+                            <p:outputLabel value="Título" for="titulo" />
+                            <p:inputTextarea rows="4" cols="30" id="titulo" value="#{controladorPatente.patente.titulo}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_titulo}" class="inputForm"/>
+                            <p:outputLabel value="Tipo de patente" for="tipoPatente" />
+                            <p:selectOneMenu id="tipoPatente" value="#{controladorPatente.patente.tipoPatente}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_tipoPatente}" class="inputForm">
+                                <f:selectItem itemLabel="Patente en el Exterior" itemValue="Patente en el Exterior"/>
+                                <f:selectItem itemLabel="Patente de Modelo Industrial" itemValue="Patente de Modelo Industrial"/>
+                                <f:selectItem itemLabel="Patente de Modelo de Utilidad" itemValue="Patente de Modelo de Utilidad"/>
+                                <f:selectItem itemLabel="Patente de Privilegio de Innovación" itemValue="Patente de Privilegio de Innovación"/>
+                                <f:selectItem itemLabel="Patente de Invención" itemValue="Patente de Invención"/>
+                                <f:selectItem itemLabel="Otra Patente" itemValue="Otra Patente"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="País de Obtención" for="pais" />
+                            <p:inputText id="pais" value="#{controladorPatente.patente.pais}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_pais}" class="inputForm"/>
+                            <p:outputLabel value="Vía Solicitud" for="viaSolicitud" />
+                            <p:selectOneMenu id="viaSolicitud" value="#{controladorPatente.patente.viaSolicitud}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_viaSolicitud}" class="inputForm">
+                                <f:selectItem itemLabel="Vía Tradicional" itemValue="Vía tradicional"/>
+                                <f:selectItem itemLabel="Via Patent Cooperation Treaty (PCT)" itemValue="Via Patent Cooperation Treaty (PCT)"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Fecha de Solicitud" for="fechaSolicitud" />
+                            <p:calendar id="fechaSolicitud" pattern="MM/dd/yyyy" value="#{controladorPatente.patente.fechaSolicitud}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaSolicitud}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Fecha de Examen" for="fechaExamen" />
+                            <p:calendar id="fechaExamen" pattern="MM/dd/yyyy" value="#{controladorPatente.patente.fechaExamen}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaExamen}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Fecha de Obtención" for="fechaObtencion" />
+                            <p:calendar id="fechaObtencion" pattern="MM/dd/yyyy" value="#{controladorPatente.patente.fechaObtencion}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaObtencion}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Institución" for="institucion" />
+                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{controladorPatente.patente.institucion}" title="#{bundle.CreateCPatenteTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="Gaceta" for="gaceta" />
+                            <p:inputTextarea rows="4" cols="30" id="gaceta" value="#{controladorPatente.patente.gaceta}" title="#{bundle.CreateCPatenteTitle_gaceta}" class="inputForm"/>
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorPatente.patente.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorPatente.patente.descripcion}" class="inputFormtext"/>
+                            <p:outputLabel for="txtCoautores" value="Coinventores"/>
+                            <p:autoComplete id="txtCoautores" value="#{controladorPatente.inventores}" completeMethod="#{controladorPatente.completeCoautor}" multiple="true"
+                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
+                                            minQueryLength="3">
+                                <h:outputText value="#{coautor.displayName}"/>
+                            </p:autoComplete>
+                            <h:panelGrid cellspacing="5">
+                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:selectOneMenu id="txtGranArea" value="#{controladorPatente.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                    <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
+                                    <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                    <p:ajax update="txtArea txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtArea" value="#{controladorPatente.area}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladorPatente.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <p:ajax update="txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtEspecialidad" value="#{controladorPatente.especilidad}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladorPatente.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{controladorPatente.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:autoComplete id="txtEspecialidades" value="#{controladorPatente.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                                            itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
+                            </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorPatente.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{controladorPatente.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
+                        </h:panelGrid>                        
+                    </h:panelGroup>
+                    <hr/>
+                    <br/>
+                    <p:commandButton actionListener="#{controladorPatente.crear()}" value="Registrar Patente" update="CPatenteCreateForm,:CPatenteListForm:datalist,:growl" />
+                    <p:commandButton value="Cancelar" type="reset"/>
+                </h:form>
+                <h:form id="CPatenteEditForm" rendered="#{controladorPatente.renderEdit}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Editar Patente</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación ingrese los datos de la patente a editar.<br/>                                 
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Editar Patente".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel value="Número de la patente" for="numPatente" />
+                            <p:inputText id="numPatente" value="#{controladorPatente.selected.idPatentePU.numPatente}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_numPatente}" class="inputForm"/>
+                            <p:outputLabel value="Título" for="titulo" />
+                            <p:inputTextarea rows="4" cols="30" id="titulo" value="#{controladorPatente.selected.idPatentePU.titulo}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_titulo}" class="inputForm"/>
+                            <p:outputLabel value="Tipo de patente" for="tipoPatente" />
+                            <p:selectOneMenu id="tipoPatente" value="#{controladorPatente.selected.idPatentePU.tipoPatente}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_tipoPatente}" class="inputForm">
+                                <f:selectItem itemLabel="Patente en el Exterior" itemValue="Patente en el Exterior"/>
+                                <f:selectItem itemLabel="Patente de Modelo Industrial" itemValue="Patente de Modelo Industrial"/>
+                                <f:selectItem itemLabel="Patente de Modelo de Utilidad" itemValue="Patente de Modelo de Utilidad"/>
+                                <f:selectItem itemLabel="Patente de Privilegio de Innovación" itemValue="Patente de Privilegio de Innovación"/>
+                                <f:selectItem itemLabel="Patente de Invención" itemValue="Patente de Invención"/>
+                                <f:selectItem itemLabel="Otra Patente" itemValue="Otra Patente"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="País de Obtención" for="pais" />
+                            <p:inputText id="pais" value="#{controladorPatente.selected.idPatentePU.pais}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_pais}" class="inputForm"/>
+                            <p:outputLabel value="Vía Solicitud" for="viaSolicitud" />
+                            <p:selectOneMenu id="viaSolicitud" value="#{controladorPatente.selected.idPatentePU.viaSolicitud}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_viaSolicitud}" class="inputForm">
+                                <f:selectItem itemLabel="Vía Tradicional" itemValue="Vía tradicional"/>
+                                <f:selectItem itemLabel="Via Patent Cooperation Treaty (PCT)" itemValue="Via Patent Cooperation Treaty (PCT)"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Fecha de Solicitud" for="fechaSolicitud" />
+                            <p:calendar id="fechaSolicitud" pattern="MM/dd/yyyy" value="#{controladorPatente.selected.idPatentePU.fechaSolicitud}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaSolicitud}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Fecha de Examen" for="fechaExamen" />
+                            <p:calendar id="fechaExamen" pattern="MM/dd/yyyy" value="#{controladorPatente.selected.idPatentePU.fechaExamen}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaExamen}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Fecha de Obtención" for="fechaObtencion" />
+                            <p:calendar id="fechaObtencion" pattern="MM/dd/yyyy" value="#{controladorPatente.selected.idPatentePU.fechaObtencion}" required="true" requiredMessage="#{bundle.EditCPatenteRequiredMessage_fechaObtencion}" showOn="button" yearRange="1900:c+0" navigator="true"/>
+                            <p:outputLabel value="Institución" for="institucion" />
+                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{controladorPatente.selected.idPatentePU.institucion}" title="#{bundle.CreateCPatenteTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="Gaceta" for="gaceta" />
+                            <p:inputTextarea rows="4" cols="30" id="gaceta" value="#{controladorPatente.selected.idPatentePU.gaceta}" title="#{bundle.CreateCPatenteTitle_gaceta}" class="inputForm"/>
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorPatente.selected.idPatentePU.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorPatente.selected.idPatentePU.descripcion}" class="inputFormtext"/>
+                        </h:panelGrid>
+                    </h:panelGroup>
+                    <p:commandButton id="btnGuardar" value="Actualizar Patente" actionListener="#{controladorPatente.editar()}" update="CPatenteEditForm,:CPatenteListForm:datalist,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladorArticulo.setRenderEdit(false)}" update="CPatenteCreateForm" onclick="location.reload();"/>
+                </h:form>
             </ui:define>
 
         </ui:composition>

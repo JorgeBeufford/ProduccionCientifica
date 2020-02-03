@@ -24,64 +24,69 @@
                 <h:form id="CPublicacionBibliograficaListForm">
                     <h2>Producción libros: #{controladorInforme.libros.size()} libros</h2>
                     <hr/>
+                    <p:outputPanel>
+                        <p align="justify">Producción total de libros</p>                            
+                    </p:outputPanel>
                     <p:dataTable id="produccionAcademica" value="#{controladorInforme.libros}" var="resultado"
-                                 paginator="true"
+                                 paginator="true" draggableColumns="true"
                                  rows="10"
-                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 rowsPerPageTemplate="10,50,100,200"
                                  class="table table-striped">
                         <f:facet name="header">
                             <p:outputPanel>                                
                                 <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
-                                <p:columnToggler datasource="produccionAcademica" trigger="toggler" />
+                                <p:columnToggler datasource="produccionAcademica" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{controladorInforme.onToggle}" />
+                                </p:columnToggler>
                                 <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                    
                                     <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
                                     <p:dataExporter type="xls" target="produccionAcademica" fileName="Produccion Academica - Libros" encoding="ISO-8859-10"/>
                                 </h:commandLink>
                             </p:outputPanel>
                         </f:facet>
-                        <p:column sortBy="#{resultado.titulo}">
+                        <p:column sortBy="#{resultado.titulo}" exportable="#{controladorInforme.list[0]}" filterMatchMode="contains" filterBy="#{resultado.titulo}">
                             <f:facet name="header">
                                 <h:outputText value="Libro"/>
                             </f:facet>
                             <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.coautores}">
+                        <p:column sortBy="#{resultado.coautores}" exportable="#{controladorInforme.list[1]}" filterMatchMode="contains" filterBy="#{resultado.coautores}">
                             <f:facet name="header">
                                 <h:outputText value="Autor(es)"/>
                             </f:facet>
                             <h:outputText value="#{resultado.coautores}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.anio}">
+                        <p:column sortBy="#{resultado.anio}" exportable="#{controladorInforme.list[2]}" filterMatchMode="contains" filterBy="#{resultado.anio}">
                             <f:facet name="header">
                                 <h:outputText value="Año"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.idioma}">
+                        <p:column sortBy="#{resultado.idioma}" exportable="#{controladorInforme.list[3]}" filterMatchMode="contains" filterBy="#{resultado.idioma}">
                             <f:facet name="header">
                                 <h:outputText value="Idioma"/>
                             </f:facet>
                             <h:outputText value="#{resultado.idioma}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.nombreDivulgador}">
+                        <p:column sortBy="#{resultado.nombreDivulgador}" exportable="#{controladorInforme.list[4]}" filterMatchMode="contains" filterBy="#{resultado.nombreDivulgador}">
                             <f:facet name="header">
                                 <h:outputText value="Editorial"/>
                             </f:facet>
                             <h:outputText value="#{resultado.nombreDivulgador}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.codigoDivulgador}">
+                        <p:column sortBy="#{resultado.codigoDivulgador}" exportable="#{controladorInforme.list[5]}" filterMatchMode="contains" filterBy="#{resultado.codigoDivulgador}">
                             <f:facet name="header">
                                 <h:outputText value="ISBN"/>
                             </f:facet>
                             <h:outputText value="#{resultado.codigoDivulgador}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.pais}">
+                        <p:column sortBy="#{resultado.pais}" exportable="#{controladorInforme.list[6]}" filterMatchMode="contains" filterBy="#{resultado.pais}">
                             <f:facet name="header">
                                 <h:outputText value="Pais"/>
                             </f:facet>
                             <h:outputText value="#{resultado.pais}" style="font-size: 14px"/>
                         </p:column>
-                        <p:column sortBy="#{resultado.facultad}">
+                        <p:column sortBy="#{resultado.facultad}" exportable="#{controladorInforme.list[7]}" filterMatchMode="contains" filterBy="#{resultado.facultad}">
                             <f:facet name="header">
                                 <h:outputText value="Facultad"/>
                             </f:facet>

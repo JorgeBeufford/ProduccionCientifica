@@ -52,6 +52,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CUsuario.findByAdministra", query = "SELECT c FROM CUsuario c WHERE c.administra = :administra"),
     @NamedQuery(name = "CUsuario.findByPrograma", query = "SELECT c FROM CUsuario c WHERE c.programa = :programa")})
 public class CUsuario implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUC")
+    private List<CuUsuarioContenido> cuUsuarioContenidoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUIA")
     private List<CuUsuarioIa> cuUsuarioIaList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioPU")
@@ -107,8 +109,8 @@ public class CUsuario implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Column(name = "Fecha_Nacimiento")
-    @Temporal(TemporalType.DATE)
-    private Date fechaNacimiento;
+    @Size(max = 200)
+    private String fechaNacimiento;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 6)
@@ -147,9 +149,7 @@ public class CUsuario implements Serializable {
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "cUsuario")
     private CDireccionProfesional cDireccionProfesional;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUPr")
-    private List<CuUsuarioProyecto> cuUsuarioProyectoList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuario")
-    private List<CContenido> cContenidoList;
+    private List<CuUsuarioProyecto> cuUsuarioProyectoList;    
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioTU")
     private List<CuUsuarioPublicacion> cuUsuarioPublicacionList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "codigoUsuario")
@@ -164,7 +164,7 @@ public class CUsuario implements Serializable {
         this.codigo = codigo;
     }
 
-    public CUsuario(String codigo, String nombres, String correoInstitucional, String nombreCitaciones, String tipoDocumento, String paisNacimiento, String provinciaNacimiento, String ciudadNacimiento, Date fechaNacimiento, String sexo) {
+    public CUsuario(String codigo, String nombres, String correoInstitucional, String nombreCitaciones, String tipoDocumento, String paisNacimiento, String provinciaNacimiento, String ciudadNacimiento, String fechaNacimiento, String sexo) {
         this.codigo = codigo;
         this.nombres = nombres;
         this.correoInstitucional = correoInstitucional;
@@ -276,11 +276,11 @@ public class CUsuario implements Serializable {
         this.ciudadNacimiento = ciudadNacimiento;
     }
 
-    public Date getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -421,15 +421,6 @@ public class CUsuario implements Serializable {
     }
 
     @XmlTransient
-    public List<CContenido> getCContenidoList() {
-        return cContenidoList;
-    }
-
-    public void setCContenidoList(List<CContenido> cContenidoList) {
-        this.cContenidoList = cContenidoList;
-    }
-
-    @XmlTransient
     public List<CuUsuarioPublicacion> getCuUsuarioPublicacionList() {
         return cuUsuarioPublicacionList;
     }
@@ -497,6 +488,15 @@ public class CUsuario implements Serializable {
 
     public void setCuUsuarioIaList(List<CuUsuarioIa> cuUsuarioIaList) {
         this.cuUsuarioIaList = cuUsuarioIaList;
+    }
+
+    @XmlTransient
+    public List<CuUsuarioContenido> getCuUsuarioContenidoList() {
+        return cuUsuarioContenidoList;
+    }
+
+    public void setCuUsuarioContenidoList(List<CuUsuarioContenido> cuUsuarioContenidoList) {
+        this.cuUsuarioContenidoList = cuUsuarioContenidoList;
     }
     
 }

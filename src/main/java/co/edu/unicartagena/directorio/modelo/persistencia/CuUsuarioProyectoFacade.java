@@ -61,4 +61,19 @@ public class CuUsuarioProyectoFacade extends AbstractFacade<CuUsuarioProyecto> {
         }
         return resultados;
     }
+    
+    public List<CuUsuarioProyecto> usuariosProyecto(int idProyecto){
+        List<CuUsuarioProyecto> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuUsuarioProyecto c JOIN c.idProyectoUPr u WHERE u.idProyecto = :idProyecto";
+            Query query = em.createQuery(consulta, CuUsuarioProyecto.class);
+            query.setParameter("idProyecto", idProyecto);
+            resultados= query.getResultList();
+
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }
 }

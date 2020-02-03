@@ -11,6 +11,15 @@
             <ui:define name="pageTitle">
                 Datos Personales  - Directorio Investigativo Institucional de la Universidad de Cartagena
             </ui:define>
+            <ui:define name="breadCrumb">
+            <h:form id="inicioForm">
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Datos Personales" class="presentacion"/>                       
+                </p:breadCrumb>
+            </h:form>
+        </ui:define>
             <ui:define name="content">
                 <h:form id="IdentificacionViewForm" rendered="#{cControladoraIdentificacion.renderCreate}">
                     <h2 style="text-align: center">Datos Personales</h2>
@@ -36,11 +45,7 @@
                             <h:outputText value="Provincia:"/>
                             <h:outputText value="#{cControladoraIdentificacion.usuario.provinciaNacimiento}" title="#{bundle.ViewCUsuarioTitle_provinciaNacimiento}"/>
                             <h:outputText value="Ciudad:"/>
-                            <h:outputText value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.ViewCUsuarioTitle_ciudadNacimiento}"/>
-                            <h:outputText value="#{bundle.ViewCUsuarioLabel_fechaNacimiento}"/>
-                            <h:outputText value="#{cControladoraIdentificacion.usuario.fechaNacimiento}" title="#{bundle.ViewCUsuarioTitle_fechaNacimiento}">
-                                <f:convertDateTime pattern="MM/dd/yyyy" />
-                            </h:outputText>                            
+                            <h:outputText value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.ViewCUsuarioTitle_ciudadNacimiento}"/>                                                        
                             <h:outputText value="#{bundle.ViewCUsuarioLabel_cvLAC}"/>
                             <h:outputText value="#{cControladoraIdentificacion.usuario.cvLAC}" title="#{bundle.ViewCUsuarioTitle_cvLAC}"/>
                             <h:outputText value="#{bundle.ViewCUsuarioLabel_authorIDSCOPUS}"/>
@@ -86,9 +91,7 @@
                         <p:outputLabel value="#{bundle.EditCUsuarioLabel_provinciaNacimiento}" for="provinciaNacimiento" />
                         <p:inputText id="provinciaNacimiento" value="#{cControladoraIdentificacion.usuario.provinciaNacimiento}" title="#{bundle.EditCUsuarioTitle_provinciaNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_provinciaNacimiento}" class="inputForm"/>
                         <p:outputLabel value="#{bundle.EditCUsuarioLabel_ciudadNacimiento}" for="ciudadNacimiento" />
-                        <p:inputText id="ciudadNacimiento" value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.EditCUsuarioTitle_ciudadNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_ciudadNacimiento}" class="inputForm"/>
-                        <p:outputLabel value="#{bundle.EditCUsuarioLabel_fechaNacimiento}" for="fechaNacimiento" />
-                        <p:calendar id="fechaNacimiento" pattern="MM/dd/yyyy" value="#{cControladoraIdentificacion.usuario.fechaNacimiento}" title="#{bundle.EditCUsuarioTitle_fechaNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_fechaNacimiento}" showOn="button"/>
+                        <p:inputText id="ciudadNacimiento" value="#{cControladoraIdentificacion.usuario.ciudadNacimiento}" title="#{bundle.EditCUsuarioTitle_ciudadNacimiento}" required="true" requiredMessage="#{bundle.EditCUsuarioRequiredMessage_ciudadNacimiento}" class="inputForm"/>                        
                         <p:outputLabel value="#{bundle.EditCUsuarioLabel_sexo}" for="txtSexo" />
                         <p:selectOneMenu id="txtSexo" value="#{cControladoraIdentificacion.usuario.sexo}" class="inputForm">
                             <f:selectItem itemValue="Hombre" itemLabel="Hombre"/>
@@ -108,6 +111,7 @@
                                            itemValue="#{programa.nombre}"/>
                         </p:selectOneMenu>
                     </h:panelGrid>
+                    <br/>
                     <p:commandButton actionListener="#{cControladoraIdentificacion.editarUsuario()}" value="Actualizar perfil" update=":IdentificacionViewForm,:growl" oncomplete="location.reload();"/>
                     <p:commandButton value="Cancelar" actionListener="#{cControladoraIdentificacion.setRenderEdit(false)}" update=":IdentificacionViewForm" onclick="location.reload();"/>
                 </h:form>

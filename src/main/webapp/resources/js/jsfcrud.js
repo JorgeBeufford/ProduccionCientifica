@@ -48,6 +48,22 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#ProyectosList').DataTable();
 });
+$(document).ready(function () {
+    $('#ContenidoImpresoList').DataTable();
+});
+$(document).ready(function () {
+    $('#ContenidosMultimediaList').DataTable();
+});
+$(document).ready(function () {
+    $('#EventosCientificosList').DataTable();
+});
+$(document).ready(function () {
+    $('#TrabajosDirigidosList').DataTable();
+});
+$(document).ready(function () {
+    $('#ReconocimientosList').DataTable();
+});
+
 
 function mostrarAmagarResum(id_activitat)
 {

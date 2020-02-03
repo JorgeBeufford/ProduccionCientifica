@@ -24,17 +24,21 @@
                 <h:form>
                     <h2>Producción de trabajos dirigidos: #{cTutoriaController.items.size()} trabajos dirigidos</h2>
                     <hr/>
+                    <p:outputPanel>
+                        <p align="justify">Producción total de trabajos dirigidos o tutorias</p>                            
+                    </p:outputPanel>
                     <p:dataTable id="datalist" value="#{cTutoriaController.items}" var="item"
-                                 paginator="true"
+                                 paginator="true" draggableColumns="true"
                                  rowKey="#{item.idTutoria}"
                                  rows="10"
                                  rowsPerPageTemplate="10,50,100,200"
+                                 class="table table-striped"
                                  >
                         <f:facet name="header">
                             <p:outputPanel>                                
                                 <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
                                 <p:columnToggler datasource="datalist" trigger="toggler" >
-                                    <p:ajax event="toggle" listener="#{controladorInforme.onToggle}" />
+                                    <p:ajax event="toggle" listener="#{cTutoriaController.onToggle}" />
                                 </p:columnToggler>
                                 <h:commandLink value="Generar reporte" title="Trabajos dirigidos" class="reporte">                                
                                     <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
@@ -42,19 +46,19 @@
                                 </h:commandLink>
                             </p:outputPanel>
                         </f:facet>
-                        <p:column>
+                        <p:column sortBy="#{item.tipoProducto}" exportable="#{cTutoriaController.list[0]}" filterMatchMode="contains" filterBy="#{item.tipoProducto}">
                             <f:facet name="header">
                                 <h:outputText value="Tipo de producto"/>
                             </f:facet>
                             <h:outputText value="#{item.tipoProducto}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.nombre}" exportable="#{cTutoriaController.list[1]}" filterMatchMode="contains" filterBy="#{item.nombre}">
                             <f:facet name="header">
                                 <h:outputText value="Título"/>
                             </f:facet>
                             <h:outputText value="#{item.nombre}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.fechaInicio}" exportable="#{cTutoriaController.list[2]}" filterMatchMode="contains" filterBy="#{item.fechaInicio}">
                             <f:facet name="header">
                                 <h:outputText value="Fecha de inicio"/>
                             </f:facet>
@@ -62,7 +66,7 @@
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.fechaFinalizacion}" exportable="#{cTutoriaController.list[3]}" filterMatchMode="contains" filterBy="#{item.fechaFinalizacion}">
                             <f:facet name="header">
                                 <h:outputText value="Fecha de finalización"/>
                             </f:facet>
@@ -70,43 +74,43 @@
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.nombreEstudiante}" exportable="#{cTutoriaController.list[4]}" filterMatchMode="contains" filterBy="#{item.nombreEstudiante}">
                             <f:facet name="header">
                                 <h:outputText value="Estudiante dirigido"/>
                             </f:facet>
                             <h:outputText value="#{item.nombreEstudiante}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.tipoOrientacion}" exportable="#{cTutoriaController.list[5]}" filterMatchMode="contains" filterBy="#{item.tipoOrientacion}">
                             <f:facet name="header">
                                 <h:outputText value="Tipo de orientación"/>
                             </f:facet>
                             <h:outputText value="#{item.tipoOrientacion}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.numpag}" exportable="#{cTutoriaController.list[6]}" filterMatchMode="contains" filterBy="#{item.numpag}">
                             <f:facet name="header">
                                 <h:outputText value="Número de páginas"/>
                             </f:facet>
                             <h:outputText value="#{item.numpag}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.institucion}" exportable="#{cTutoriaController.list[7]}" filterMatchMode="contains" filterBy="#{item.institucion}">
                             <f:facet name="header">
                                 <h:outputText value="Intitución"/>
                             </f:facet>
                             <h:outputText value="#{item.institucion}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.programa}" exportable="#{cTutoriaController.list[8]}" filterMatchMode="contains" filterBy="#{item.programa}">
                             <f:facet name="header">
                                 <h:outputText value="Programa"/>
                             </f:facet>
                             <h:outputText value="#{item.programa}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.estado}" exportable="#{cTutoriaController.list[9]}" filterMatchMode="contains" filterBy="#{item.estado}">
                             <f:facet name="header">
                                 <h:outputText value="Estado"/>
                             </f:facet>
                             <h:outputText value="#{item.estado}"/>
                         </p:column>
-                        <p:column>
+                        <p:column sortBy="#{item.coautores}" exportable="#{cTutoriaController.list[10]}" filterMatchMode="contains" filterBy="#{item.coautores}">
                             <f:facet name="header">
                                 <h:outputText value="Coautores"/>
                             </f:facet>

@@ -7,14 +7,21 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core">
 
     <h:body>
-
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
-
             <ui:define name="pageTitle">Investigadores - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
-
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Investigadores" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CUsuarioListForm">
-                    <h2>Investigadores</h2>
+                    <h2>Investigadores: #{cUsuarioController.items.size()}</h2>
+                    <hr/>
                     <p:dataTable id="datalist" value="#{cUsuarioController.items}" var="item"
                                  selectionMode="single" selection="#{cUsuarioController.selected}"
                                  paginator="true" draggableColumns="true"
@@ -29,48 +36,47 @@
                         </f:facet>
                         <p:ajax event="rowSelect"   update="deleteButton"/>
                         <p:ajax event="rowUnselect" update="deleteButton"/>
-                        <p:column sortBy="#{item.displayName()}">
+                        <p:column sortBy="#{item.displayName()}" filterMatchMode="contains" filterBy="#{item.displayName()}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCUsuarioTitle_nombres}"/>
                             </f:facet>
                             <h:outputText value="#{item.displayName()}"/>
                         </p:column>
 
-                        <p:column sortBy="#{item.codigo}">
+                        <p:column sortBy="#{item.codigo}" filterMatchMode="contains" filterBy="#{item.codigo}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCUsuarioTitle_codigo}"/>
                             </f:facet>
                             <h:outputText value="#{item.codigo}"/>
                         </p:column>
-                        <p:column sortBy="#{item.correoInstitucional}">
+                        <p:column sortBy="#{item.correoInstitucional}" filterMatchMode="contains" filterBy="#{item.correoInstitucional}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCUsuarioTitle_correoInstitucional}"/>
                             </f:facet>
                             <h:outputText value="#{item.correoInstitucional}"/>
                         </p:column>
-                        <p:column sortBy="#{item.grupos()}">
+                        <p:column sortBy="#{item.grupos()}" filterMatchMode="contains" filterBy="#{item.grupos()}">
                             <f:facet name="header">
                                 <h:outputText value="Grupos de investigación"/>
                             </f:facet>
                             <h:outputText value="#{item.grupos()}"/>
                         </p:column>
-                        <p:column>
-                            <f:facet name="header">
-                                <h:outputText value="Producción"/>
-                            </f:facet>
-                            <h:outputLink value="#{cUsuarioController.direccionarProduccion(item)}" target="_blank">
-                                Ver
-                            </h:outputLink>  
-                        </p:column>
-
                         <f:facet name="footer">
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cUsuarioController.destroy}" update=":growl,datalist" disabled="#{empty cUsuarioController.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cUsuarioController.destroy}" update=":growl,datalist" disabled="#{empty cUsuarioController.selected}">
+                                <p:confirm header="Eliminar Investigador" message="¿Desea Eliminar '#{cUsuarioController.selected.displayName()}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
                             <h:commandLink value="Generar excel" title="Generar Excel" class="reporte">
                                 <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
                                 <p:dataExporter type="xls" target="datalist" fileName="Lista_Usuarios" />
                             </h:commandLink>
                         </f:facet>
                     </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
                 </h:form>
             </ui:define>
 

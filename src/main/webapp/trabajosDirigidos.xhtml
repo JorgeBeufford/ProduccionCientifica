@@ -7,19 +7,31 @@
       xmlns:p="http://primefaces.org/ui">
     <h:body>
         <ui:composition template="#{controladorInicial.templateInicial()}">
-            <ui:define name="pageTitle">Trabajos dirigidos/tutorías - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="pageTitle">Trabajos dirigidos/tutorías - #{cControladoraPerfil.investigador.displayName()}</ui:define>
             <ui:define name="content">
                 <h:form id="TutoriasForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" url="ficha.xhtml?cod=#{cControladoraPerfil.investigador.codigo}" class="presentacion"/>
+                        <p:menuitem value="Trabajos Dirigidos" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <div class="content">
                     <div id="left">
+                        <br/>
                         <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <br/>
                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
                     </div>
-                    <div id="right" class="left_content">                       
+                    <div style="width: 76%">                       
                         <h:dataTable id="TrabajosDirigidosList" value="#{cControladoraPerfil.unionesUT}" var="item"
-                                     class="table table-striped">
-                            <f:facet name="header">
-                                <h2>Investigación</h2>
-                            </f:facet>
+                                     class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                            <h:column>
+                                <f:facet name="header">
+                                    <h:outputText value="N°"/>
+                                </f:facet>
+                                <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                            </h:column>
                             <p:column>
                                 <f:facet name="header">
                                     <h:outputText value="Trabajos dirigidos/Tutorías"/>
@@ -40,9 +52,11 @@
                                 <h:outputText value=", programa de #{item.idTutoriaUT.programa}"/><br/>
                                 <h:outputText value="Estado: #{item.idTutoriaUT.estado}"/><br/>
                                 <h:outputText value="Palabras clave: #{item.idTutoriaUT.palabrasClave}"/>
-                            </p:column>
+                            </p:column>                            
+                        </h:dataTable>
+                        <h:form>
                             <p:dataTable id="TrabaajosDirigidos" value="#{cControladoraPerfil.unionesUT}" var="item"
-                                         class="table table-striped" rendered="false">
+                                         class="table table-striped" rendered="#{cControladoraPerfil.renderizarReporte()}">
                                 <p:column>
                                     <f:facet name="header">
                                         <h:outputText value="#{bundle.ListCTutoriaTitle_tipoProducto}"/>
@@ -113,17 +127,17 @@
                                     </f:facet>
                                     <h:outputText value="#{item.idTutoriaUT.coautores}"/>
                                 </p:column>
+                                <f:facet name="footer">
+                                    <h:commandLink title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}">
+                                        <h:outputText value="Excel"/>
+                                        <h:graphicImage value="/resources/images/excel.png" width="30"/>
+                                        <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos dirigidos" />
+                                    </h:commandLink>
+                                </f:facet>
                             </p:dataTable>
-                            <f:facet name="footer">
-                                <h:commandLink title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}">
-                                    <h:outputText value="Excel"/>
-                                    <h:graphicImage value="/resources/images/excel.png" width="30"/>
-                                    <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos dirigidos" />
-                                </h:commandLink>
-                            </f:facet>
-                        </h:dataTable>
-                    </div>
-                </h:form>
+                        </h:form>
+                    </div>                
+                </div>
             </ui:define>
         </ui:composition>
     </h:body>

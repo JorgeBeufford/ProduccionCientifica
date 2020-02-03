@@ -65,7 +65,7 @@
                         <p:outputLabel for="txtDepartamento" >Departamento</p:outputLabel>
                         <p:inputText id="txtDepartamento" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.ciudadNacimiento}"/>
                         <p:outputLabel for="txtFechaNac" >Fecha de nacimiento</p:outputLabel>
-                        <p:calendar  id="txtFechaNac" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0" value="#{controladorFormularioRegistro.selected.fechaNacimiento}"/>
+                        <p:calendar  id="txtFechaNac" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0" value="#{controladorFormularioRegistro.fechaNacimiento}"/>
                         <p:outputLabel for="txtGrupo" value="Grupo(s) de investigación"/>
                         <p:selectManyMenu id="txtGrupo" value="#{controladorFormularioRegistro.gruposUsuario}" required="true" requiredMessage="Por favor introdusca el grupo al que pertenece" style="max-width: 400px; width: 400px" 
                                           converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
@@ -73,8 +73,10 @@
                         </p:selectManyMenu>
                     </h:panelGrid>
                     <br/>
-                    <h:commandButton id="btnRegistrar" value="Registrarse" class="btnformulario" actionListener="#{controladorFormularioRegistro.crearRegistro()}"/>
-                    <h:commandButton id="btnCancelar" type="button" value="Cancelar" class="btnformulario" actionListener="#{controladorFormularioRegistro.cancelarRegistro()}" />
+                    <center>
+                        <h:commandButton id="btnRegistrar" value="Registrarse" class="btnformulario" actionListener="#{controladorFormularioRegistro.crearRegistro()}"/>
+                        <h:commandButton id="btnCancelar" type="button" value="Cancelar" class="btnformulario" actionListener="#{controladorFormularioRegistro.cancelarRegistro()}" />
+                    </center>
                 </h:form>
             </ui:define>
         </ui:composition>

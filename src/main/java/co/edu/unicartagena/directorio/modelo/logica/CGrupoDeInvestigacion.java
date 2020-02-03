@@ -38,6 +38,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CGrupoDeInvestigacion.findByFoto", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.foto = :foto"),
     @NamedQuery(name = "CGrupoDeInvestigacion.findByGrupLAC", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.grupLAC = :grupLAC")})
 public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeInvestigacion> {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGPr")
+    private List<CuGrupoProyecto> cuGrupoProyectoList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGC")
+    private List<CuGrupoContenido> cuGrupoContenidoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGIA")
     private List<CuGrupoIa> cuGrupoIaList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGPA")
@@ -237,6 +241,24 @@ public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeI
 
     public void setCuGrupoPatenteList(List<CuGrupoPatente> cuGrupoPatenteList) {
         this.cuGrupoPatenteList = cuGrupoPatenteList;
+    }
+
+    @XmlTransient
+    public List<CuGrupoProyecto> getCuGrupoProyectoList() {
+        return cuGrupoProyectoList;
+    }
+
+    public void setCuGrupoProyectoList(List<CuGrupoProyecto> cuGrupoProyectoList) {
+        this.cuGrupoProyectoList = cuGrupoProyectoList;
+    }
+
+    @XmlTransient
+    public List<CuGrupoContenido> getCuGrupoContenidoList() {
+        return cuGrupoContenidoList;
+    }
+
+    public void setCuGrupoContenidoList(List<CuGrupoContenido> cuGrupoContenidoList) {
+        this.cuGrupoContenidoList = cuGrupoContenidoList;
     }
     
 }

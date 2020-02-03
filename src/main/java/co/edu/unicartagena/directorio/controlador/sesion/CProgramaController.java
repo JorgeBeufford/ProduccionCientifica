@@ -4,7 +4,9 @@ import co.edu.unicartagena.directorio.modelo.logica.CPrograma;
 import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil;
 import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAction;
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
+import co.edu.unicartagena.directorio.modelo.logica.CProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
+import co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoPublicacion;
 import co.edu.unicartagena.directorio.modelo.persistencia.CProgramaFacade;
 
@@ -79,6 +81,22 @@ public class CProgramaController implements Serializable {
                 capitulosLibros.add(capituloLibro);
         }
         return capitulosLibros;
+    }
+    
+    public List<CProyecto> proyectos(){
+        List<CProyecto> proyectos = new ArrayList<>();
+        try {
+                for (CGrupoDeInvestigacion cGrupoDeInvestigacionList : this.getPrograma().getCGrupoDeInvestigacionList()) {
+                    for (CuGrupoProyecto proyes : cGrupoDeInvestigacionList.getCuGrupoProyectoList()) {
+                        if ((!proyectos.contains(proyes.getIdProyectoGPr()))) {
+                            proyectos.add(proyes.getIdProyectoGPr());
+                        }
+                    }
+                }
+            } catch (NullPointerException e) {
+
+            }
+        return proyectos;
     }
 
     public List<CPublicacionBibliografica> getPublicaciones() {

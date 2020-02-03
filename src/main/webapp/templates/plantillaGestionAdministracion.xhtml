@@ -91,12 +91,13 @@
                     <ui:insert name="left"/>
                     <h:form>
                         <p:panelMenu style="width:auto">
-                            <p:submenu label="Generación de informes">
+                            <p:submenu label="Generación de reportes">
                                 <p:submenu label="Generación de nuevo conocimiento">
                                     <p:menuitem value="Informe por artículos" outcome="/Administracion/Informes/informeArticulo"/>
                                     <p:menuitem value="Informe por libros" outcome="/Administracion/Informes/informeLibro"/>
                                     <p:menuitem value="Informe por capitulos de libros" outcome="/Administracion/Informes/informeCapituloLibro"/>
-                                    <p:menuitem value="Informe general" outcome="/Administracion/Informes/informe"/>
+                                    <p:menuitem value="Informe por patentes" outcome="/Administracion/Informes/informePatente"/>
+                                    <p:menuitem value="Informe por nuevas variedades vegetales" outcome="/Administracion/Informes/informeVariedadVegetal"/>
                                 </p:submenu>
                                 <p:submenu label="Apropiación social de conocimiento">
                                     <p:menuitem value="Informe por contenido impreso" outcome="/Administracion/Informes/informeContenidoImpreso"/>
@@ -109,7 +110,6 @@
                                 <p:submenu label="Desarrollo tecnológico e innovación">
                                     <p:menuitem value="Informe por proyectos" outcome="/Administracion/Informes/informeProyecto"/>
                                 </p:submenu>
-
                             </p:submenu>
                             <p:submenu label="Administracion de grupos de investigación">
                                 <p:menuitem value="Grupos de investigación" outcome="/Administracion/GruposInvestigacion/List"/>
@@ -119,15 +119,7 @@
                                 <p:menuitem value="Producción por programas" outcome="/Administracion/Programas/Programas"/>                           
                             </p:submenu>
                             <p:submenu label="Líneas de investigación">
-                                <p:submenu label="Jerarquización de conocimiento">
-                                    <p:menuitem value="Gran Area de conocimiento"/>
-                                    <p:menuitem value="Area de conocimiento"/>
-                                    <p:menuitem value="Especialización de conocimiento"/>
-                                </p:submenu>
                                 <p:menuitem value="Línea de investigación" outcome="/Administracion/LineaInvestigacion/lineaInvestigacion"/>
-                            </p:submenu>
-                            <p:submenu label="Solicutudes pendientes" >
-                                <p:menuitem value="Ver solicitudes pendientes" />
                             </p:submenu>
                         </p:panelMenu>
                     </h:form>
@@ -144,9 +136,9 @@
                     <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Manual de usuario</h:outputLink><br/>
+                    <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
                     <h:outputLink value="/Directorio/faces/index.xhtml">Glosario</h:outputLink><br/>
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Acerca de este sitio web</h:outputLink><br/>                  
+                    <h:outputLink value="/Directorio/faces/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>                  
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">

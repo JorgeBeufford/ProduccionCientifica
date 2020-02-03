@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package co.edu.unicartagena.directorio.modelo.logica;
 
 import java.io.Serializable;
@@ -45,7 +41,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CProyecto.findByInstitucion", query = "SELECT c FROM CProyecto c WHERE c.institucion = :institucion"),
     @NamedQuery(name = "CProyecto.findByNumeroCC", query = "SELECT c FROM CProyecto c WHERE c.numeroCC = :numeroCC"),
     @NamedQuery(name = "CProyecto.findByIdProyecto", query = "SELECT c FROM CProyecto c WHERE c.idProyecto = :idProyecto")})
-public class CProyecto implements Serializable {
+public class CProyecto implements Serializable, Comparable<CProyecto> {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idProyectoGPr")
+    private List<CuGrupoProyecto> cuGrupoProyectoList;
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
@@ -120,6 +118,24 @@ public class CProyecto implements Serializable {
         this.idProyecto = idProyecto;
     }
 
+    public CProyecto(Integer idProyecto, CProyecto proyecto) {
+        this.idProyecto = idProyecto;
+        this.titulo = proyecto.titulo;
+        this.tipo = proyecto.tipo;
+        this.fechaInicio = proyecto.fechaInicio;
+        this.fechaFinal = proyecto.fechaFinal;
+        this.participacion = proyecto.participacion;
+        this.financiado = proyecto.financiado;
+        this.fuenteFinanciacion = proyecto.fuenteFinanciacion;
+        this.participacionInstitucion = proyecto.participacionInstitucion;
+        this.institucion = proyecto.institucion;
+        this.numeroCC = proyecto.numeroCC;
+        this.otraInstitucion = proyecto.otraInstitucion;
+        this.resumen = proyecto.resumen;
+        this.palabrasClave = proyecto.palabrasClave;
+        this.coautores = proyecto.coautores;
+    }    
+    
     public CProyecto(Integer idProyecto, String titulo, String tipo, Date fechaInicio, String participacion, boolean financiado, String palabrasClave) {
         this.idProyecto = idProyecto;
         this.titulo = titulo;
@@ -291,6 +307,26 @@ public class CProyecto implements Serializable {
     @Override
     public String toString() {
         return "co.edu.unicartagena.directorio.modelo.logica.CProyecto[ idProyecto=" + idProyecto + " ]";
+    }
+
+    @XmlTransient
+    public List<CuGrupoProyecto> getCuGrupoProyectoList() {
+        return cuGrupoProyectoList;
+    }
+
+    public void setCuGrupoProyectoList(List<CuGrupoProyecto> cuGrupoProyectoList) {
+        this.cuGrupoProyectoList = cuGrupoProyectoList;
+    }
+
+    @Override
+    public int compareTo(CProyecto t) {
+         if (t.getFechaInicio().before(fechaInicio)) {
+            return -1;
+        } else if (t.getFechaInicio().before(fechaInicio)) {
+            return 0;
+        } else {
+            return 1;
+        }
     }
     
 }

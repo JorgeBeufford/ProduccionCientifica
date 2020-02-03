@@ -45,6 +45,12 @@ public class CuContenidoEspecialidad implements Serializable {
     public CuContenidoEspecialidad() {
     }
 
+    public CuContenidoEspecialidad(Integer idCE, CContenido idContenidoCE, CEspecialidad idEspecialidadCE) {
+        this.idCE = idCE;
+        this.idContenidoCE = idContenidoCE;
+        this.idEspecialidadCE = idEspecialidadCE;
+    }        
+
     public CuContenidoEspecialidad(Integer idCE) {
         this.idCE = idCE;
     }

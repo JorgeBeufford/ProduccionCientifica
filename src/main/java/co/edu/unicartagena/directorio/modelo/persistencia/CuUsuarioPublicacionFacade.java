@@ -57,6 +57,20 @@ public class CuUsuarioPublicacionFacade extends AbstractFacade<CuUsuarioPublicac
         return resultados;
     }
     
+    public List<CuUsuarioPublicacion> usuariosPublicacion(int id){
+        List<CuUsuarioPublicacion> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuUsuarioPublicacion c JOIN c.idPublicacionTU u WHERE u.idPublicacion = :id";
+            Query query = em.createQuery(consulta, CuUsuarioPublicacion.class);
+            query.setParameter("id", id);
+            resultados= query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }
+    
     public int maximoValor() {
         String consulta;
         Query query;

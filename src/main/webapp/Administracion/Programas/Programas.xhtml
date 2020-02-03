@@ -7,16 +7,22 @@
       xmlns:p="http://primefaces.org/ui">
 
     <h:body>
-
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
-
             <ui:define name="pageTitle">
-                Programas
+                ProducciÃ³n por Programas
             </ui:define>
-
+            <ui:define name="breadCrumb">
+                <h:form id="informeForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectorÃ­a" url="/faces/Administracion/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="ProducciÃ³n por Programas" class="presentacion"/>   
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form>
-                    <h2>Producción por programas</h2>
+                    <h2>ProducciÃ³n por programas</h2>
                     <hr/>
                     <h:panelGrid columns="2" cellspacing="5">
                         <p:outputLabel value="Seleccione programa"/>
@@ -26,7 +32,7 @@
                                            var="programa"
                                            itemLabel="#{programa.nombre}"
                                            itemValue="#{programa}"/>
-                            <p:ajax event="change" update="ArticulosProgramasList LibrosProgramasList CapitulosLibrosProgramasList" listener="#{cProgramaController.actualizarPublicaciones()}"/>
+                            <p:ajax event="change" update="ArticulosProgramasList LibrosProgramasList CapitulosLibrosProgramasList listaProyectos" listener="#{cProgramaController.actualizarPublicaciones()}"/>
                         </p:selectOneMenu>
                     </h:panelGrid>
                     <br/>
@@ -36,7 +42,7 @@
                                  paginator="true" rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <f:facet name="header">
-                            Artículos - #{cProgramaController.programa.nombre}
+                            ArtÃ­culos - #{cProgramaController.programa.nombre}: #{cProgramaController.articulos().size()}
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
@@ -52,7 +58,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="Año"/>
+                                <h:outputText value="AÃ±o"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -111,11 +117,11 @@
                                  paginator="true" rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <f:facet name="header">
-                            Libros - #{cProgramaController.programa.nombre}
+                            Libros - #{cProgramaController.programa.nombre}: #{cProgramaController.libros().size()}
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
-                                <h:outputText value="Título"/>
+                                <h:outputText value="TÃ­tulo"/>
                             </f:facet>
                             <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
                         </p:column>
@@ -127,7 +133,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="Año"/>
+                                <h:outputText value="AÃ±o"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -180,11 +186,11 @@
                                  paginator="true" rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <f:facet name="header">
-                            Capítulos de libros - #{cProgramaController.programa.nombre}
+                            CapÃ­tulos de libros - #{cProgramaController.programa.nombre}: #{cProgramaController.capitulosLibros().size()}
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
-                                <h:outputText value="Título"/>
+                                <h:outputText value="TÃ­tulo"/>
                             </f:facet>
                             <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
                         </p:column>
@@ -196,7 +202,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="Año"/>
+                                <h:outputText value="AÃ±o"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -238,6 +244,97 @@
                         </f:facet>
                     </p:dataTable>
                     <br/>
+                    <p:dataTable id="listaProyectos" value="#{cProgramaController.proyectos()}" var="item"
+                                 paginator="true" draggableColumns="true"
+                                 rowKey="#{item.idProyecto}"
+                                 rows="10" class="table table-striped"
+                                 rowsPerPageTemplate="10,20,30,40,50">
+                        <f:facet name="header">
+                            Proyectos - #{cProgramaController.programa.nombre}: #{cProgramaController.proyectos().size()}
+                        </f:facet>
+                        <p:column sortBy="#{item.titulo}" filterMatchMode="contains" filterBy="#{item.titulo}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.titulo}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.tipo}" filterMatchMode="contains" filterBy="#{item.tipo}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_tipo}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipo}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fechaInicio}" filterMatchMode="contains" filterBy="#{item.fechaInicio}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_fechaInicio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaInicio}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.fechaFinal}" filterMatchMode="contains" filterBy="#{item.fechaFinal}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_fechaFinal}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fechaFinal}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.participacion}" filterMatchMode="contains" filterBy="#{item.participacion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_participacion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.participacion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.financiado}" filterMatchMode="contains" filterBy="#{item.financiado}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_financiado}"/>
+                            </f:facet>
+                            <p:selectBooleanCheckbox value="#{item.financiado}" disabled="true"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fuenteFinanciacion}" filterMatchMode="contains" filterBy="#{item.fuenteFinanciacion}">
+                            <f:facet name="header">
+                                <h:outputText value="Fuente de inanciacion"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fuenteFinanciacion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.participacionInstitucion}" filterMatchMode="contains" filterBy="#{item.participacionInstitucion}">
+                            <f:facet name="header">
+                                <h:outputText value="Participacion de la instituciÃ³n"/>
+                            </f:facet>
+                            <h:outputText value="#{item.participacionInstitucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.institucion}" filterMatchMode="contains" filterBy="#{item.institucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCProyectoTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.numeroCC}" filterMatchMode="contains" filterBy="#{item.numeroCC}">
+                            <f:facet name="header">
+                                <h:outputText value="Numero de contrato"/>
+                            </f:facet>
+                            <h:outputText value="#{item.numeroCC}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.otraInstitucion}" filterMatchMode="contains" filterBy="#{item.otraInstitucion}">
+                            <f:facet name="header">
+                                <h:outputText value="Otras intituciones participantes"/>
+                            </f:facet>
+                            <h:outputText value="#{item.otraInstitucion}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.coautores}" filterMatchMode="contains" filterBy="#{item.coautores}">
+                            <f:facet name="header">
+                                <h:outputText value="Autor(es)"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="listaProyectos" fileName="Produccion Academica - Proyectos" />
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>                    
                 </h:form>
             </ui:define>
         </ui:composition>

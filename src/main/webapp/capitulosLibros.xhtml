@@ -20,7 +20,9 @@
                 </h:form>
                 <div class="content">
                     <div id="left">
+                        <br/>
                         <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <br/>
                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
                     </div>
                     <div style="width: 76%;">
@@ -28,7 +30,6 @@
                             <ul style="margin: 0">
                                 <h:dataTable id="CapitulosLibrosList" value="#{cControladoraPerfil.capituloLibros}" var="item"
                                              class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
-
                                     <h:column>
                                         <f:facet name="header">
                                             <h:outputText value="N°"/>

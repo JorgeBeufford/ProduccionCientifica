@@ -29,7 +29,6 @@
                             <ul style="margin: 0">
                                 <h:dataTable id="ArticulosList" value="#{cControladoraPerfil.articulosOrdenados()}" var="item"
                                              class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
-
                                     <h:column>
                                         <f:facet name="header">
                                             <h:outputText value="N°"/>
@@ -38,7 +37,7 @@
                                     </h:column>
                                     <h:column> 
                                         <f:facet name="header">
-                                            <h:outputText value="Artículos de revistas"/>
+                                            <h:outputText value="Artículos de revistas: #{cControladoraPerfil.articulosOrdenados().size()}"/>
                                         </f:facet>
                                         <h:outputText value="#{item.coautores}"/>
                                         <h:outputText value="(#{item.anio})."/>

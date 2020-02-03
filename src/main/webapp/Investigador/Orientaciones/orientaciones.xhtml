@@ -11,12 +11,21 @@
             <ui:define name="pageTitle">
                 Orientaciones - Directorio Investigativo Institucional de la Universidad de Cartagena
             </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Trabajos dirigidos" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="CTutoriaListForm">
-                    <p:dataTable id="datalist" value="#{cControladoraDirigidos.tutorias}" var="item"
+                    <p:dataTable id="datalist" value="#{cControladoraDirigidos.items}" var="item"
                                  selectionMode="single" selection="#{cControladoraDirigidos.selected}"
                                  paginator="true"
-                                 rowKey="#{item.idTutoria}"
+                                 rowKey="#{item.idUT}"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50"
                                  >
@@ -25,38 +34,47 @@
                         <p:ajax event="rowUnselect" update="editButton deleteButton"/>
 
                         <f:facet name="header">
-                            <h:outputText value="Trabajos dirigidos/Tutorías"/>
+                            Trabajos dirigidos/Tutorías: #{cControladoraDirigidos.items.size()}
                         </f:facet>
 
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="Trabajos dirigidos/Tutorías"/>
                             </f:facet>                            
-                            <h:outputText value="#{item.nombre}"/><br/>
-                            <h:outputText value="Tipo de producto; #{item.tipoProducto}"/><br/>
-                            <h:outputText value="Tipo de orientación: #{item.tipoOrientacion}"/><br/>
-                            <h:outputText value="Estudiante: #{item.nombreEstudiante}"/><br/>
-                            <h:outputText value="Paginas: #{item.numpag}"/><br/>
-                            <h:outputText value="#{item.fechaInicio}">
+                            <h:outputText value="#{item.idTutoriaUT.nombre}"/><br/>
+                            <h:outputText value="Tipo de producto; #{item.idTutoriaUT.tipoProducto}"/><br/>
+                            <h:outputText value="Tipo de orientación: #{item.idTutoriaUT.tipoOrientacion}"/><br/>
+                            <h:outputText value="Estudiante: #{item.idTutoriaUT.nombreEstudiante}"/><br/>
+                            <h:outputText value="Paginas: #{item.idTutoriaUT.numpag}"/><br/>
+                            <h:outputText value="#{item.idTutoriaUT.fechaInicio}">
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                             <a> - </a>
-                            <h:outputText value="#{item.fechaFinalizacion}">
+                            <h:outputText value="#{item.idTutoriaUT.fechaFinalizacion}">
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText><br/> 
-                            <h:outputText value="#{item.institucion}"/>
-                            <h:outputText value=", programa de #{item.programa}"/><br/>
-                            <h:outputText value="Estado: #{item.estado}"/><br/>
-                            <h:outputText value="Palabras clave: #{item.palabrasClave}"/>
+                            <h:outputText value="#{item.idTutoriaUT.institucion}"/>
+                            <h:outputText value=", programa de #{item.idTutoriaUT.programa}"/><br/>
+                            <h:outputText value="Estado: #{item.idTutoriaUT.estado}"/><br/>
+                            <h:outputText value="Palabras clave: #{item.idTutoriaUT.palabrasClave}"/>
                         </p:column>
                         <f:facet name="footer">                               
                             <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar" update=":CTutoriaEditForm" disabled="#{empty cControladoraDirigidos.selected}" oncomplete="location.reload();"/>
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{cControladoraDirigidos.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraDirigidos.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{cControladoraDirigidos.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraDirigidos.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{cControladoraDirigidos.selected.idTutoriaUT.nombre}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
                         </f:facet>
                     </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
                 </h:form>
                 <h:form id="CTutoriaCreateForm" rendered="#{cControladoraDirigidos.renderCreate}">
                     <h:panelGroup>
+                        <br/>
                         <h2 style="text-align: center">Nuevo trabajo dirigido/tutoría</h2>
                         <hr/>
                         <p:outputPanel>
@@ -153,7 +171,7 @@
                         <hr/>
                         <h:panelGrid columns="2" width="100%">                            
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoProducto}" for="tipoProducto" />
-                            <p:selectOneMenu id="tipoProducto" value="#{cControladoraDirigidos.tutoria.tipoProducto}" title="#{bundle.CreateCTutoriaTitle_tipoProducto}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoProducto}" class="inputForm">
+                            <p:selectOneMenu id="tipoProducto" value="#{cControladoraDirigidos.selected.idTutoriaUT.tipoProducto}" title="#{bundle.CreateCTutoriaTitle_tipoProducto}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoProducto}" class="inputForm">
                                 <f:selectItem itemLabel="Tesis de doctorado" itemValue="Tesis de doctorado"/>
                                 <f:selectItem itemLabel="Trabajo de grado de maestría o especialidad clínica" itemValue="Trabajo de grado de maestría o especialidad clínica"/>
                                 <f:selectItem itemLabel="Trabajo de grado de pregrado" itemValue="Trabajo de grado de pregrado"/>
@@ -162,27 +180,27 @@
                                 <f:selectItem itemLabel="Trabajos dirigidos / Tutorías de otro tipo" itemValue="Trabajos dirigidos / Tutorías de otro tipo"/>                                
                             </p:selectOneMenu>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombre}" for="nombre" />
-                            <p:inputTextarea rows="4" cols="30" id="nombre" value="#{cControladoraDirigidos.tutoria.nombre}" title="#{bundle.CreateCTutoriaTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombre}" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="nombre" value="#{cControladoraDirigidos.selected.idTutoriaUT.nombre}" title="#{bundle.CreateCTutoriaTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombre}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaInicio}" for="fechaInicio" />
-                            <p:calendar id="fechaInicio" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaInicio}" title="#{bundle.EditCTutoriaTitle_fechaInicio}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaInicio}" showOn="button" class="inputForm"/>
+                            <p:calendar id="fechaInicio" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.selected.idTutoriaUT.fechaInicio}" title="#{bundle.EditCTutoriaTitle_fechaInicio}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaInicio}" showOn="button" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_fechaFinalizacion}" for="fechaFinalizacion" />
-                            <p:calendar id="fechaFinalizacion" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.tutoria.fechaFinalizacion}" title="#{bundle.EditCTutoriaTitle_fechaFinalizacion}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaFinalizacion}" showOn="button" class="inputForm"/>
+                            <p:calendar id="fechaFinalizacion" pattern="MM/dd/yyyy" value="#{cControladoraDirigidos.selected.idTutoriaUT.fechaFinalizacion}" title="#{bundle.EditCTutoriaTitle_fechaFinalizacion}" required="true" requiredMessage="#{bundle.EditCTutoriaRequiredMessage_fechaFinalizacion}" showOn="button" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_nombreEstudiante}" for="nombreEstudiante" />
-                            <p:inputTextarea rows="4" cols="30" id="nombreEstudiante" value="#{cControladoraDirigidos.tutoria.nombreEstudiante}" title="#{bundle.CreateCTutoriaTitle_nombreEstudiante}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombreEstudiante}" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="nombreEstudiante" value="#{cControladoraDirigidos.selected.idTutoriaUT.nombreEstudiante}" title="#{bundle.CreateCTutoriaTitle_nombreEstudiante}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_nombreEstudiante}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_tipoOrientacion}" for="tipoOrientacion" />
-                            <p:selectOneMenu id="tipoOrientacion" value="#{cControladoraDirigidos.tutoria.tipoOrientacion}" title="#{bundle.CreateCTutoriaTitle_tipoOrientacion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoOrientacion}" class="inputForm">
+                            <p:selectOneMenu id="tipoOrientacion" value="#{cControladoraDirigidos.selected.idTutoriaUT.tipoOrientacion}" title="#{bundle.CreateCTutoriaTitle_tipoOrientacion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_tipoOrientacion}" class="inputForm">
                                 <f:selectItem itemLabel="Tutor/director principal" itemValue="Tutor/director principal"/>
                                 <f:selectItem itemLabel="Cotutor/codirector" itemValue="Cotutor/codirector"/>
                                 <f:selectItem itemLabel="Asesor de orientación" itemValue="Asesor de orientación"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_numpag}" for="numpag" />
-                            <p:inputText id="numpag" value="#{cControladoraDirigidos.tutoria.numpag}" title="#{bundle.CreateCTutoriaTitle_numpag}" class="inputForm"/>
+                            <p:inputText id="numpag" value="#{cControladoraDirigidos.selected.idTutoriaUT.numpag}" title="#{bundle.CreateCTutoriaTitle_numpag}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_institucion}" for="institucion" />
-                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cControladoraDirigidos.tutoria.institucion}" title="#{bundle.CreateCTutoriaTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_institucion}" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cControladoraDirigidos.selected.idTutoriaUT.institucion}" title="#{bundle.CreateCTutoriaTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_institucion}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_programa}" for="programa" />
-                            <p:inputTextarea rows="4" cols="30" id="programa" value="#{cControladoraDirigidos.tutoria.programa}" title="#{bundle.CreateCTutoriaTitle_programa}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_programa}" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="programa" value="#{cControladoraDirigidos.selected.idTutoriaUT.programa}" title="#{bundle.CreateCTutoriaTitle_programa}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_programa}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_estado}" for="estado" />
-                            <p:selectOneMenu id="estado" value="#{cControladoraDirigidos.tutoria.estado}" title="#{bundle.CreateCTutoriaTitle_estado}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_estado}" class="inputForm">
+                            <p:selectOneMenu id="estado" value="#{cControladoraDirigidos.selected.idTutoriaUT.estado}" title="#{bundle.CreateCTutoriaTitle_estado}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_estado}" class="inputForm">
                                 <f:selectItem itemLabel="Aprobada" itemValue="Aprobada"/>
                                 <f:selectItem itemLabel="Distinción meritoria" itemValue="Distinción meritoria"/>
                                 <f:selectItem itemLabel="Distinción laureada" itemValue="Distinción laureada"/>
@@ -192,9 +210,9 @@
                         <hr/>
                         <h:panelGrid columns="2" width="100%">
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_palabrasClave}" for="palabrasClave" />
-                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.tutoria.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.selected.idTutoriaUT.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_resumen}" for="resumen" />
-                            <p:inputTextarea rows="10" cols="30" id="resumen" value="#{cControladoraDirigidos.tutoria.resumen}" title="#{bundle.CreateCTutoriaTitle_resumen}" class="inputForm"/>
+                            <p:inputTextarea rows="10" cols="30" id="resumen" value="#{cControladoraDirigidos.selected.idTutoriaUT.resumen}" title="#{bundle.CreateCTutoriaTitle_resumen}" class="inputForm"/>
                         </h:panelGrid>                        
                     </h:panelGroup>
                     <p:commandButton actionListener="#{cControladoraDirigidos.editar()}" value="Actualizar" update="CTutoriaEditForm,:CTutoriaListForm:datalist,:growl" oncomplete="location.reload();"/>

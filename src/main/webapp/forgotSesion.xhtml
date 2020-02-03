@@ -5,8 +5,8 @@
       xmlns:p="http://primefaces.org/ui"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
     <h:body> 
-        <ui:composition template="./templates/plantillaAdministracion.xhtml">            
-            <ui:define name="pageTitle">Cambiar de contraseña</ui:define>                       
+        <ui:composition template="#{controladorInicial.templateInicial()}">            
+            <ui:define name="pageTitle">Cambiar de contraseña - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
             <ui:define name="content">
                 <div id="center" class="center_content">
                     <h:form>
@@ -15,20 +15,31 @@
                             <p:menuitem value="Cambiar contraseña" class="presentacion"/>
                         </p:breadCrumb>
                     </h:form>
-                    <center>
-                        <h1>¿Olvidó su contraseña?</h1>
-                        <hr style="border-color: #ffdd57;"/>
-                        <h:form style="display: block">
-                            <p>Introduce tu nueva contraseña en el cuadro siguiente y se restablecerá tu contraseña</p>
-
-                            <h:panelGrid columns="2" cellspacing="5">
-                                <h:outputLabel for="txtUsuario" value="Nueva contraseña"/>
-                                <p:password id="txtUsuario" required="true" value="#{cControladoraForgot.contrasenia}"/><br/>
-                            </h:panelGrid>
-
-                            <p:commandButton id="forgotBTN" icon="ui-icon-pencil" value="Actualizar contraseña" actionListener="#{cControladoraForgot.cambiarContraseña()}"/>
-                        </h:form>                          
-                    </center>
+                    <h:form id="forgotForm" style="display: block">
+                        <p:messages id="growl" autoUpdate="false"/>
+                        <center>
+                            <div style="width: 60%">
+                                <h1>¿Olvidó su contraseña?</h1>
+                                <hr/>
+                                <p:outputPanel>
+                                    <p>Introduce tu nueva contraseña en el cuadro siguiente y se restablecerá tu contraseña</p>
+                                    <h:panelGrid columns="2" cellspacing="10">
+                                        <h:outputLabel for="txtContrasenia" value="Nueva contraseña"/>
+                                        <p:password id="txtContrasenia" required="true" value="#{cControladoraForgot.sesion.contrasenia}" 
+                                                    match="txtContrasenia2" feedback="true" promptLabel="Ingrese Nueva contraseña"
+                                                    validatorMessage="Contraseñas no coinciden" weakLabel="Debíl" strongLabel="Fuerte" goodLabel="Bueno"/>
+                                        <h:outputLabel for="txtContrasenia2" value="Repetir contraseña"/>
+                                        <p:password id="txtContrasenia2" required="true" promptLabel="Repita contraseña"/>                                        
+                                    </h:panelGrid>
+                                    <p class="small">Al cambiar de contraseña, recuerda que estas de acuerdo con nuestros 
+                                        <h:link outcome="politicas-terminos-y-condiciones" target="_blank" class="busqueda">Terminos de uso y Politicas de privacidad</h:link>.
+                                    </p>
+                                    <p:commandButton id="forgotBTN" icon="ui-icon-pencil" value="Actualizar contraseña" actionListener="#{cControladoraForgot.cambiarContraseña()}" update="forgotForm"/>
+                                    <p:commandButton id="cancelarBTN" icon="ui-icon-cancel" value="Cancelar" update="forgotForm" actionListener="#{cControladoraForgot.cancelar()}"/>
+                                </p:outputPanel>
+                            </div>
+                        </center>
+                    </h:form> 
                 </div>  
             </ui:define>
         </ui:composition> 

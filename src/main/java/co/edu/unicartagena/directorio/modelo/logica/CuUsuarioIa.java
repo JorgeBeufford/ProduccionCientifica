@@ -45,6 +45,12 @@ public class CuUsuarioIa implements Serializable {
     public CuUsuarioIa() {
     }
 
+    public CuUsuarioIa(Integer idUIA, CUsuario idUsuarioUIA, CInvestigacionAnimal idInvestigacionUIA) {
+        this.idUIA = idUIA;
+        this.idUsuarioUIA = idUsuarioUIA;
+        this.idInvestigacionUIA = idInvestigacionUIA;
+    }
+
     public CuUsuarioIa(Integer idUIA) {
         this.idUIA = idUIA;
     }

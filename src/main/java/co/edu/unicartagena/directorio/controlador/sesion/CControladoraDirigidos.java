@@ -11,9 +11,7 @@ import javax.inject.Named;
 import javax.enterprise.context.SessionScoped;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.faces.application.FacesMessage;
@@ -32,19 +30,17 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioTutoriaFacade ejbFacadeUsuarioTutoria;
     @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
-    @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuTutoriaEspecialidadFacade ejbFacadeTutoriaEspecialidad;
-    
+
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CuUsuarioTutoria> items = null;
     private List<CTutoria> tutorias = null;
     private CTutoria tutoria;
-    private CTutoria selected;
+    private CuUsuarioTutoria selected;
     private List<CUsuario> coautores;
     private boolean renderCreate = true;
     private boolean renderEdit = false;
-    
+
     @PostConstruct
     @Override
     public void init() {
@@ -75,11 +71,11 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.tutoria = tutoria;
     }
 
-    public CTutoria getSelected() {
+    public CuUsuarioTutoria getSelected() {
         return selected;
     }
 
-    public void setSelected(CTutoria selected) {
+    public void setSelected(CuUsuarioTutoria selected) {
         this.selected = selected;
     }
 
@@ -103,18 +99,22 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.coautores = coautores;
     }
 
+    @Override
     public boolean isRenderCreate() {
         return renderCreate;
     }
 
+    @Override
     public void setRenderCreate(boolean renderCreate) {
         this.renderCreate = renderCreate;
     }
 
+    @Override
     public boolean isRenderEdit() {
         return renderEdit;
     }
 
+    @Override
     public void setRenderEdit(boolean renderEdit) {
         this.renderEdit = renderEdit;
         if (this.renderEdit) {
@@ -152,18 +152,18 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         }
         Coautores = Coautores.concat(".");
         tutoria.setCoautores(Coautores);
-        
+
         for (CEspecialidad especiales : especialidades) {
             unionesEspecialidad.add(new CuTutoriaEspecialidad(ejbFacadeTutoriaEspecialidad.maximoValor() + 1 + k, especiales, tutoria));
             k++;
         }
-        
+
         this.ejbFacadeTutorias.create(tutoria);
-        
+
         for (CuTutoriaEspecialidad unionesEspeciales : unionesEspecialidad) {
             this.ejbFacadeTutoriaEspecialidad.create(unionesEspeciales);
         }
-        
+
         for (CuUsuarioTutoria unione : uniones) {
             this.ejbFacadeUsuarioTutoria.create(unione);
         }
@@ -173,41 +173,49 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.items = null;
         coautores = null;
 
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "El trabajo dirigido/tutoría fue creado exitosamente", "El trabajo dirigido/tutoría fue creado exitosamente");
+        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Producto registrado", "Producto Registrado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }
 
     public void editar() {
-        this.ejbFacadeTutorias.edit(this.selected);
+        this.ejbFacadeTutorias.edit(this.selected.getIdTutoriaUT());
         this.setRenderEdit(false);
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutoría actualizado", "Trabajo dirigido/tutoría actualizado");
+        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutorÃ­a actualizado", "Trabajo dirigido/tutorÃ­a actualizado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }
 
     public void eliminar() {
-        this.ejbFacadeTutorias.remove(this.selected);
-        items = null;
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutoría eliminado", "Trabajo dirigido/tutoría eliminado");
-        FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
-    }
+        try {
+            this.ejbFacadeUsuarioTutoria.remove(selected);
 
-    public List<CUsuario> completeCoautor(String query) {
-        List<CUsuario> allCoautores = this.ejbFacadeUsuario.findAll();
-        allCoautores.remove(this.usuario);
-        Map<String, CUsuario> map = new HashMap<>();
+            CTutoria producto = this.ejbFacadeTutorias.find(this.selected.getIdTutoriaUT().getIdTutoria());
 
-        for (CUsuario allCoautore : allCoautores) {
-            map.put(allCoautore.getNombres(), allCoautore);
-        }
-        map.remove("Vicerrectoría de investigación");
+            List<CuUsuarioTutoria> usuarioTutorias = this.ejbFacadeUsuarioTutoria.usuariosTutoria(producto.getIdTutoria());
+            if (!usuarioTutorias.isEmpty()) {
+                String NuevosCoautores = "";
+                for (int i = 0; i < usuarioTutorias.size(); i++) {
+                    NuevosCoautores += usuarioTutorias.get(i).getIdUsuarioUT().getNombreCitaciones();
+                    if (i != usuarioTutorias.size() - 1) {
+                        NuevosCoautores += ", ";
+                    }
+                }
+                producto.setCoautores(NuevosCoautores);
+                this.ejbFacadeTutorias.edit(producto);
+            } else {
+                for (CuTutoriaEspecialidad cuTutoriaEspecialidadList : this.ejbFacadeTutoriaEspecialidad.especialidadesTutoria(producto.getIdTutoria())) {
+                    this.ejbFacadeTutoriaEspecialidad.remove(cuTutoriaEspecialidadList);
+                }
 
-        List<CUsuario> filteredCoautores = new ArrayList<>();
-
-        for (CUsuario skin : map.values()) {
-            if (skin.nombreCompleto().toUpperCase().contains(query.toUpperCase())) {
-                filteredCoautores.add(skin);
+                this.ejbFacadeTutorias.remove(producto);
             }
+            this.selected = null;
+            items = null;
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutoría eliminado", "Trabajo dirigido/tutoría eliminado");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+            
+        } catch (Exception e) {
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_FATAL, "No es posible eliminar trabajo dirigido/tutoría", "No es posible eliminar trabajo dirigido/tutoría");
+            FacesContext.getCurrentInstance().addMessage(null, facesMsg);
         }
-        return filteredCoautores;
     }
 }

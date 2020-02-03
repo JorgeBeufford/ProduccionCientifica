@@ -8,78 +8,53 @@
 
     <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
         <ui:define name="pageTitle">Formación académica - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="breadCrumb">
+            <h:form id="inicioForm">
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Formación académica" class="presentacion"/>                       
+                </p:breadCrumb>
+            </h:form>
+        </ui:define>
         <ui:define name="content">
             <h:form id="CFormaciónAcademicaListForm">
-                <p:dataTable id="datalist" value="#{cFormacionAcademicaController.items}" var="item"
+                <p:dataTable id="datalist" value="#{cFormacionAcademicaController.items}" var="formacion"
                              selectionMode="single" selection="#{cFormacionAcademicaController.selected}"
                              paginator="true"
-                             rowKey="#{item.idFormacion}"
+                             rowKey="#{formacion.idFormacion}"
                              rows="10"
                              rowsPerPageTemplate="10,20,30,40,50"
                              >
                     <f:facet name="header">
-                        Formación Académica
+                        Formación Académica: #{cFormacionAcademicaController.items.size()}
                     </f:facet>
                     <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
                     <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
-
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_tituloObtenido}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.tituloObtenido}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_tipoFormacion}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.tipoFormacion}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_institucion}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.institucion}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_pais}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.pais}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_provincia}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.provincia}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_ciudad}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.ciudad}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_fechaInicio}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.fechaInicio}">
-                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                        </h:outputText>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_fechaFinal}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.fechaFinal}">
-                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                        </h:outputText>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCFormaciónAcademicaTitle_tesis}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.tesis}"/>
+                    <p:column headerText="Formación Académica">
+                        <a>                            
+                            <h:outputText value="#{formacion.tipoFormacion}" style="font-weight : bold;"/><br/>
+                            <h:outputLabel value="Institución: "/>
+                            <h:outputText value="#{formacion.institucion}"/><br/>
+                            <h:outputLabel value="Título obtenido: "/>
+                            <h:outputText value="#{formacion.tituloObtenido}"/><br/>
+                            <h:outputLabel value="Periodo de estudio: "/>
+                            <h:outputText value="#{formacion.fechaInicio}">
+                                <a>
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </a>
+                            </h:outputText>                            
+                            -                             
+                            <h:outputText value="#{formacion.fechaFinal}">
+                                <a>
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </a>
+                            </h:outputText><br/>
+                            <h:outputLabel value="Trabajo de grado/Tesis: "/>
+                            <h:outputText value="#{formacion.tesis}"  style="font-weight : bold;"/><br/>
+                            <h:outputLabel value="Obtenido en: "/>
+                            <a>#{formacion.ciudad}, </a><a>#{formacion.provincia}</a>
+                        </a>
                     </p:column>
                     <f:facet name="footer">
                         <p:commandButton id="createButton" icon="ui-icon-plus"   value="Agregar" actionListener="#{cFormacionAcademicaController.prepareCreate}" update=":CFormaciónAcademicaCreateForm" oncomplete="PF('CFormaciónAcademicaCreateDialog').show()"/>

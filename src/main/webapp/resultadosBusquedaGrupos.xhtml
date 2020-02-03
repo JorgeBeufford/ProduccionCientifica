@@ -9,13 +9,13 @@
     <h:body>
         <ui:composition template="#{controladorInicial.templateInicial()}">
             <ui:define name="pageTitle">
-                Busqueda grupos
+                Busqueda de grupos  - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
             <ui:define name="content">
                 <h:form>
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
                         <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
-                        <p:menuitem value="Búsqueda" class="presentacion"/>
+                        <p:menuitem value="Búsqueda de grupos" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
                 <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
@@ -24,8 +24,9 @@
                             <b>Grupos</b>
                             <hr/>
                         </p:outputPanel>
+                        <br/>
                         <h:form>
-                            <p:outputLabel value="Filtro por programa"/><br/><br/>
+                            <p:outputLabel value="Filtro por programa"/><br/>
                             <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusquedaGrupo.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
                                 <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
                                 <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
@@ -39,10 +40,10 @@
                                                itemLabel="#{programa.nombre}"
                                                itemValue="#{programa}"/>
                             </p:selectOneMenu>                                                       
-                            <hr/>
-                            <p:outputLabel value="Línea de investigación:"/><br/><br/>
+                            <br/><br/>
+                            <p:outputLabel value="Línea de investigación:"/><br/>
                             <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaGrupo.líneaInvestigacionGrupo}"/><br/><br/>
-                            <p:outputLabel for="txtClasificacion" value="Clasificación el Colciencias"/><br/><br/>
+                            <p:outputLabel for="txtClasificacion" value="Clasificación el Colciencias"/><br/>
                             <p:selectOneMenu id="txtClasificacion" value="#{cControladoraBusquedaGrupo.clasificacion}" style="width: 85%">
                                 <f:selectItem itemLabel="Seleccione clasificación" itemValue=""/>
                                 <f:selectItem itemLabel="A" itemValue="A"/>
@@ -53,7 +54,7 @@
                                 <f:selectItem itemLabel="Sin reconocimiento" itemValue="Sin reconocimiento"/>
                                 <f:selectItem itemLabel="N/A" itemValue="N/A"/>
                             </p:selectOneMenu><br/><br/>
-                            <hr/>
+                            <br/><br/>
                             <center>
                                 <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusquedaGrupo.direccionarResultados()}"/>
                             </center>
@@ -61,8 +62,7 @@
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusquedaGrupo.resultadosGrupos().size()}</b> grupo(s) de investigación con <b>#{cControladoraBusquedaGrupo.textoBusqueda}</b>
-                            <hr/>
+                            Encontrado(s) <b>#{cControladoraBusquedaGrupo.resultadosGrupos().size()}</b> grupo(s) de investigación con <b>#{cControladoraBusquedaGrupo.textoBusqueda}</b>                            
                         </p:outputPanel>
                         <br/>
                         <p:outputPanel>

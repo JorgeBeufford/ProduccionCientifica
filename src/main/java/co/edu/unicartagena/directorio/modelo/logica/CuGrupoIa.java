@@ -45,6 +45,12 @@ public class CuGrupoIa implements Serializable {
     public CuGrupoIa() {
     }
 
+    public CuGrupoIa(Integer idGIA, CGrupoDeInvestigacion idGrupoGIA, CInvestigacionAnimal idInvestigacionGIA) {
+        this.idGIA = idGIA;
+        this.idGrupoGIA = idGrupoGIA;
+        this.idInvestigacionGIA = idInvestigacionGIA;
+    }
+
     public CuGrupoIa(Integer idGIA) {
         this.idGIA = idGIA;
     }

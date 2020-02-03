@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+            <ui:define name="pageTitle">Generación de contenido multimedia - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Generación de contenido multimedia" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="CContenidoListForm">
+                    <p:dataTable id="datalist" value="#{controladoraContenido.multimedias}" var="item"
+                                 selectionMode="single" selection="#{controladoraContenido.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.idUC}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+                        <f:facet name="header">
+                            Generación de contenido multimedia: #{controladoraContenido.multimedias.size()}
+                        </f:facet>
+
+                        <p:ajax event="rowSelect"   update="editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="editButton deleteButton"/>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Contenido Multimedia"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idContenidoEC.coautores} "/>
+                            <h:outputText value="(#{item.idContenidoEC.fecha.year})."/>
+                            <b><i><h:outputText value="#{item.idContenidoEC.nombre}"/></i></b>
+                            <h:outputText value=". #{item.idContenidoEC.lugar}. #{item.idContenidoEC.institucion}, "/>
+                            <h:outputText value="#{item.idContenidoEC.duracion} min."/>
+                            <br/>
+                            <h:outputLabel value="Entidad emisora: "/>
+                            <h:outputText value="#{item.idContenidoEC.entidadEmisora}"/>
+                            <br/>
+                            <h:outputLabel value="DOI: "/>
+                            <h:outputText value="#{item.idContenidoEC.doiId}"/>
+                        </p:column>                    
+                        <f:facet name="footer">
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar" update=":CContenidoEditForm"  disabled="#{empty controladoraContenido.selected}" actionListener="#{controladoraContenido.setRenderEdit(true)}" oncomplete="location.reload();"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladoraContenido.eliminar()}" update=":growl,datalist" disabled="#{empty controladoraContenido.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{controladoraContenido.selected.idContenidoEC.nombre}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
+                        </f:facet>
+                    </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
+                </h:form>
+                <h:form id="CContenidoCreateForm" rendered="#{controladoraContenido.renderCreate}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Nuevo Contenido Impreso</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación ingrese los datos del contenido Multimedia. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear Contenido Impreso".
+                            </p>                            
+                        </p:outputPanel>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel value="Tipo de producto" for="tipoProducto" />
+                            <p:selectOneRadio id="tipoProducto" value="#{controladoraContenido.multimedia.tipoProducto}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_tipoProducto}">
+                                <f:selectItem itemValue="Boletín" itemLabel="Boletín"/>
+                                <f:selectItem itemValue="Cartilla" itemLabel="Cartilla"/>
+                                <f:selectItem itemValue="Guía" itemLabel="Guía"/>
+                                <f:selectItem itemValue="Manual" itemLabel="Manual"/>
+                                <f:selectItem itemValue="Metodología" itemLabel="Metodología"/>
+                            </p:selectOneRadio>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_nombre}" for="nombre" />
+                            <p:inputText id="nombre" value="#{controladoraContenido.multimedia.nombre}" title="#{bundle.CreateCContenidoTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_ambito}" for="ambito" />
+                            <p:selectOneMenu id="ambito" value="#{controladoraContenido.multimedia.ambito}" title="#{bundle.CreateCContenidoTitle_ambito}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_ambito}">
+                                <f:selectItem itemValue="Nacional" itemLabel="Nacional"/>
+                                <f:selectItem itemValue="Departamental" itemLabel="Departamental"/>
+                                <f:selectItem itemValue="Municipal" itemLabel="Municipal"/>                            
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_fecha}" for="fecha" />
+                            <p:calendar id="fecha" pattern="MM/dd/yyyy" value="#{controladoraContenido.multimedia.fecha}" title="#{bundle.EditCContenidoTitle_fecha}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_fecha}" class="inputForm" showOn="button"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_medio}" for="medio" />
+                            <p:selectOneMenu id="medio" value="#{controladoraContenido.multimedia.medio}" title="#{bundle.CreateCContenidoTitle_medio}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_medio}">
+                                <f:selectItem itemValue="Periódico" itemLabel="Periódico"/>
+                                <f:selectItem itemValue="Revista" itemLabel="Revista"/>
+                                <f:selectItem itemValue="Editorial" itemLabel="Editorial"/>
+                                <f:selectItem itemValue="Otro" itemLabel="Otro"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_institucion}" for="institucion" />
+                            <p:inputText id="institucion" value="#{controladoraContenido.multimedia.institucion}" title="#{bundle.CreateCContenidoTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_lugar}" for="lugar" />
+                            <p:inputText id="lugar" value="#{controladoraContenido.multimedia.lugar}" title="#{bundle.CreateCContenidoTitle_lugar}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_link}" for="link" />
+                            <p:inputText id="link" value="#{controladoraContenido.multimedia.link}" title="#{bundle.CreateCContenidoTitle_link}" class="inputForm"/>
+                            <p:outputLabel for="duracion" value="Duración(min)"/>
+                            <p:inputText id="duracion" value="#{controladoraContenido.multimedia.duracion}" style="width: 50px" class="inputForm" />
+                            <p:outputLabel value="DOI" for="DOI"/>
+                            <p:inputText id="DOI" value="#{controladoraContenido.multimedia.doiId}" class="inputForm" />
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladoraContenido.multimedia.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladoraContenido.multimedia.resumen}" class="inputFormtext"/>
+                            <p:outputLabel for="txtCoautores" value="Coautores"/>
+                            <p:autoComplete id="txtCoautores" value="#{controladoraContenido.coautores}" completeMethod="#{controladoraContenido.completeCoautor}" multiple="true"
+                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
+                                            minQueryLength="3">
+                                <h:outputText value="#{coautor.displayName}"/>
+                            </p:autoComplete>
+                            <h:panelGrid cellspacing="5">
+                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:selectOneMenu id="txtGranArea" value="#{controladoraContenido.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                    <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
+                                    <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                    <p:ajax update="txtArea txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtArea" value="#{controladoraContenido.area}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladoraContenido.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <p:ajax update="txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtEspecialidad" value="#{controladoraContenido.especilidad}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladoraContenido.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{controladoraContenido.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:autoComplete id="txtEspecialidades" value="#{controladoraContenido.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                                            itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
+                            </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{controladoraContenido.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{controladoraContenido.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
+                        </h:panelGrid>                    
+                    </h:panelGroup>
+                    <br/>
+                    <br/>
+                    <p:commandButton actionListener="#{controladoraContenido.crearMultimedia()}" value="Crear Contenido Multimedia" update="CContenidoCreateForm,:CContenidoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CContenidoCreateDialog');"/>
+                    <p:commandButton value="Cancelar" onclick="CContenidoCreateDialog.hide()"/>
+                </h:form>
+                <h:form id="CContenidoEditForm" rendered="#{controladoraContenido.renderEdit}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Editar Contenido Impreso</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación edite los datos del contenido multimedia. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear Contenido Impreso".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel value="Tipo de producto" for="tipoProducto" />
+                            <p:selectOneRadio id="tipoProducto" value="#{controladoraContenido.selected.idContenidoEC.tipoProducto}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_tipoProducto}">
+                                <f:selectItem itemValue="Boletín" itemLabel="Boletín"/>
+                                <f:selectItem itemValue="Cartilla" itemLabel="Cartilla"/>
+                                <f:selectItem itemValue="Guía" itemLabel="Guía"/>
+                                <f:selectItem itemValue="Manual" itemLabel="Manual"/>
+                                <f:selectItem itemValue="Metodología" itemLabel="Metodología"/>
+                            </p:selectOneRadio>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_nombre}" for="nombre" />
+                            <p:inputText id="nombre" value="#{controladoraContenido.selected.idContenidoEC.nombre}" title="#{bundle.CreateCContenidoTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_ambito}" for="ambito" />
+                            <p:selectOneMenu id="ambito" value="#{controladoraContenido.selected.idContenidoEC.ambito}" title="#{bundle.CreateCContenidoTitle_ambito}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_ambito}">
+                                <f:selectItem itemValue="Nacional" itemLabel="Nacional"/>
+                                <f:selectItem itemValue="Departamental" itemLabel="Departamental"/>
+                                <f:selectItem itemValue="Municipal" itemLabel="Municipal"/>                            
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_fecha}" for="fecha" />
+                            <p:calendar id="fecha" pattern="MM/dd/yyyy" value="#{controladoraContenido.selected.idContenidoEC.fecha}" title="#{bundle.EditCContenidoTitle_fecha}" required="true" requiredMessage="#{bundle.EditCContenidoRequiredMessage_fecha}" class="inputForm" showOn="button"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_medio}" for="medio" />
+                            <p:selectOneMenu id="medio" value="#{controladoraContenido.selected.idContenidoEC.medio}" title="#{bundle.CreateCContenidoTitle_medio}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_medio}">
+                                <f:selectItem itemValue="Periódico" itemLabel="Periódico"/>
+                                <f:selectItem itemValue="Revista" itemLabel="Revista"/>
+                                <f:selectItem itemValue="Editorial" itemLabel="Editorial"/>
+                                <f:selectItem itemValue="Otro" itemLabel="Otro"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_institucion}" for="institucion" />
+                            <p:inputText id="institucion" value="#{controladoraContenido.selected.idContenidoEC.institucion}" title="#{bundle.CreateCContenidoTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCContenidoRequiredMessage_institucion}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_lugar}" for="lugar" />
+                            <p:inputText id="lugar" value="#{controladoraContenido.selected.idContenidoEC.lugar}" title="#{bundle.CreateCContenidoTitle_lugar}" class="inputForm"/>
+                            <p:outputLabel value="#{bundle.CreateCContenidoLabel_link}" for="link" />
+                            <p:inputText id="link" value="#{controladoraContenido.selected.idContenidoEC.link}" title="#{bundle.CreateCContenidoTitle_link}" class="inputForm"/>                        
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladoraContenido.selected.idContenidoEC.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladoraContenido.selected.idContenidoEC.resumen}" class="inputFormtext"/>                                                
+                        </h:panelGrid>                    
+                    </h:panelGroup>
+                    <br/>
+                    <br/>
+                    <p:commandButton id="btnGuardar" value="Actualizar Contenido Multimedia" actionListener="#{controladoraContenido.editar()}" update="CContenidoEditForm,:CContenidoListForm:datalist,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladoraContenido.setRenderEdit(false)}" update="CPublicacionBibliograficaCreateForm" onclick="location.reload();"/>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

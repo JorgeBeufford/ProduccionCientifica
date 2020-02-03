@@ -9,6 +9,7 @@ import co.edu.unicartagena.directorio.modelo.logica.CInvestigacionAnimal;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 
 /**
  *
@@ -28,4 +29,20 @@ public class CInvestigacionAnimalFacade extends AbstractFacade<CInvestigacionAni
         super(CInvestigacionAnimal.class);
     }
     
+    public int maximoValor() {
+        String consulta;
+        Query query;
+        try {
+            consulta = "SELECT MAX(c.idIA) FROM CInvestigacionAnimal c";
+            query = em.createQuery(consulta, CInvestigacionAnimal.class);
+
+        } catch (Exception e) {
+            throw e;
+        }
+        if (query.getSingleResult() != null) {
+            return (int) query.getSingleResult();
+        } else {
+            return 0;
+        }
+    }
 }

@@ -84,6 +84,12 @@ public class CInvestigacionAnimal implements Serializable {
     @Size(max = 65535)
     @Column(name = "ActoAdministrativo")
     private String actoAdministrativo;
+    @Column(name = "Coautores")
+    String coautores;
+    @Column(name = "Palabras_Clave")
+    private String palabrasClave;
+    @Column(name = "Resumen")
+    private String resumen;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idInvestigacionUIA")
     private List<CuUsuarioIa> cuUsuarioIaList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idInvestigacionGIA")
@@ -92,6 +98,22 @@ public class CInvestigacionAnimal implements Serializable {
     private List<CuIaEspecialidad> cuIaEspecialidadList;
 
     public CInvestigacionAnimal() {
+    }
+
+    public CInvestigacionAnimal(Integer idIA, CInvestigacionAnimal cInvestigacionAnimal) {
+        this.idIA = idIA;
+        this.tipoIA = cInvestigacionAnimal.tipoIA;
+        this.nombre = cInvestigacionAnimal.nombre;
+        this.anio = cInvestigacionAnimal.anio;
+        this.tipoCiclo = cInvestigacionAnimal.tipoCiclo;
+        this.actoAdministrativo = cInvestigacionAnimal.actoAdministrativo;
+        this.ciudad = cInvestigacionAnimal.ciudad;
+        this.coautores = cInvestigacionAnimal.coautores;
+        this.estadoSolicitud = cInvestigacionAnimal.estadoSolicitud;
+        this.institucion = cInvestigacionAnimal.institucion;
+        this.link = cInvestigacionAnimal.link;
+        this.palabrasClave = cInvestigacionAnimal.palabrasClave;
+        this.resumen = cInvestigacionAnimal.resumen;
     }
 
     public CInvestigacionAnimal(Integer idIA) {
@@ -183,6 +205,30 @@ public class CInvestigacionAnimal implements Serializable {
 
     public void setActoAdministrativo(String actoAdministrativo) {
         this.actoAdministrativo = actoAdministrativo;
+    }
+
+    public String getCoautores() {
+        return coautores;
+    }
+
+    public void setCoautores(String coautores) {
+        this.coautores = coautores;
+    }
+
+    public String getPalabrasClave() {
+        return palabrasClave;
+    }
+
+    public void setPalabrasClave(String palabrasClave) {
+        this.palabrasClave = palabrasClave;
+    }
+
+    public String getResumen() {
+        return resumen;
+    }
+
+    public void setResumen(String resumen) {
+        this.resumen = resumen;
     }
 
     @XmlTransient

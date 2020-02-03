@@ -52,9 +52,12 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
     }
 
     public List<CUsuario> resultadosInvestigador() {
-        String[] palabras = this.palabras();
         List<CUsuario> investigadores = ejbFacadeUsuario.findAll();
         investigadores.remove(ejbFacadeUsuario.find("123456789"));
+        if (this.textoBusqueda == null) {
+            return investigadores;
+        }
+        String[] palabras = this.palabras();
         List<CUsuario> resultados = new ArrayList<>();
 
         if ((this.pEsp != null) && (!this.pEsp.equals(""))) {

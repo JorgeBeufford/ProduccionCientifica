@@ -2,60 +2,42 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:p="http://primefaces.org/ui">
-    <h:head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-        <title>Cambio de contraseña - Directorio Investigativo Institucional Universidad de Cartagena</title>
-        <h:outputStylesheet library="css" name="csslogin.css"/>
-    </h:head>
-    <h:body> 
-        <header>
-            <h:form>
-                <div class="container">
-                    <h:commandLink action="index.xhtml" title="Directorio Investigativo Institucional">
-                        <h:graphicImage value="/resources/images/logoWeb.png" class="logo-img"/>
-                    </h:commandLink>
-                </div>
-            </h:form>
-        </header>
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
 
-        <div id="center" class="center_content">
-            <div class="form">
-                <h1>¿Olvidó su contraseña?</h1> 
-                <h:form style="display: block">
-                    <p>Introduce tu dirección de correo electrónico en el cuadro siguiente y te enviaremos tu 
-                        nombre de usuario e instrucciones para restablecer tu contraseña</p>
-                    <h:outputLabel for="txtUsuario" value="Correo electrónico"/>
-                    <h:inputText id="txtUsuario" required="true"/>
-                    <p:spacer height="5px"/>
-                    <h:commandButton id="forgotBTN" class="loginbtn" value="Enviar"/>
-                </h:form>    
-            </div>
-        </div>  
-        <footer>
-            <div class="container-footer">
-                <div style="text-align: right">
-                    <a href="https://unicartagena.edu.co/" target="blank" title="Universidad de Cartagena">
-                        <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
-                    </a>
-                </div>
-                <div style="text-align: left; display: block">
-                    <ul type="none">
-                        <li><h:link outcome="index" value="Manual de usuario"/></li>
-                        <li><h:link outcome="index" value="Glosario"/></li>
-                        <li><h:link outcome="index" value="Acerca de este sitio web"/></li>
-                    </ul> 
-                </div>               
-            </div>
-            <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
-                <div class="container-footer">
-                    <p>© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
-                        Conoce nuestros <h:link outcome="politicas-terminos-y-condiciones" target="blank">
-                            Terminos de uso y Politicas de privacidad</h:link>.
-                    </p>
-                </div>
-            </div>
-        </footer>
+    <h:body> 
+        <ui:composition template="./templates/plantillaLogin.xhtml">
+            <ui:define name="pageTitle">Recuperar contraseña - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="content">
+                <h:form>
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0">
+                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Iniciar sesión" url="login.xhtml" class="presentacion"/>
+                        <p:menuitem value="Recuperar contraseña" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+                <br/>
+                <div class="center_content">                                       
+                    <h1>¿Olvidó su contraseña?</h1> 
+                    <h:form>
+                        <p:messages showDetail="true" />
+                        <p>Introduzca su dirección de correo electrónico en el cuadro siguiente y su fecha de
+                            nacimiento para restablecer tu contraseña</p>
+
+                        <p:message for="txtUsuario" display="text" />
+                        <h:outputLabel for="txtUsuario" value="Correo electrónico" /><br/>
+                        <p:inputText id="txtUsuario" required="true" value="#{controladoraForgot.correo}"/>
+
+                        <p:message for="txtFecha" display="text"/>
+                        <h:outputLabel for="txtFecha" value="Fecha de nacimiento" /><br/>
+                        <p:calendar  id="txtFecha" value="#{controladoraForgot.fechaNacimiento}" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0"/>
+                        <br/>
+                        <br/>
+                        <h:commandButton id="forgotBTN" class="loginbtn" value="Enviar" action="#{controladoraForgot.recuperarContrasenia()}"/>
+                    </h:form>                                            
+                </div>                
+            </ui:define>
+        </ui:composition>    
     </h:body>
 </html>
 

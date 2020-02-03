@@ -6,10 +6,12 @@ import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAct
 import co.edu.unicartagena.directorio.modelo.persistencia.CPatenteFacade;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
@@ -18,6 +20,8 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
+import org.primefaces.event.ToggleEvent;
+import org.primefaces.model.Visibility;
 
 @Named("cPatenteController")
 @SessionScoped
@@ -27,10 +31,13 @@ public class CPatenteController implements Serializable {
     private co.edu.unicartagena.directorio.modelo.persistencia.CPatenteFacade ejbFacade;
     private List<CPatente> items = null;
     private CPatente selected;
+    private List<Boolean> list;
 
-    public CPatenteController() {
+    @PostConstruct
+    public void init() {
+        list = Arrays.asList(true, true, true, true, true, true, true, true, true);
     }
-
+    
     public CPatente getSelected() {
         return selected;
     }
@@ -45,8 +52,20 @@ public class CPatenteController implements Serializable {
     protected void initializeEmbeddableKey() {
     }
 
+    public List<Boolean> getList() {
+        return list;
+    }
+
+    public void setList(List<Boolean> list) {
+        this.list = list;
+    }
+
     private CPatenteFacade getFacade() {
         return ejbFacade;
+    }
+
+    public void onToggle(ToggleEvent e) {
+        list.set((Integer) e.getData(), e.getVisibility() == Visibility.VISIBLE);
     }
 
     public CPatente prepareCreate() {

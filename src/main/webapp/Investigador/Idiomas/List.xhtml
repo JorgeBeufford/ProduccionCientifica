@@ -8,6 +8,15 @@
 
     <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
         <ui:define name="pageTitle">Idiomas - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="breadCrumb">
+            <h:form id="inicioForm">
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Artículos" class="presentacion"/>                       
+                </p:breadCrumb>
+            </h:form>
+        </ui:define>
         <ui:define name="content">
             <h:form id="CuUsuarioIdiomaListForm">
                 <p:dataTable id="datalist" value="#{cuUsuarioIdiomaController.items}" var="item"
@@ -18,7 +27,7 @@
                              rowsPerPageTemplate="10,20,30,40,50"
                              >
                     <f:facet name="header">
-                        Idiomas
+                        Idiomas: #{cuUsuarioIdiomaController.items.size()}
                     </f:facet>
                     <p:ajax event="rowSelect"   update="createButton deleteButton"/>
                     <p:ajax event="rowUnselect" update="createButton deleteButton"/>

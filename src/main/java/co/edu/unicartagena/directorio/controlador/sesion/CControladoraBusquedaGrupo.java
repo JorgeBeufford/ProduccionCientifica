@@ -46,10 +46,12 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
     }
 
     public List<CGrupoDeInvestigacion> resultadosGrupos() {
-        String[] palabras = this.palabras();
         List<CGrupoDeInvestigacion> grupos = ejbFacadeGrupo.findAll();
+        if (this.textoBusqueda == null) {
+            return grupos;
+        }
         List<CGrupoDeInvestigacion> resultados = new ArrayList<>();
-
+        String[] palabras = this.palabras();
         if ((this.linea != null) && (!this.linea.equals(""))) {
             int i = 0;
             boolean esta = false;
@@ -170,7 +172,7 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
     public void setClas(String clas) {
         this.clas = clas;
     }
-    
+
     @Override
     public List<CGrupoDeInvestigacion> getGrupos() {
         if (this.grupos == null) {
@@ -183,6 +185,5 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
     public void setGrupos(List<CGrupoDeInvestigacion> grupos) {
         this.grupos = grupos;
     }
-    
 
 }

@@ -54,6 +54,12 @@ public class CuUsuarioProyecto implements Serializable {
         this.idUP = idUP;
     }
 
+    public CuUsuarioProyecto(Integer idUP, CUsuario idUsuarioUPr, CProyecto idProyectoUPr) {
+        this.idUP = idUP;
+        this.idUsuarioUPr = idUsuarioUPr;
+        this.idProyectoUPr = idProyectoUPr;
+    }
+
     public CuUsuarioProyecto(Integer idUP, boolean permiso, CProyecto idProyectoUPr, CUsuario idUsuarioUPr) {
         this.idUP = idUP;
         this.permiso = permiso;

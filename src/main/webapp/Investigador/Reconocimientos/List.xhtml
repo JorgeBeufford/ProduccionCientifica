@@ -8,6 +8,15 @@
 
     <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
         <ui:define name="pageTitle">Reconocimientos - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="breadCrumb">
+            <h:form id="inicioForm">
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Reconocimientos" class="presentacion"/>                       
+                </p:breadCrumb>
+            </h:form>
+        </ui:define>
         <ui:define name="content">
             <h:form id="CReconocimientoListForm">
                 <p:dataTable id="datalist" value="#{cReconocimientoController.items}" var="item"
@@ -18,48 +27,22 @@
                              rowsPerPageTemplate="10,20,30,40,50"
                              >
                     <f:facet name="header">
-                        Reconocimientos
+                        Reconocimientos: #{cReconocimientoController.items.size()}
                     </f:facet>
                     <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
                     <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
 
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_nombre}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.nombre}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_institucion}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.institucion}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_otorgadoInstitucion}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.otorgadoInstitucion}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_tipo}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.tipo}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_ambito}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.ambito}"/>
-                    </p:column>
-                    <p:column>
-                        <f:facet name="header">
-                            <h:outputText value="#{bundle.ListCReconocimientoTitle_fecha}"/>
-                        </f:facet>
-                        <h:outputText value="#{item.fecha}">
-                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                        </h:outputText>
+                    <p:column headerText="Reconocimiento">
+                        <a>
+                            <h:outputText value="#{item.nombre}. Otorgado por #{item.institucion}. "/>
+                            <h:outputText value="#{item.fecha}">
+                                <a>
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </a>
+                            </h:outputText>
+                            <h:outputText value=". #{item.ambito}."/>
+                            <h:outputText value="Reconocimiento tipo: #{item.tipo}"/>
+                        </a>
                     </p:column>
                     <f:facet name="footer">
                         <p:commandButton id="createButton" icon="ui-icon-plus"   value="Agregar" actionListener="#{cReconocimientoController.prepareCreate}" update=":CReconocimientoCreateForm" oncomplete="PF('CReconocimientoCreateDialog').show()"/>

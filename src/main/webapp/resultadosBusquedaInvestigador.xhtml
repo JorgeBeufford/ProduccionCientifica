@@ -9,13 +9,13 @@
     <h:body>
         <ui:composition template="#{controladorInicial.templateInicial()}">
             <ui:define name="pageTitle">
-                Búsqueda de investigadores
+                Búsqueda de investigadores  - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
             <ui:define name="content">
                 <h:form>
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
                         <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
-                        <p:menuitem value="Búsqueda" class="presentacion"/>
+                        <p:menuitem value="Búsqueda de investigadores" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
                 <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
@@ -24,8 +24,9 @@
                             <b>Investigadores</b>
                             <hr/>
                         </p:outputPanel>
+                        <br/>
                         <h:form>
-                            <p:outputLabel value="Filtro por programa"/><br/><br/>
+                            <p:outputLabel value="Filtro por programa"/><br/>
                             <p:selectOneMenu id="filtroFacultad" value="#{cControladoraBusquedaInvestigador.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
                                 <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
                                 <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
@@ -39,9 +40,9 @@
                                                itemLabel="#{programa.nombre}"
                                                itemValue="#{programa}"/>
                             </p:selectOneMenu>
-                            <br/>
-                            <hr/>
-                            <p:outputLabel value="Filtro por área de conocimiento"/><br/><br/>
+                            <br/><br/>
+
+                            <p:outputLabel value="Filtro por área de conocimiento"/><br/>
                             <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusquedaInvestigador.granArea}" style="width: 85%" autoWidth="false">
                                 <f:selectItem itemLabel="Gran área de conocimiento" itemValue=""/>                                    
                                 <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
@@ -56,10 +57,10 @@
                                 <f:selectItem itemLabel="Especialidad" itemValue="#{null}"/>
                                 <f:selectItems value="#{cControladoraBusquedaInvestigador.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
                             </p:selectOneMenu>
-                            <hr/>                          
-                            <p:outputLabel value="Línea de investigación:"/><br/><br/>
+                            <br/><br/>
+                            <p:outputLabel value="Línea de investigación:"/><br/>
                             <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaInvestigador.linea}"/><br/><br/>                            
-                            <hr/>
+                            
                             <center>
                                 <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusquedaInvestigador.busquedaAvanzada()}"/>
                             </center>
@@ -67,8 +68,7 @@
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusquedaInvestigador.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusquedaInvestigador.textoBusqueda}</b>
-                            <hr/>
+                            Encontrado(s) <b>#{cControladoraBusquedaInvestigador.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusquedaInvestigador.textoBusqueda}</b>                            
                         </p:outputPanel>
                         <br/>
                         <p:outputPanel>
@@ -84,7 +84,7 @@
                                 </p:column>                        
                                 <p:column sortBy="#{item.correoInstitucional}">
                                     <f:facet name="header">
-                                        <h:outputText value="#{bundle.ListCUsuarioTitle_correoInstitucional}"/>
+                                        <h:outputText value="Correo Institucional"/>
                                     </f:facet>
                                     <h:outputText value="#{item.correoInstitucional}"/>
                                 </p:column>

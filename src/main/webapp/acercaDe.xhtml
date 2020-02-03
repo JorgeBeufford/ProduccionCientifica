@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Acerca de - Directorio Investigativo Institucional Universidad de Cartagena</title>
+        <h:outputStylesheet library="css" name="csslogin.css"/>
+        <link rel="icon" type="image/png" href="resources/images/ESCUDOPNG.png"/>
+    </h:head>
+    <h:body>
+        <header>
+            <h:form>
+                <div class="container">
+                    <h:commandLink action="index.xhtml?faces-redirect=true" title="Directorio Investigativo Institucional">
+                        <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img"/>
+                    </h:commandLink>
+                </div>
+            </h:form>
+        </header>
+        <div id="center" style="width: 61%">
+            <h:form>
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0">
+                    <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Políticas, Términos y Condiciones" class="presentacion"/>
+                </p:breadCrumb>
+            </h:form>
+            
+            <h2 style="text-align: center">Sobre el Directorio Investigativo Institucional de la Universidad de Cartagena</h2>
+            <p align="justify">El <b>Directorio Investigativo Institucional Universidad de Cartagena</b> ofrece información 
+                        académico-científica de los investigadores en activo en la Universidad de Cartagena: profesores, investigadores, personal de apoyo a la investigación, investigadores en formación y profesores eméritos</p>
+            <p align="justify">El <b>Directorio Investigativo Institucional Universidad de Cartagena</b> fue desarrollado 
+                por estudiantes del programa de Ingeniería de Sistemas bajo la supervisión del docente David Antonio 
+                Franco Borré y en participación del personal de la vicerrectoría de investigaciones en el año 2019.               
+            </p>            
+            <p align="justify">El <b>Directorio Investigativo Institucional Universidad de Cartagena</b> es gestionado 
+                por la vicerrectoría de investigaciones.                                 
+            </p>
+        </div>
+        <footer>
+            <div class="container-footer">
+                <div style="text-align: right">
+                    <a href="https://unicartagena.edu.co/" target="_blank" title="Universidad de Cartagena">
+                        <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img-UDC"/>
+                    </a>
+                </div>
+                <div style="text-align: left; display: block">
+                    <ul type="none">
+                        <li><h:link outcome="index" value="Manual de usuario"/></li>
+                        <li><h:link outcome="index" value="Glosario"/></li>
+                        <li><h:link outcome="index" value="Acerca de este sitio web"/></li>
+                    </ul> 
+                </div>               
+            </div>
+            <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
+                <div class="container-footer">
+                    <p align="justify">© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
+                        Conoce nuestros <h:link outcome="politicas-terminos-y-condiciones" target="_blank">
+                            Terminos de uso y Politicas de privacidad</h:link>.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </h:body>
+</html>
+

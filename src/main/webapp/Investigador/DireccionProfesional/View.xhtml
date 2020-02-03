@@ -7,12 +7,22 @@
 
     <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
         <ui:define name="pageTitle">Dirección profesional - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+        <ui:define name="breadCrumb">
+            <h:form id="inicioForm">
+                <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Dirección profesional" class="presentacion"/>                       
+                </p:breadCrumb>
+            </h:form>
+        </ui:define>
         <ui:define name="content">
             <h:form id="CDireccionProfesionalListForm">
                 <p:outputPanel>
+                    <br/>
                     <h2 style="text-align: center">Dirección profesional</h2>
                     <hr/>
-                    <p>En esta pantalla puede ver los detalles de la dirección.Si desea editarlos, haga clic en "Editar dirección profesional".</p>                  
+                    <p>Detalles de la dirección profesional.Si desea editarlos, haga clic en "Editar dirección profesional".</p>                  
                     <h:panelGrid columns="2" cellpadding="5" rendered="#{cDireccionProfesionalController.selected != null}">                    
                         <h:outputText value="#{bundle.ViewCDireccionProfesionalLabel_institucion}"/>
                         <h:outputText value="#{cDireccionProfesionalController.selected.institucion}" title="#{bundle.ViewCDireccionProfesionalTitle_institucion}"/>
@@ -28,8 +38,10 @@
                     </h:outputText>             
                     <br/>
                 </p:outputPanel>
-                <p:commandButton id="createButton" icon="ui-icon-plus"   value="Registrar dirección profesional" actionListener="#{cDireccionProfesionalController.prepareCreate}" update=":CDireccionProfesionalCreateForm" oncomplete="PF('CDireccionProfesionalCreateDialog').show()" rendered="#{cDireccionProfesionalController.selected == null}"/>
-                <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar dirección profesional" update=":CDireccionProfesionalEditForm" oncomplete="PF('CDireccionProfesionalEditDialog').show()" rendered="#{cDireccionProfesionalController.selected != null}"/>
+                <center>
+                    <p:commandButton id="createButton" icon="ui-icon-plus"   value="Registrar dirección profesional" actionListener="#{cDireccionProfesionalController.prepareCreate}" update=":CDireccionProfesionalCreateForm" oncomplete="PF('CDireccionProfesionalCreateDialog').show()" rendered="#{cDireccionProfesionalController.selected == null}"/>
+                    <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar dirección profesional" update=":CDireccionProfesionalEditForm" oncomplete="PF('CDireccionProfesionalEditDialog').show()" rendered="#{cDireccionProfesionalController.selected != null}"/>
+                </center>
             </h:form>
             <ui:include src="Create.xhtml"/>
             <ui:include src="Edit.xhtml"/>

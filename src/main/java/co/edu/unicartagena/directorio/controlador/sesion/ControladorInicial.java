@@ -9,14 +9,18 @@ import co.edu.unicartagena.directorio.modelo.logica.CPrograma;
 import co.edu.unicartagena.directorio.modelo.logica.CProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
+import co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoPublicacion;
+import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
+import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioProyecto;
+import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPublicacion;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -25,7 +29,7 @@ import javax.ejb.EJBException;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.SessionScoped;
 import javax.faces.context.FacesContext;
-import org.primefaces.model.chart.DonutChartModel;
+import org.apache.commons.codec.digest.DigestUtils;
 
 /**
  *
@@ -37,6 +41,10 @@ public class ControladorInicial implements Serializable {
 
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CSesionFacade ejbFacadeSesion;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CFacultadFacade ejbFacadeFacultad;
 
     protected CUsuario usuario;
     private List<CFacultad> facultades = null;
@@ -48,75 +56,16 @@ public class ControladorInicial implements Serializable {
     protected List<CGrupoDeInvestigacion> grupos;
     protected String textoBusqueda;
     protected String buscarPor;
-
-    private DonutChartModel donutModel1;
-    private DonutChartModel donutModel2;
+    private boolean renderCreate = true;
+    private boolean renderEdit = false;
 
     @PostConstruct
     public void init() {
-        this.createDonutModels();
         this.usuario = null;
         images = new ArrayList<>();
         for (int i = 1; i <= 4; i++) {
             images.add("" + i + ".png");
         }
-    }
-
-    private void createDonutModels() {
-        donutModel1 = initDonutModel();
-        donutModel1.setTitle("Donut Chart");
-        donutModel1.setLegendPosition("w");
-
-        donutModel2 = initDonutModel();
-        donutModel2.setTitle("Custom Options");
-        donutModel2.setLegendPosition("e");
-        donutModel2.setSliceMargin(5);
-        donutModel2.setShowDataLabels(true);
-        donutModel2.setDataFormat("value");
-        donutModel2.setShadow(false);
-    }
-
-    private DonutChartModel initDonutModel() {
-        DonutChartModel model = new DonutChartModel();
-
-        Map<String, Number> circle1 = new LinkedHashMap<>();
-        circle1.put("Brand 1", 150);
-        circle1.put("Brand 2", 400);
-        circle1.put("Brand 3", 200);
-        circle1.put("Brand 4", 10);
-        model.addCircle(circle1);
-
-        Map<String, Number> circle2 = new LinkedHashMap<>();
-        circle2.put("Brand 1", 540);
-        circle2.put("Brand 2", 125);
-        circle2.put("Brand 3", 702);
-        circle2.put("Brand 4", 421);
-        model.addCircle(circle2);
-
-        Map<String, Number> circle3 = new LinkedHashMap<>();
-        circle3.put("Brand 1", 40);
-        circle3.put("Brand 2", 325);
-        circle3.put("Brand 3", 402);
-        circle3.put("Brand 4", 421);
-        model.addCircle(circle3);
-
-        return model;
-    }
-
-    public DonutChartModel getDonutModel1() {
-        return donutModel1;
-    }
-
-    public void setDonutModel1(DonutChartModel donutModel1) {
-        this.donutModel1 = donutModel1;
-    }
-
-    public DonutChartModel getDonutModel2() {
-        return donutModel2;
-    }
-
-    public void setDonutModel2(DonutChartModel donutModel2) {
-        this.donutModel2 = donutModel2;
     }
 
     public List<String> getImages() {
@@ -191,6 +140,47 @@ public class ControladorInicial implements Serializable {
         this.grupos = grupos;
     }
 
+    public boolean isRenderCreate() {
+        return renderCreate;
+    }
+
+    public void setRenderCreate(boolean renderCreate) {
+        this.renderCreate = renderCreate;
+    }
+
+    public boolean isRenderEdit() {
+        return renderEdit;
+    }
+
+    public void setRenderEdit(boolean renderEdit) {
+        this.renderEdit = renderEdit;
+        if (this.renderEdit) {
+            setRenderCreate(false);
+        } else {
+            setRenderCreate(true);
+        }
+    }
+
+    public List<CUsuario> completeCoautor(String query) {
+        List<CUsuario> allCoautores = this.ejbFacadeUsuario.findAll();
+        allCoautores.remove(this.usuario);
+        Map<String, CUsuario> map = new HashMap<>();
+
+        for (CUsuario allCoautore : allCoautores) {
+            map.put(allCoautore.getNombres(), allCoautore);
+        }
+        map.remove("Vicerrectoría de investigación");
+
+        List<CUsuario> filteredCoautores = new ArrayList<>();
+
+        for (CUsuario skin : map.values()) {
+            if (skin.nombreCompleto().toUpperCase().contains(query.toUpperCase())) {
+                filteredCoautores.add(skin);
+            }
+        }
+        return filteredCoautores;
+    }
+
     public void aniadirEspecialidad() {
         especialidades.add(especilidad);
         this.granArea = new CGranArea();
@@ -200,19 +190,19 @@ public class ControladorInicial implements Serializable {
 
     public String insertarFacultad(List<CGrupoDeInvestigacion> Grupos) {
         String facultad = "";
-        for (CGrupoDeInvestigacion grupo : Grupos) {
-            if (!facultad.contains(grupo.getIdGrupoPrograma().getCodFacultadP().getNombre())) {
-                facultad = facultad.concat(grupo.getIdGrupoPrograma().getCodFacultadP().getNombre() + ", ");
+        if (!grupos.isEmpty()) {
+            for (CGrupoDeInvestigacion grupo : Grupos) {
+                if (!facultad.contains(grupo.getIdGrupoPrograma().getCodFacultadP().getNombre())) {
+                    facultad = facultad.concat(grupo.getIdGrupoPrograma().getCodFacultadP().getNombre() + ", ");
+                }
             }
+            facultad = facultad.substring(0, facultad.length() - 2);
         }
-        facultad = facultad.substring(0, facultad.length() - 2);
         return facultad;
     }
 
     public List<CFacultad> getFacultades() {
-        FacesContext context = FacesContext.getCurrentInstance();
-        CFacultadController cfc = context.getApplication().evaluateExpressionGet(context, "#{cFacultadController}", CFacultadController.class);
-        this.facultades = cfc.getItemsAvailableSelectMany();
+        this.facultades = this.ejbFacadeFacultad.findAll();
         int i = 0;
         while (i < facultades.size()) {
             if (facultades.get(i).getCProgramaList().isEmpty()) {
@@ -283,12 +273,44 @@ public class ControladorInicial implements Serializable {
         }
     }
 
+    public List<CUsuario> investigadoresResultadoGrupo(CGrupoDeInvestigacion grupo) {
+        List<CUsuario> resultadosUsuarios = new ArrayList<>();
+        for (CuUsuarioGi union : grupo.getCuUsuarioGiList()) {
+            resultadosUsuarios.add(union.getCodigoUsuario());
+        }
+        return resultadosUsuarios;
+    }
+
+    public List<CUsuario> investigadoresResultadoProyecto(CProyecto proyecto) {
+        List<CUsuario> resultadosUsuarios = new ArrayList<>();
+        for (CuUsuarioProyecto union : proyecto.getCuUsuarioProyectoList()) {
+            resultadosUsuarios.add(union.getIdUsuarioUPr());
+        }
+        return resultadosUsuarios;
+    }
+
     public List<CGrupoDeInvestigacion> gruposResultadoPublicacion(CPublicacionBibliografica resultados) {
         List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
         for (CuGrupoPublicacion union : resultados.getCuGrupoPublicacionList()) {
             gruposResultados.add(union.getIdGrupoGP());
         }
         return gruposResultados;
+    }
+
+    public List<CGrupoDeInvestigacion> gruposResultadoProyecto(CProyecto resultados) {
+        List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
+        for (CuGrupoProyecto union : resultados.getCuGrupoProyectoList()) {
+            gruposResultados.add(union.getIdGrupoGPr());
+        }
+        return gruposResultados;
+    }
+
+    public List<CUsuario> investigadoresResultadoPublicacion(CPublicacionBibliografica publicacion) {
+        List<CUsuario> resultadosUsuarios = new ArrayList<>();
+        for (CuUsuarioPublicacion union : publicacion.getCuUsuarioPublicacionList()) {
+            resultadosUsuarios.add(union.getIdUsuarioTU());
+        }
+        return resultadosUsuarios;
     }
 
     public List<String> palabrasClaveResultadoPublicacion(CPublicacionBibliografica resultado) {
@@ -328,12 +350,25 @@ public class ControladorInicial implements Serializable {
         return "resultadosBusquedaPublicacion.xhtml?search=" + search;
     }
 
+    public String buscarPorPalabraClaveProyectos(String palabraClave) throws IOException {
+        String search = palabraClave;
+        return "resultadosBusquedaProyectos.xhtml?search=" + search;
+    }
+
     public String direccionarGrupos(CGrupoDeInvestigacion grupo) {
         return "grupo.xhtml?cod=" + grupo.getCodigo();
     }
 
     public String direccionarPerfil() {
         return "ficha.xhtml?cod=" + this.usuario.getCodigo();
+    }
+
+    public String direccionarPerfil(CUsuario usuario) {
+        try {
+            return "/Directorio/faces/ficha.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();
+        } catch (NullPointerException e) {
+            return "";
+        }
     }
 
     public String direccionarResultados() throws IOException {
@@ -369,5 +404,13 @@ public class ControladorInicial implements Serializable {
         cb.setTextoBusqueda(textoBusqueda);
         cb.setBuscarPor(buscarPor);
         return cb.direccionarResultados();
+    }
+
+    public boolean renderizarReporte() {
+        try {
+            return this.usuario.getAdministra() == 1;
+        } catch (NullPointerException e) {
+            return false;
+        }
     }
 }

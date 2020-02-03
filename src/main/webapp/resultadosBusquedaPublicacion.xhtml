@@ -9,26 +9,27 @@
     <h:body>        
         <ui:composition template="#{controladorInicial.templateInicial()}">
             <ui:define name="pageTitle">
-                Búsqueda de publicaciones
+                Búsqueda de publicaciones - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
             <ui:define name="content">
                 <h:form>
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
                         <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
-                        <p:menuitem value="Búsqueda" class="presentacion"/>
+                        <p:menuitem value="Búsqueda de publicaciones" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
                 <div class="content">
                     <div style="width: 22%">
                         <p:outputPanel>
-                            <b>PUBLICACIONES</b>
-                            <hr />
+                            <b>Publicaciones bibliográficas</b>
+                            <hr/>
                         </p:outputPanel>
+                        <br/>
                         <h:form>
-                            <p:outputLabel value="Filtro por programa"/><br/><br/>
+                            <p:outputLabel value="Filtro por programa"/><br/>
                             <p:selectOneMenu  id="filtroFacultad" value="#{cControladoraBusquedaPublicaciones.facultad}" title="Filtro Facultad" style="width: 85%" autoWidth="false">                                
                                 <f:selectItem itemLabel="Facultad" itemValue="#{null}"/>
-                                <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
+                                <f:selectItems value="#{cControladoraBusquedaPublicaciones.facultades}" var="facultad"
                                                itemLabel="#{facultad.nombre}"
                                                itemValue="#{facultad}"/>
                                 <p:ajax update="filtroPrograma" listener="#{cControladoraBusquedaPublicaciones.setFac(cControladoraBusquedaPublicaciones.facultad.codigo)}"/>
@@ -40,9 +41,9 @@
                                                itemValue="#{programa}"/>
                                 <p:ajax listener="#{cControladoraBusquedaPublicaciones.setProg(cControladoraBusquedaPublicaciones.programa.codigo)}"/>
                             </p:selectOneMenu>
-                            <br/>
-                            <hr/>
-                            <p:outputLabel value="Filtro por área de conocimiento"/><br/><br/>
+                            <br/><br/>
+                            
+                            <p:outputLabel value="Filtro por área de conocimiento"/><br/>
                             <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusquedaPublicaciones.granArea}" style="width: 85%" autoWidth="false">
                                 <f:selectItem itemLabel="Gran área de conocimiento" itemValue="#{null}"/>
                                 <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
@@ -58,17 +59,18 @@
                                 <f:selectItems value="#{cControladoraBusquedaPublicaciones.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
                                 <p:ajax listener="#{cControladoraBusquedaPublicaciones.setpEsp(cControladoraBusquedaPublicaciones.especilidad.idEspecialidad.toString())}"/>
                             </p:selectOneMenu>
-                            <hr />                          
-                            <p:outputLabel value="Año de publicación:" /><br/><br/>
-                            <li type="disc"><h:commandLink value="Cualquier momento" actionListener="#{cControladoraBusquedaPublicaciones.cualquierMomento()}" class="presentacion" style="font-size: 15px"/></li><br/>                            
-                            <p:outputLabel value="Intervalo específico:" /><br/>
+                            <br/><br/>
+                                                     
+                            <p:outputLabel value="Año de publicación:" /><br/>
+                            <li type="disc"><h:commandLink value="Cualquier momento" actionListener="#{cControladoraBusquedaPublicaciones.cualquierMomento()}" class="presentacion" style="font-size: 15px"/></li>                            
+                            <li type="disc"><p:outputLabel value="Intervalo específico:" /></li>
                             <p:inputText value="#{cControladoraBusquedaPublicaciones.anioMenor}" class="inputForm_busqueda" style="width: 20%" /> — 
                             <p:inputText value="#{cControladoraBusquedaPublicaciones.anioMayor}" class="inputForm_busqueda" style="width: 20%" /><br/><br/>
-                            <p:outputLabel value="Nombre de revista o editorial:"/><br/><br/>
+                            <p:outputLabel value="Nombre de revista o editorial:"/><br/>
                             <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaPublicaciones.revista}"/><br/><br/>
-                            <p:outputLabel value="País:"/><br/><br/>
+                            <p:outputLabel value="País:"/><br/>
                             <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaPublicaciones.pais}"/><br/><br/>
-                            <hr />
+                            
                             <center>
                                 <p:commandButton icon="ui-icon-search" value="Buscar" actionListener="#{cControladoraBusquedaPublicaciones.busquedaAvanzada()}"/>
                             </center>
@@ -76,20 +78,21 @@
                     </div>
                     <div style="width: 76%;">                    
                         <p:outputPanel>
-                            Encontrada(s) <b>#{cControladoraBusquedaPublicaciones.resultadoPublicaciones().size()}</b> publicacion(es) sobre <b>#{cControladoraBusquedaPublicaciones.textoBusqueda}</b>
-                            <hr/>
-                            <br/>
+                            Encontrada(s) <b>#{cControladoraBusquedaPublicaciones.resultadoPublicaciones().size()}</b> publicacion(es) sobre <b>#{cControladoraBusquedaPublicaciones.textoBusqueda}</b><br/><br/>
                             <h:dataTable id="datalistPublicaciones" value="#{cControladoraBusquedaPublicaciones.resultadoPublicaciones()}" var="item" 
-                                         class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                                         class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">                                    
                                 <h:column>
                                     <f:facet name="header">
-                                        <h:outputText value="Fecha de publicación" style="font-size: 16px"/>
+                                        <h:outputText value="Fecha de publicación"/>
                                     </f:facet>
-                                    <h:outputText value="#{item.anio}"/>
+                                    <center>
+                                        <h:outputText value="-#{item.anio}" style="display: none"/>
+                                        <h:outputText value="#{item.anio}"/>
+                                    </center>
                                 </h:column>                                              
                                 <h:column>
                                     <f:facet name="header">
-                                        <h:outputText value="Publicación" style="font-size: 16px"/>
+                                        <h:outputText value="Publicación" />
                                     </f:facet>
                                     <b><h:outputText value="#{item.titulo}" /></b><br/>
                                     <h:outputText value="#{item.informacionCualitativa()}" escape="false"/><br/>
@@ -155,7 +158,7 @@
                                         </a>                                                         
                                     </ui:repeat>
                                 </h:column>                                                
-                            </h:dataTable>
+                            </h:dataTable>                            
                         </p:outputPanel>
                         <h:form id="PublicacionListForm">
                             <p:dataTable id="datalist" value="#{cControladoraBusquedaPublicaciones.publicaciones}" var="item"                                 

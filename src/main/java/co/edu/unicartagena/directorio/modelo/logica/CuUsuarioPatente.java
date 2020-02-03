@@ -45,6 +45,12 @@ public class CuUsuarioPatente implements Serializable {
     public CuUsuarioPatente() {
     }
 
+    public CuUsuarioPatente(Integer idPU, CUsuario idUsuarioPU, CPatente idPatentePU) {
+        this.idPU = idPU;
+        this.idUsuarioPU = idUsuarioPU;
+        this.idPatentePU = idPatentePU;
+    }
+
     public CuUsuarioPatente(Integer idPU) {
         this.idPU = idPU;
     }

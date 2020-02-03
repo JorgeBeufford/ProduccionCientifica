@@ -6,10 +6,12 @@ import co.edu.unicartagena.directorio.controlador.sesion.util.JsfUtil.PersistAct
 import co.edu.unicartagena.directorio.modelo.persistencia.CProyectoFacade;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
@@ -18,6 +20,8 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
+import org.primefaces.event.ToggleEvent;
+import org.primefaces.model.Visibility;
 
 @Named("cProyectoController")
 @SessionScoped
@@ -27,10 +31,28 @@ public class CProyectoController implements Serializable {
     private co.edu.unicartagena.directorio.modelo.persistencia.CProyectoFacade ejbFacade;
     private List<CProyecto> items = null;
     private CProyecto selected;
+    private List<Boolean> list;
 
     public CProyectoController() {
     }
 
+    @PostConstruct
+    public void init() {        
+        list = Arrays.asList(true, true, true, true, true, true, true, true, true, true, true, true);
+    }
+    
+    public void onToggle(ToggleEvent e) {
+        list.set((Integer) e.getData(), e.getVisibility() == Visibility.VISIBLE);
+    }
+
+    public List<Boolean> getList() {
+        return list;
+    }
+
+    public void setList(List<Boolean> list) {
+        this.list = list;
+    }
+    
     public CProyecto getSelected() {
         return selected;
     }

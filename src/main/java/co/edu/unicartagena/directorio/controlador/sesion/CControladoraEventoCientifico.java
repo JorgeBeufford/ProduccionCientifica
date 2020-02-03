@@ -30,8 +30,6 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
     private List<CEventoCientifico> eventosCientificos = null;
     private CEventoCientifico selected;
     private CEventoCientifico eventoCientifico;
-    private boolean renderCreate = true;
-    private boolean renderEdit = false;
     
     @PostConstruct
     @Override
@@ -67,27 +65,6 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
         this.eventoCientifico = eventoCientifico;
     }
     
-    public boolean isRenderCreate() {
-        return renderCreate;
-    }
-    
-    public void setRenderCreate(boolean renderCreate) {
-        this.renderCreate = renderCreate;
-    }
-    
-    public boolean isRenderEdit() {
-        return renderEdit;
-    }
-    
-    public void setRenderEdit(boolean renderEdit) {
-        this.renderEdit = renderEdit;
-        if (this.renderEdit) {
-            setRenderCreate(false);
-        } else {
-            setRenderCreate(true);
-        }
-    }
-    
     public void crear() throws ELException{
         this.eventoCientifico.setIdEC(ejbFacadeEC.maximoValor() + 1);
         this.eventoCientifico.setIdUsuarioEC(this.usuario);
@@ -110,6 +87,7 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
     public void eliminar() throws ELException{
         this.ejbFacadeEC.remove(selected); 
         this.eventosCientificos = null;
+        this.selected = null;
         FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Evento cientifico eliminado", "Evento cientifico eliminado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }

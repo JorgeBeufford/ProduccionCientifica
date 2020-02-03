@@ -11,6 +11,7 @@ import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPublicacion;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
@@ -60,7 +61,6 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
     }
 
     public List<CPublicacionBibliografica> resultadoPublicaciones() {
-        String[] palabras = this.palabras();
         List<CPublicacionBibliografica> publicaciones = ejbFacadePublicacion.findAll();
         List<CPublicacionBibliografica> resultados = new ArrayList<>();
 
@@ -202,41 +202,63 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
             }
         }
 
+        if (this.textoBusqueda == null) {
+            return publicaciones;
+        }
+
+        String[] palabras = this.palabras();
+
         for (CPublicacionBibliografica resultado : publicaciones) {
-            if (palabras.length != 0) {
+            if (palabras.length != 1) {
                 for (String palabra : palabras) {
 
-                    if ((resultado.getPalabrasClave().toUpperCase().contains(palabra) || resultado.getTitulo().toUpperCase().contains(palabra)) && (!resultados.contains(resultado))) {
+                    if ((resultado.getPalabrasClave().toUpperCase().contains(palabra)
+                            || resultado.getPais().toUpperCase().contains(palabra)
+                            || resultado.getPublicacionTipo().equalsIgnoreCase(palabra)
+                            || Integer.toString(resultado.getAnio()).toUpperCase().contains(palabra)
+                            || resultado.getTitulo().toUpperCase().contains(palabra))
+                            && (!resultados.contains(resultado))) {
                         resultados.add(resultado);
                         break;
                     }
 
                     for (CuUsuarioPublicacion cuUsuarioPublicacion : resultado.getCuUsuarioPublicacionList()) {
-                        if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(palabra)) && (!resultados.contains(resultado))) {
+                        if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(palabra))
+                                && (!resultados.contains(resultado))) {
                             resultados.add(resultado);
                         }
                     }
 
                     for (CuGrupoPublicacion cuGrupoPublicacionList : resultado.getCuGrupoPublicacionList()) {
-                        if ((cuGrupoPublicacionList.getIdGrupoGP().getNombre().toUpperCase().contains(palabra)) && (!resultados.contains(resultado))) {
+                        if ((cuGrupoPublicacionList.getIdGrupoGP().getNombre().toUpperCase().contains(palabra)
+                                || cuGrupoPublicacionList.getIdGrupoGP().getIdGrupoPrograma().getNombre().toUpperCase().contains(palabra)
+                                || cuGrupoPublicacionList.getIdGrupoGP().getIdGrupoPrograma().getCodFacultadP().getNombre().toUpperCase().contains(palabra))
+                                && (!resultados.contains(resultado))) {
                             resultados.add(resultado);
                         }
                     }
                 }
             } else {
 
-                if (resultado.getPalabrasClave().toUpperCase().contains(textoBusqueda) || resultado.getTitulo().toUpperCase().contains(textoBusqueda)) {
+                if (resultado.getPalabrasClave().toUpperCase().contains(textoBusqueda)
+                        || resultado.getTitulo().toUpperCase().contains(textoBusqueda)
+                        || resultado.getPais().toUpperCase().contains(textoBusqueda)
+                        || resultado.getPublicacionTipo().equalsIgnoreCase(textoBusqueda)
+                        || Integer.toString(resultado.getAnio()).toUpperCase().contains(textoBusqueda)) {
                     resultados.add(resultado);
                 }
 
                 for (CuUsuarioPublicacion cuUsuarioPublicacion : resultado.getCuUsuarioPublicacionList()) {
-                    if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(textoBusqueda)) && (!resultados.contains(resultado))) {
+                    if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(textoBusqueda)) 
+                            && (!resultados.contains(resultado))) {
                         resultados.add(resultado);
                     }
                 }
 
                 for (CuGrupoPublicacion cuGrupoPublicacionList : resultado.getCuGrupoPublicacionList()) {
-                    if ((cuGrupoPublicacionList.getIdGrupoGP().getNombre().toUpperCase().contains(textoBusqueda)) && (!resultados.contains(resultado))) {
+                    if ((cuGrupoPublicacionList.getIdGrupoGP().getNombre().toUpperCase().contains(textoBusqueda)
+                            || cuGrupoPublicacionList.getIdGrupoGP().getIdGrupoPrograma().getNombre().toUpperCase().contains(textoBusqueda)
+                            || cuGrupoPublicacionList.getIdGrupoGP().getIdGrupoPrograma().getCodFacultadP().getNombre().toUpperCase().contains(textoBusqueda)) && (!resultados.contains(resultado))) {
                         resultados.add(resultado);
                     }
                 }
@@ -247,7 +269,11 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
     }
 
     public void busquedaAvanzada() throws IOException {
-        String direccion = "/Directorio/faces/resultadosBusquedaPublicacion.xhtml?search=" + textoBusqueda;
+        String direccion = "/Directorio/faces/resultadosBusquedaPublicacion.xhtml?";
+
+        if ((this.textoBusqueda != null) && (!this.textoBusqueda.equals(""))) {
+            direccion += "search=" + this.textoBusqueda;
+        }
         if ((this.revista != null) && (!this.revista.equals(""))) {
             direccion += "&revista=" + this.revista;
         }
@@ -291,6 +317,9 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
         if (this.publicaciones == null) {
             this.publicaciones = resultadoPublicaciones();
         }
+        if (!this.renderizarReporte()) {
+            Collections.sort(publicaciones);
+        }        
         return publicaciones;
     }
 

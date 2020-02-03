@@ -50,10 +50,11 @@ public class CuUsuarioGi implements Serializable {
     public CuUsuarioGi() {
     }
 
-    public CuUsuarioGi(Integer idUGI, CGrupoDeInvestigacion codigoGI, CUsuario codigoUsuario) {
+    public CuUsuarioGi(Integer idUGI, CGrupoDeInvestigacion codigoGI, CUsuario codigoUsuario, String cargo) {
         this.idUGI = idUGI;
         this.codigoGI = codigoGI;
         this.codigoUsuario = codigoUsuario;
+        this.cargo = cargo;
     }    
     
     public CuUsuarioGi(Integer idUGI) {

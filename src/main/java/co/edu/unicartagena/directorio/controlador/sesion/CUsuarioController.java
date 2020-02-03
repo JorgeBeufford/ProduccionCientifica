@@ -58,14 +58,7 @@ public class CUsuarioController extends ControladorInicial implements Serializab
     protected void initializeEmbeddableKey() {
     }
 
-    public String direccionarProduccion(CUsuario usuario) {
-        try {
-            return "/Directorio/faces/produccionIndividual.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();
-        } catch (NullPointerException e) {
-            return "";
-        }
-    }
-
+    @Override
     public String direccionarPerfil(CUsuario usuario) {
         try {
             return "/Directorio/faces/ficha.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();

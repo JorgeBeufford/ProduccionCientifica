@@ -6,12 +6,10 @@
 package co.edu.unicartagena.directorio.modelo.persistencia;
 
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
-import java.util.ArrayList;
-import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
+
 
 /**
  *
@@ -29,25 +27,6 @@ public class CUsuarioFacade extends AbstractFacade<CUsuario> {
 
     public CUsuarioFacade() {
         super(CUsuario.class);
-    }
-    
-    public List<CUsuario> busquedaInvestigador(String investigador) {
-        List<CUsuario> resultados = new ArrayList<>();
-        String consulta;
-
-        try {
-            consulta = "SELECT c FROM CUsuario c WHERE c.nombres LIKE :investigador ORDER BY c.nombres ASC";
-            Query query = em.createQuery(consulta, CUsuario.class);
-            query.setParameter("investigador", investigador);
-            resultados = query.getResultList();
-        } catch (Exception e) {
-            throw e;
-        }
-        if (!resultados.isEmpty()) {
-            return (ArrayList<CUsuario>) resultados;
-        } else {
-            return null;
-        }
-    }
+    }  
     
 }

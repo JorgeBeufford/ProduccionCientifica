@@ -20,6 +20,7 @@ import org.primefaces.model.UploadedFile;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.SessionScoped;
 import javax.faces.context.FacesContext;
+import org.apache.commons.codec.digest.DigestUtils;
 
 /**
  *
@@ -40,6 +41,7 @@ public class ControladorFormularioRegistro extends ControladorInicial implements
     private List<CGrupoDeInvestigacion> gruposUsuario;
     private UploadedFile file;
     private String destino;
+    private Date FechaNacimiento;
 
     protected void setEmbeddableKeys() {
     }
@@ -61,6 +63,14 @@ public class ControladorFormularioRegistro extends ControladorInicial implements
 
     public void setSesion(CSesion sesion) {
         this.sesion = sesion;
+    }
+
+    public Date getFechaNacimiento() {
+        return FechaNacimiento;
+    }
+
+    public void setFechaNacimiento(Date FechaNacimiento) {
+        this.FechaNacimiento = FechaNacimiento;
     }
 
     public UploadedFile getFile() {
@@ -105,11 +115,13 @@ public class ControladorFormularioRegistro extends ControladorInicial implements
         try {
             nuevoImagen();
             this.selected.setAdministra(0);
+            this.selected.setFechaNacimiento(DigestUtils.md5Hex(this.FechaNacimiento.toString()));
             this.ejbFacadeUsuario.create(selected);
             this.sesion.setUltimaSesion(new Date());
+            this.sesion.setContrasenia(DigestUtils.md5Hex(this.sesion.getContrasenia()));            
             this.ejbFacadeSesion.create(sesion);
             for (CGrupoDeInvestigacion grupo : gruposUsuario) {
-                this.ejbFacadeUsuarioGI.create(new CuUsuarioGi(ejbFacadeUsuarioGI.maximoValor()+1, grupo, selected));
+                this.ejbFacadeUsuarioGI.create(new CuUsuarioGi(ejbFacadeUsuarioGI.maximoValor()+1, grupo, selected, "Integrante"));
             }
             ControladorInicial ci = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class);
             ci.setUsuario(selected);

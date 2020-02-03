@@ -1,13 +1,14 @@
 package co.edu.unicartagena.directorio.controlador.sesion;
 
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
+import co.edu.unicartagena.directorio.modelo.logica.CProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
 import co.edu.unicartagena.directorio.modelo.logica.CReconocimiento;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoLinea;
+import co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoPublicacion;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
-import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioProyecto;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ import javax.faces.context.FacesContext;
  */
 @ManagedBean(name = "cControladoraGrupo")
 @ViewScoped
-public class CControladoraGrupo implements Serializable {
+public class CControladoraGrupo extends ControladorInicial implements Serializable {
 
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade ejbFacadeGrupo;
@@ -34,13 +35,13 @@ public class CControladoraGrupo implements Serializable {
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoLineaFacade ejbFacadeGrupoLinea;
     @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;
-    @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CReconocimientoFacade ejbFacadeReconocimiento;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioProyectoFacade ejbFacadeUsuarioProyecto;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoPublicacionFacade ejbFacadeGrupoPublicacion;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoProyectoFacade ejbFacadeGrupoProyecto;
 
     private String codigo;
     private CGrupoDeInvestigacion grupo;
@@ -51,14 +52,17 @@ public class CControladoraGrupo implements Serializable {
     private List<CuUsuarioGi> unionesUGI = null;
     private List<CuGrupoLinea> unionesGL = null;
     private List<CReconocimiento> reconocimientos = null;
-    private List<CuUsuarioProyecto> unionesUPr = null;
+    private List<CProyecto> unionesUPr = null;
+    private FacesContext context = FacesContext.getCurrentInstance();
 
     public CControladoraGrupo() {
         this.codigo = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("cod");
     }
 
     @PostConstruct
+    @Override
     public void init() {
+        this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
     }
 
     public String getCodigo() {
@@ -133,7 +137,9 @@ public class CControladoraGrupo implements Serializable {
                 }
             }
         }
-        Collections.sort(articulos);
+        if (!this.renderizarReporte()) {
+            Collections.sort(articulos);
+        }
         return articulos;
     }
 
@@ -150,7 +156,9 @@ public class CControladoraGrupo implements Serializable {
                 }
             }
         }
-        Collections.sort(libros);
+        if (!this.renderizarReporte()) {
+            Collections.sort(libros);
+        }
         return libros;
     }
 
@@ -167,7 +175,9 @@ public class CControladoraGrupo implements Serializable {
                 }
             }
         }
-        Collections.sort(capituloLibros);
+        if (!this.renderizarReporte()) {
+            Collections.sort(capituloLibros);
+        }
         return capituloLibros;
     }
 
@@ -194,21 +204,20 @@ public class CControladoraGrupo implements Serializable {
         this.reconocimientos = reconocimientos;
     }
 
-    public List<CuUsuarioProyecto> getUnionesUPr() {
+    public List<CProyecto> getUnionesUPr() {
         if (unionesUPr == null) {
             unionesUPr = new ArrayList<>();
-            for (CuUsuarioGi unionesUGI1 : getUnionesUGI()) {
-                for (CuUsuarioProyecto usuarioProyecto : ejbFacadeUsuarioProyecto.findAll()) {
-                    if (usuarioProyecto.getIdUsuarioUPr().getCodigo().equals(unionesUGI1.getCodigoUsuario().getCodigo())) {
-                        unionesUPr.add(usuarioProyecto);
-                    }
-                }
+            for (CuGrupoProyecto cuGrupoProyecto : this.ejbFacadeGrupoProyecto.proyectosGrupo(this.codigo)) {
+                unionesUPr.add(cuGrupoProyecto.getIdProyectoGPr());
             }
+        }
+        if (!this.renderizarReporte()) {
+            Collections.sort(unionesUPr);
         }
         return unionesUPr;
     }
 
-    public void setUnionesUPr(List<CuUsuarioProyecto> unionesUPr) {
+    public void setUnionesUPr(List<CProyecto> unionesUPr) {
         this.unionesUPr = unionesUPr;
     }
 

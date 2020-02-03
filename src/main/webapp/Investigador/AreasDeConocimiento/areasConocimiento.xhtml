@@ -10,6 +10,15 @@
             <ui:define name="pageTitle">
                 Áreas de conocimiento
             </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Áreas de conocimiento" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
             <ui:define name="content">
                 <h:form id="AreaListForm">
                     <p:dataTable id="datalist" value="#{cControladoraAreaDeConocimiento.items}" var="item"
@@ -21,6 +30,9 @@
                                  >
                         <p:ajax event="rowSelect"   update="deleteButton"/>
                         <p:ajax event="rowUnselect" update="deleteButton"/>
+                        <f:facet name="header">
+                            Áreas de conocimiento: #{cControladoraAreaDeConocimiento.items.size()}
+                        </f:facet>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="Áreas de conocimiento"/>
@@ -35,11 +47,12 @@
                     </p:dataTable>
                 </h:form>
                 <h:form id="AreaCreateForm">
+                    <br/>
                     <h2 style="text-align: center">Áreas de conocimiento</h2>
                     <hr/>
                     <p:outputPanel>
                         <p align="justify">
-                            Aquí están registrados sus Áreas de conocimiento. Para ingresar una nueva, eliga alguna del menu de abajo y luego presione "Insertar área", si desea eliminar, seleccione en la tabla de ariba y luego presione "Eliminar".                            
+                            Aquí están registrados sus áreas de conocimiento. Para ingresar una nueva, seleccione en el menu de abajo y luego presione "Insertar área", si desea eliminar, seleccione en la tabla de ariba y luego presione "Eliminar".                            
                         </p> 
                     </p:outputPanel>
                     <h:panelGrid columns="2" cellspacing="5" width="100%">

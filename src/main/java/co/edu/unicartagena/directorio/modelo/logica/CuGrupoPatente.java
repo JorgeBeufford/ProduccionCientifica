@@ -45,6 +45,12 @@ public class CuGrupoPatente implements Serializable {
     public CuGrupoPatente() {
     }
 
+    public CuGrupoPatente(Integer idGPA, CGrupoDeInvestigacion idGrupoGPA, CPatente idPatenteGPA) {
+        this.idGPA = idGPA;
+        this.idGrupoGPA = idGrupoGPA;
+        this.idPatenteGPA = idPatenteGPA;
+    }
+
     public CuGrupoPatente(Integer idGPA) {
         this.idGPA = idGPA;
     }

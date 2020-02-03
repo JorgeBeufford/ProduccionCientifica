@@ -6,6 +6,7 @@
 package co.edu.unicartagena.directorio.modelo.persistencia;
 
 import co.edu.unicartagena.directorio.modelo.logica.CuContenidoEspecialidad;
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
@@ -44,5 +45,19 @@ public class CuContenidoEspecialidadFacade extends AbstractFacade<CuContenidoEsp
         } else {
             return 0;
         }
+    }
+    
+    public List<CuContenidoEspecialidad> especialidadesContenido(int id) {
+        List<CuContenidoEspecialidad> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuContenidoEspecialidad c JOIN c.idContenidoCE u WHERE u.idContenido = :id";
+            Query query = em.createQuery(consulta, CuContenidoEspecialidad.class);
+            query.setParameter("id", id);
+            resultados= query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
     }
 }

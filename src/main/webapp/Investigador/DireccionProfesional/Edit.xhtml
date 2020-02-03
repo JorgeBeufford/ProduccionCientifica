@@ -20,8 +20,10 @@
                         <p:outputLabel value="#{bundle.EditCDireccionProfesionalLabel_ciudad}" for="ciudad" />
                         <p:inputText id="ciudad" value="#{cDireccionProfesionalController.selected.ciudad}" title="#{bundle.EditCDireccionProfesionalTitle_ciudad}" required="true" requiredMessage="#{bundle.EditCDireccionProfesionalRequiredMessage_ciudad}" class="inputForm"/>
                     </h:panelGrid>
-                    <p:commandButton actionListener="#{cDireccionProfesionalController.update}" value="#{bundle.Save}" update="display,:CDireccionProfesionalListForm,:growl" oncomplete="handleSubmit(args, 'CDireccionProfesionalEditDialog');"/>
-                    <p:commandButton value="#{bundle.Cancel}" onclick="CDireccionProfesionalEditDialog.hide()"/>
+                    <center>
+                        <p:commandButton actionListener="#{cDireccionProfesionalController.update}" value="#{bundle.Save}" update="display,:CDireccionProfesionalListForm,:growl" oncomplete="handleSubmit(args, 'CDireccionProfesionalEditDialog');"/>
+                        <p:commandButton value="#{bundle.Cancel}" onclick="CDireccionProfesionalEditDialog.hide()"/>
+                    </center>
                 </h:panelGroup>
             </h:form>
         </p:dialog>

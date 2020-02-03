@@ -43,6 +43,9 @@
     <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoPatente</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuIaEspecialidad</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioIa</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoContenido</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioContenido</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.schema-generation.database.action" value="create"/>

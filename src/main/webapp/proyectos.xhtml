@@ -18,8 +18,10 @@
                 </h:form>
                 <div class="content">
                     <div id="left">
+                        <br/>
                         <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
-                        <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
+                        <br/>
+                        <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>                        
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
@@ -37,7 +39,7 @@
                                             <h:outputText value="Proyectos"/>
                                         </f:facet>
                                         <h:outputText value="#{item.idProyectoUPr.coautores}"/>
-                                        <b><i><h:outputText value="#{item.idProyectoUPr.titulo}"/></i></b><br/>
+                                        <b><h:outputText value="#{item.idProyectoUPr.titulo}"/></b><br/>
                                         <h:outputText value="#{item.idProyectoUPr.fechaInicio}">
                                             <f:convertDateTime pattern="MM/dd/yyyy"/>
                                         </h:outputText>
@@ -56,7 +58,11 @@
                                             <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idUP})" class="linkInfo" target="_self">
                                                 <i class="icono fas fa-key"></i>
                                                 Palabras clave
-                                            </p:commandLink>                                            
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarGrupos(#{item.idUP})" class="linkInfo" target="_self">
+                                                <i class="icono fas fa-users"></i>
+                                                Grupo(s)
+                                            </p:commandLink>
                                             <p:commandLink oncomplete="mostrarAmagarResum(#{item.idUP})" class="linkInfo" rendered="#{item.idProyectoUPr.resumen !=''}" target="_self">
                                                 <i class="icono far fa-file-alt"></i>
                                                 Resumen
@@ -68,8 +74,17 @@
                                         </h:form>
                                         <div id="palabrasClave-#{item.idUP}" class="infoClave hidden">                                            
                                             <ui:repeat value="#{cControladoraPerfil.palabrasClaveResultadoProyecto(item.idProyectoUPr)}" var="palabraClave">                                            
-                                                <h:link value="#{palabraClave}, "  outcome="#{cControladoraPerfil.buscarPorPalabraClavePublicaciones(palabraClave)}" class="busqueda"/>
+                                                <h:link value="#{palabraClave}, "  outcome="#{cControladoraPerfil.buscarPorPalabraClaveProyectos(palabraClave)}" class="busqueda"/>
                                             </ui:repeat>                                            
+                                        </div>
+                                        <div id="grupos-#{item.idUP}" class="infoClave hidden">
+                                            <ui:repeat value="#{cControladoraPerfil.gruposResultadoProyecto(item.idProyectoUPr)}" var="grupo">
+                                                <li type="disc">
+                                                    <a href="#{cControladoraPerfil.direccionarGrupos(grupo)}" class="busqueda">
+                                                        #{grupo.nombre} 
+                                                    </a>
+                                                </li>
+                                            </ui:repeat>
                                         </div>
                                         <div id="resumen-#{item.idUP}" class="infoClave hidden">
                                             #{item.idProyectoUPr.resumen}

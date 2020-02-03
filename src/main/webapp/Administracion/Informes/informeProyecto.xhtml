@@ -33,26 +33,28 @@
                         <f:facet name="header">
                             <p:outputPanel>                                
                                 <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
-                                <p:columnToggler datasource="listaProyectos" trigger="toggler" />
+                                <p:columnToggler datasource="listaProyectos" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{cProyectoController.onToggle}" />
+                                </p:columnToggler>
                                 <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">
                                     <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
                                     <p:dataExporter type="xls" target="listaProyectos" fileName="Produccion Academica - Proyectos" />
                                 </h:commandLink>
                             </p:outputPanel>
                         </f:facet>
-                        <p:column sortBy="#{item.titulo}">
+                        <p:column sortBy="#{item.titulo}" exportable="#{cProyectoController.list[0]}" filterMatchMode="contains" filterBy="#{item.titulo}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>
                             </f:facet>
                             <h:outputText value="#{item.titulo}"/>
                         </p:column>
-                        <p:column sortBy="#{item.tipo}">
+                        <p:column sortBy="#{item.tipo}" exportable="#{cProyectoController.list[1]}" filterMatchMode="contains" filterBy="#{item.tipo}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_tipo}"/>
                             </f:facet>
                             <h:outputText value="#{item.tipo}"/>
                         </p:column>
-                        <p:column sortBy="#{item.fechaInicio}">
+                        <p:column sortBy="#{item.fechaInicio}" exportable="#{cProyectoController.list[2]}" filterMatchMode="contains" filterBy="#{item.fechaInicio}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_fechaInicio}"/>
                             </f:facet>
@@ -60,7 +62,7 @@
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
-                        <p:column sortBy="#{item.fechaFinal}">
+                        <p:column sortBy="#{item.fechaFinal}" exportable="#{cProyectoController.list[3]}" filterMatchMode="contains" filterBy="#{item.fechaFinal}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_fechaFinal}"/>
                             </f:facet>
@@ -68,49 +70,49 @@
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
-                        <p:column sortBy="#{item.participacion}">
+                        <p:column sortBy="#{item.participacion}" exportable="#{cProyectoController.list[4]}" filterMatchMode="contains" filterBy="#{item.participacion}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_participacion}"/>
                             </f:facet>
                             <h:outputText value="#{item.participacion}"/>
                         </p:column>
-                        <p:column sortBy="#{item.financiado}">
+                        <p:column sortBy="#{item.financiado}" exportable="#{cProyectoController.list[5]}" filterMatchMode="contains" filterBy="#{item.financiado}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_financiado}"/>
                             </f:facet>
                             <p:selectBooleanCheckbox value="#{item.financiado}" disabled="true"/>
                         </p:column>
-                        <p:column sortBy="#{item.fuenteFinanciacion}">
+                        <p:column sortBy="#{item.fuenteFinanciacion}" exportable="#{cProyectoController.list[6]}" filterMatchMode="contains" filterBy="#{item.fuenteFinanciacion}">
                             <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCProyectoTitle_fuenteFinanciacion}"/>
+                                <h:outputText value="Fuente de inanciacion"/>
                             </f:facet>
                             <h:outputText value="#{item.fuenteFinanciacion}"/>
                         </p:column>
-                        <p:column sortBy="#{item.participacionInstitucion}">
+                        <p:column sortBy="#{item.participacionInstitucion}" exportable="#{cProyectoController.list[7]}" filterMatchMode="contains" filterBy="#{item.participacionInstitucion}">
                             <f:facet name="header">
-                                <h:outputText value="#{bundle.ListCProyectoTitle_participacionInstitucion}"/>
+                                <h:outputText value="Participacion de la institución"/>
                             </f:facet>
                             <h:outputText value="#{item.participacionInstitucion}"/>
                         </p:column>
-                        <p:column sortBy="#{item.institucion}">
+                        <p:column sortBy="#{item.institucion}" exportable="#{cProyectoController.list[8]}" filterMatchMode="contains" filterBy="#{item.institucion}">
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCProyectoTitle_institucion}"/>
                             </f:facet>
                             <h:outputText value="#{item.institucion}"/>
                         </p:column>
-                        <p:column sortBy="#{item.numeroCC}">
+                        <p:column sortBy="#{item.numeroCC}" exportable="#{cProyectoController.list[9]}" filterMatchMode="contains" filterBy="#{item.numeroCC}">
                             <f:facet name="header">
                                 <h:outputText value="Numero de contrato"/>
                             </f:facet>
                             <h:outputText value="#{item.numeroCC}"/>
                         </p:column>
-                        <p:column sortBy="#{item.otraInstitucion}">
+                        <p:column sortBy="#{item.otraInstitucion}" exportable="#{cProyectoController.list[10]}" filterMatchMode="contains" filterBy="#{item.otraInstitucion}">
                             <f:facet name="header">
                                 <h:outputText value="Otras intituciones participantes"/>
                             </f:facet>
                             <h:outputText value="#{item.otraInstitucion}"/>
                         </p:column>                        
-                        <p:column sortBy="#{item.coautores}">
+                        <p:column sortBy="#{item.coautores}" exportable="#{cProyectoController.list[11]}" filterMatchMode="contains" filterBy="#{item.coautores}">
                             <f:facet name="header">
                                 <h:outputText value="Autor(es)"/>
                             </f:facet>

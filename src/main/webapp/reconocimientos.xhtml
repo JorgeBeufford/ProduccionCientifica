@@ -7,25 +7,35 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core">
     <h:body>
         <ui:composition template="#{controladorInicial.templateInicial()}">
-            <ui:define name="pageTitle">Reconocimientos - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="pageTitle">Reconocimientos - #{cControladoraPerfil.investigador.displayName()}</ui:define>
             <ui:define name="content">
                 <h:form id="ReconcimientosForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
                         <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
                         <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" url="ficha.xhtml?cod=#{cControladoraPerfil.investigador.codigo}" class="presentacion"/>
-                        <p:menuitem value="Reconcimientos" class="presentacion"/>
+                        <p:menuitem value="Reconocimientos" class="presentacion"/>
                     </p:breadCrumb>
+                </h:form>
+                <div class="content">
                     <div id="left">
+                        <br/>
                         <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <br/>
                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
                     </div>
-                    <div id="right" class="left_content">
+                    <div style="width: 76%">
                         <h:dataTable id="ReconocimientosList" value="#{cControladoraPerfil.reconocimientos}" var="item"
                                      class="table table-striped">
-                            <f:facet name="header">
-                               <h:outputText value="Reconocimientos"/>
-                            </f:facet>
-                            <h:column>                               
+                            <h:column>
+                                <f:facet name="header">
+                                    <h:outputText value="N°"/>
+                                </f:facet>
+                                <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Reconocimientos"/>
+                                </f:facet>
                                 <h:outputText value="#{item.nombre}. Otorgado por #{item.institucion}. "/>
                                 <h:outputText value="#{item.fecha}">
                                     <f:convertDateTime pattern="MM/dd/yyyy" />
@@ -34,7 +44,7 @@
                             </h:column>
                         </h:dataTable>
                     </div>
-                </h:form>
+                </div>
             </ui:define>
         </ui:composition>
     </h:body>

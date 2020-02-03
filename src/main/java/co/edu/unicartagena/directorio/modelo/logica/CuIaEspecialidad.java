@@ -45,6 +45,12 @@ public class CuIaEspecialidad implements Serializable {
     public CuIaEspecialidad() {
     }
 
+    public CuIaEspecialidad(Integer idIAE, CEspecialidad idEspecialidadIAE, CInvestigacionAnimal idInvestigacionIAE) {
+        this.idIAE = idIAE;
+        this.idEspecialidadIAE = idEspecialidadIAE;
+        this.idInvestigacionIAE = idInvestigacionIAE;
+    }
+
     public CuIaEspecialidad(Integer idIAE) {
         this.idIAE = idIAE;
     }

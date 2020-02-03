@@ -22,7 +22,6 @@ public class ControladorLogin extends ControladorInicial implements Serializable
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
     private CSesion selected;
-//    private CUsuario usuario;
 
     @PostConstruct
     @Override

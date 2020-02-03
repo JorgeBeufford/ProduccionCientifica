@@ -16,236 +16,239 @@
                             <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" class="presentacion"/>
                         </p:breadCrumb>
                         <p:accordionPanel dynamic="true" cache="true" multiple="true">
-                            <p:tab title="Datos básicos">
-                                <h:panelGrid columns="3" cellpadding="5" width="100%">
-                                    <p:column style="display: block">
+                            <p:tab title="Datos básicos y producción científica">
+                                <h:panelGrid columns="3" width="100%" cellspacing="20">
+                                    <h:column >
                                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
-                                    </p:column>
-                                    <p:column style="display: block">
-                                        <ul type="none" style="display: list-item; padding: 0">
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h2>#{cControladoraPerfil.investigador.displayName()}</h2>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLabel value="Nacimiento: " style="font-weight: bolder"/>
-                                                <a>#{cControladoraPerfil.investigador.ciudadNacimiento}, </a>
-                                                <a>#{cControladoraPerfil.investigador.provinciaNacimiento}</a>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLabel value="E-mail: " style="font-weight: bolder"/>
-                                                <a href="mailto:#{cControladoraPerfil.investigador.correoInstitucional}" class="perfil">#{cControladoraPerfil.investigador.correoInstitucional}</a>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLink rendered="#{cControladoraPerfil.investigador.cvLAC != null}" value="#{cControladoraPerfil.investigador.cvLAC}" class="perfil" target="_blank">CvLAC</h:outputLink>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLink rendered="#{cControladoraPerfil.investigador.codigoORCID != null}" value="#{cControladoraPerfil.investigador.codigoORCID}" class="perfil" target="_blank">ORCID</h:outputLink>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLink rendered="#{cControladoraPerfil.investigador.authorIDSCOPUS != null}" value="#{cControladoraPerfil.investigador.authorIDSCOPUS}" class="perfil" target="_blank">ID SCOPUS</h:outputLink>
-                                            </li>                                        
-                                        </ul>
-                                    </p:column>
-                                    <p:column style="display: block">
-                                        <ul type="none" style="display: list-item; padding: 0">
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h2>Dirección profesional</h2>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <a>#{cControladoraPerfil.direccion.institucion}</a>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <a>#{cControladoraPerfil.direccion.direccion}</a>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <a>#{cControladoraPerfil.direccion.ciudad}, #{cControladoraPerfil.direccion.provincia}</a>
-                                            </li>
-                                            <li style="display: list-item; padding-bottom: 5px">
-                                                <h:outputLabel value="Grupo(s) de investigación: " style="font-weight: bolder"/>
-                                                <ui:repeat value="#{cControladoraPerfil.unionesUGI}" var="grupo">
-                                                    <ul>
-                                                        <li type="disc">
-                                                            <a href="#{cControladoraPerfil.direccionarGrupos(grupo.codigoGI)}" target="_blank" class="perfil">
-                                                                #{grupo.codigoGI.nombre}
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </ui:repeat>
-                                            </li>
-                                        </ul>
-                                    </p:column>
+                                    </h:column>
+                                    <h:column >                                        
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h2>#{cControladoraPerfil.investigador.displayName()}</h2>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLabel value="Nacimiento: " style="font-weight: bolder"/>
+                                            <a>#{cControladoraPerfil.investigador.ciudadNacimiento}, </a>
+                                            <a>#{cControladoraPerfil.investigador.provinciaNacimiento}</a>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLabel value="E-mail: " style="font-weight: bolder"/>
+                                            <a href="mailto:#{cControladoraPerfil.investigador.correoInstitucional}" class="perfil">#{cControladoraPerfil.investigador.correoInstitucional}</a>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.cvLAC != null}" value="#{cControladoraPerfil.investigador.cvLAC}" class="perfil" target="_blank">CvLAC</h:outputLink>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.codigoORCID != null}" value="#{cControladoraPerfil.investigador.codigoORCID}" class="perfil" target="_blank">ORCID</h:outputLink>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.authorIDSCOPUS != null}" value="#{cControladoraPerfil.investigador.authorIDSCOPUS}" class="perfil" target="_blank">ID SCOPUS</h:outputLink>
+                                        </li>                                                                                
+                                    </h:column>
+                                    <h:column >                                        
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h2>Dirección profesional</h2>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <a>#{cControladoraPerfil.direccion.institucion}</a>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <a>#{cControladoraPerfil.direccion.direccion}</a>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <a>#{cControladoraPerfil.direccion.ciudad}, #{cControladoraPerfil.direccion.provincia}</a>
+                                        </li>
+                                        <li style="display: list-item; padding-bottom: 5px">
+                                            <h:outputLabel value="Grupo(s) de investigación: " style="font-weight: bolder"/>
+                                            <ui:repeat value="#{cControladoraPerfil.unionesUGI}" var="grupo">                                                    
+                                                <li type="disc">
+                                                    <a href="#{cControladoraPerfil.direccionarGrupos(grupo.codigoGI)}" target="_blank" class="perfil">
+                                                        #{grupo.codigoGI.nombre}
+                                                    </a>
+                                                </li>                                                    
+                                            </ui:repeat>
+                                        </li>                                        
+                                    </h:column>
                                 </h:panelGrid>
-                                <p:tab title="Producción Bibliográfica">
-                                    <h:panelGrid columns="3" width="100%">
-                                        <p:column>
-                                            <table class="pou">
-                                                <tbody>
-                                                    <tr>
-                                                        <td><h:link outcome="#{cControladoraPerfil.direccionarArticulos()}" value="Articulos" target="_blank" class="perfil"/></td>
-                                                        <td>#{cControladoraPerfil.articulos.size()}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </p:column>
-                                        <p:column>
-                                            <table class="pou">
-                                                <tbody>
-                                                    <tr>
-                                                        <td><h:link outcome="#{cControladoraPerfil.direccionarLibros()}" value="Libros" target="_blank" class="perfil"/></td>
-                                                        <td>#{cControladoraPerfil.libros.size()}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </p:column>
-                                        <p:column>
-                                            <table class="pou">
-                                                <tbody>
-                                                    <tr>
-                                                        <td><h:link outcome="#{cControladoraPerfil.direccionarCapitulosLibros()}" value="Capitulos de libros" target="_blank" class="perfil"/></td>
-                                                        <td>#{cControladoraPerfil.capituloLibros.size()}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </p:column>
-                                    </h:panelGrid>
-                                </p:tab>
+                                <table width="100%" cellspacing="10" >                                        
+                                    <tbody>
+                                        <tr>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody> 
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarArticulos()}" value="Artículos de revista" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.articulos.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarLibros()}" value="Libros" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.libros.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarCapitulosLibros()}" value="Capitulos de libros" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.capituloLibros.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table> 
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarContenidosImpresos()}" value="Contenido impreso" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.contenidosImpresos.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarContenidosMultimedias()}" value="Contenido multimedia" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.contenidosMultimedias.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarEventoCientificos()}" value="Eventos científicos" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.eventoCientificos.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarTutorias()}" value="Trabajos dirigidos/Tutorías" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.unionesUT.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarProyectos()}" value="Proyectos desarrollados" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.unionesUPr.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="33%">
+                                                <table class="pou">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td align="left"><h:link outcome="#{cControladoraPerfil.direccionarReconocimientos()}" value="Reconocimientos" target="_blank" class="perfil"/></td>
+                                                            <td align="right">#{cControladoraPerfil.reconocimientos.size()}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </p:tab>
-                            <p:tab title="Formación Academica">
-                                <h:panelGrid columns="1">
-                                    <ui:repeat id="TablaFormacion" value="#{cControladoraPerfil.formaciones}" var="formacion">
-                                        <h2 style="display: list-item">
-                                            #{formacion.tipoFormacion}
-                                        </h2>
-                                        <h:outputLabel value="Título obtenido: " style="font-weight : bold;"/>
-                                        <a>#{formacion.tituloObtenido}</a><br/>
-                                        <h:outputLabel value="Periodo de estudio: " style="font-weight : bold;"/>
+                        </p:accordionPanel>
+                        <p:accordionPanel cache="true">
+                            <p:tab title="Formación Académica">
+                                <h:outputText value="No hay formación académica disponible" rendered="#{empty cControladoraPerfil.formaciones}"/>
+                                <ui:repeat id="TablaFormacion" value="#{cControladoraPerfil.formaciones}" var="formacion" rendered="#{!empty cControladoraPerfil.formaciones}">
+                                    <a>                            
+                                        <h:outputText value="#{formacion.tipoFormacion}" style="font-weight : bold;"/><br/>
+                                        <h:outputLabel value="Institución: "/>
+                                        <h:outputText value="#{formacion.institucion}"/><br/>
+                                        <h:outputLabel value="Título obtenido: "/>
+                                        <h:outputText value="#{formacion.tituloObtenido}"/><br/>
+                                        <h:outputLabel value="Periodo de estudio: "/>
                                         <h:outputText value="#{formacion.fechaInicio}">
-                                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                                        </h:outputText>
-                                        <a> - </a>
+                                            <a>
+                                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                                            </a>
+                                        </h:outputText>                            
+                                        -                             
                                         <h:outputText value="#{formacion.fechaFinal}">
-                                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                                            <a>
+                                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                                            </a>
                                         </h:outputText><br/>
-                                        <h:outputLabel value="Trabajo de grado/Tesis: " style="font-weight : bold;"/>
-                                        <a>#{formacion.tesis}</a><br/>
-                                        <h:outputLabel value="Obtenido en: " style="font-weight : bold;"/>
-                                        <h:outputText value="#{formacion.ciudad}, "/>
-                                        <h:outputText value="#{formacion.provincia}"/>
-                                    </ui:repeat>
-                                </h:panelGrid>
+                                        <h:outputLabel value="Trabajo de grado/Tesis: "/>
+                                        <h:outputText value="#{formacion.tesis}"  style="font-weight : bold;"/><br/>
+                                        <h:outputLabel value="Obtenido en: "/>
+                                        <a>#{formacion.ciudad}, #{formacion.provincia}</a>
+                                    </a>
+                                    <br/>
+                                    <br/>
+                                </ui:repeat>                                                                   
                             </p:tab>
+                        </p:accordionPanel>
+                        <p:accordionPanel cache="true">
                             <p:tab title="Experiencia profesional">
-                                <h:panelGrid columns="1">
-                                    <h:dataTable id="TablaExperiencia" value="#{cControladoraPerfil.experiencias}" var="experiencia">
-                                        <h:column class="column">
-                                            <h2 style="display: list-item">
-                                                #{experiencia.institucion}
-                                            </h2>
-                                            <h:outputLabel value="Cargo: " style="font-weight : bold;"/>
-                                            <a>#{experiencia.descripcion}</a><br/>
-                                            <h:outputLabel value="Periodo de experiencia: " style="font-weight : bold;"/>
-                                            <h:outputText style="display: inline-block" value="#{experiencia.fechaInicio}">
+                                <h:outputText value="No hay experiencia profesional disponible" rendered="#{empty cControladoraPerfil.experiencias}"/>
+                                <ui:repeat id="TablaExperiencia" value="#{cControladoraPerfil.experiencias}" var="experiencia" rendered="#{!empty cControladoraPerfil.experiencias}">
+                                    <a>
+                                        <h:outputText value="#{experiencia.descripcion}" style="font-weight : bold;"/><br/>
+                                        <h:outputLabel value="Institución: " />
+                                        <h:outputText value="#{experiencia.institucion}"/><br/>                                                  
+                                        <h:outputLabel value="Periodo de experiencia: "/>
+                                        <h:outputText style="display: inline-block" value="#{experiencia.fechaInicio}">
+                                            <a>
                                                 <f:convertDateTime pattern="MM/dd/yyyy" />
-                                            </h:outputText>
-                                            <a> - </a>
-                                            <h:outputText value="#{experiencia.fechaFinal}">
+                                            </a>
+                                        </h:outputText>
+                                        - 
+                                        <h:outputText value="#{experiencia.fechaFinal}">
+                                            <a>
                                                 <f:convertDateTime pattern="MM/dd/yyyy" />
-                                            </h:outputText>
-                                        </h:column>
-                                    </h:dataTable>
-                                </h:panelGrid>
+                                            </a>
+                                        </h:outputText>
+                                    </a>              
+                                </ui:repeat>
                             </p:tab>
+                        </p:accordionPanel>
+                        <p:accordionPanel>
                             <p:tab title="Líneas de investigación">
-                                <ul>
-                                    <h:dataTable value="#{cControladoraPerfil.unionesUL}" var="linea">
-                                        <h:column>
-                                            <li type="disc">#{linea.idLineaUL.nombre}</li>
-                                        </h:column>
-                                    </h:dataTable>
-                                </ul> 
+                                <h:outputText value="No hay línea de investigación disponible" rendered="#{empty cControladoraPerfil.unionesUL}"/>
+                                <ui:repeat value="#{cControladoraPerfil.unionesUL}" var="linea" rendered="#{!empty cControladoraPerfil.unionesUL}">
+                                    <li type="disc">#{linea.idLineaUL.nombre}</li>         
+                                </ui:repeat>                                 
                             </p:tab>
+                        </p:accordionPanel>
+                        <p:accordionPanel>
                             <p:tab title="Áreas de conocimientos">
-                                <h:dataTable value="#{cControladoraPerfil.unionesUE}" var="especialidad">
-                                    <h:column>
-                                        <li type="disc">#{especialidad.idEspecialidadUE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadUE.idArea.nombre} - #{especialidad.idEspecialidadUE.nombre}</li>
-                                    </h:column>
-                                </h:dataTable>
+                                <h:outputText value="No hay área de conocimiento disponible" rendered="#{empty cControladoraPerfil.unionesUE}"/>
+                                <ui:repeat value="#{cControladoraPerfil.unionesUE}" var="especialidad" rendered="#{!empty cControladoraPerfil.unionesUE}">                                    
+                                    <li type="disc">#{especialidad.idEspecialidadUE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadUE.idArea.nombre} - #{especialidad.idEspecialidadUE.nombre}</li>                                    
+                                </ui:repeat>
                             </p:tab>
+                        </p:accordionPanel>
+                        <p:accordionPanel>
                             <p:tab title="Idiomas">
-                                <h:dataTable value="#{cControladoraPerfil.unionesUI}" var="idioma">
-                                    <h:column>
-                                        <li type="disc">#{idioma.idIdiomaUI.lengua}</li>
-                                    </h:column>
-                                </h:dataTable>
-                            </p:tab>
-                            <p:tab title="Apropiación Social y Circulación del Conocimiento">
-                                <h:panelGrid columns="3" width="100%">
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarContenidosImpresos()}" value="Contenido impreso" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.contenidosImpresos.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarContenidosMultimedias()}" value="Contenido multimedia" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.contenidosMultimedias.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarEventoCientificos()}" value="Eventos científicos" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.eventoCientificos.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                </h:panelGrid>
-                            </p:tab>
-
-                            <p:tab title="Formación en Recursos Humanos y Proyectos">
-                                <h:panelGrid columns="3" width="100%">
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarTutorias()}" value="Trabajos dirigidos/Tutorías" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.unionesUT.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarProyectos()}" value="Proyectos desarrollados" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.unionesUPr.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                    <p:column>
-                                        <table class="pou">
-                                            <tbody>
-                                                <tr>
-                                                    <td><h:link outcome="#{cControladoraPerfil.direccionarReconocimientos()}" value="Reconocimientos" target="_blank" class="perfil"/></td>
-                                                    <td>#{cControladoraPerfil.reconocimientos.size()}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </p:column>
-                                </h:panelGrid>
+                                <h:outputText value="No hay idioma disponible" rendered="#{empty cControladoraPerfil.unionesUI}"/>
+                                <ui:repeat value="#{cControladoraPerfil.unionesUI}" var="idioma" rendered="#{!empty cControladoraPerfil.unionesUI}">
+                                    <li type="disc">#{idioma.idIdiomaUI.lengua}</li>
+                                </ui:repeat>
                             </p:tab>
                         </p:accordionPanel>
                     </p:outputPanel>

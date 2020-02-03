@@ -50,6 +50,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CContenido.findByDoiId", query = "SELECT c FROM CContenido c WHERE c.doiId = :doiId"),
     @NamedQuery(name = "CContenido.findByIdContenido", query = "SELECT c FROM CContenido c WHERE c.idContenido = :idContenido")})
 public class CContenido implements Serializable, Comparable<CContenido> {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idContenidoEC")
+    private List<CuUsuarioContenido> cuUsuarioContenidoList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idContenidoGC")
+    private List<CuGrupoContenido> cuGrupoContenidoList;
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
@@ -110,6 +114,8 @@ public class CContenido implements Serializable, Comparable<CContenido> {
     @Size(max = 65535)
     @Column(name = "Coautores")
     private String coautores;
+    @Column(name = "Resumen")
+    private String resumen;
     @Id
     @Basic(optional = false)
     @NotNull
@@ -117,13 +123,28 @@ public class CContenido implements Serializable, Comparable<CContenido> {
     private Integer idContenido;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idContenidoCE")
     private List<CuContenidoEspecialidad> cuContenidoEspecialidadList;
-    @JoinColumn(name = "Id_Usuario", referencedColumnName = "Codigo")
-    @ManyToOne(optional = false)
-    private CUsuario idUsuario;
 
     public CContenido() {
     }
 
+    public CContenido(Integer idContenido, CContenido contenido){
+        this.idContenido = idContenido;
+        this.tipoContenido = contenido.getTipoContenido();
+        this.tipoProducto = contenido.getTipoProducto();
+        this.nombre = contenido.getNombre();
+        this.ambito = contenido.getAmbito();
+        this.fecha = contenido.getFecha();
+        this.medio = contenido.getMedio();
+        this.institucion = contenido.getInstitucion();
+        this.lugar = contenido.getLugar();
+        this.link = contenido.getLink();
+        this.duracion = contenido.getDuracion();
+        this.entidadEmisora = contenido.getEntidadEmisora();
+        this.doiId = contenido.getDoiId();
+        this.palabrasClave = contenido.getPalabrasClave();
+        this.resumen = contenido.getResumen();
+    }
+    
     public CContenido(Integer idContenido) {
         this.idContenido = idContenido;
     }
@@ -260,6 +281,14 @@ public class CContenido implements Serializable, Comparable<CContenido> {
         this.idContenido = idContenido;
     }
 
+    public String getResumen() {
+        return resumen;
+    }
+
+    public void setResumen(String resumen) {
+        this.resumen = resumen;
+    }
+
     @XmlTransient
     public List<CuContenidoEspecialidad> getCuContenidoEspecialidadList() {
         return cuContenidoEspecialidadList;
@@ -267,14 +296,6 @@ public class CContenido implements Serializable, Comparable<CContenido> {
 
     public void setCuContenidoEspecialidadList(List<CuContenidoEspecialidad> cuContenidoEspecialidadList) {
         this.cuContenidoEspecialidadList = cuContenidoEspecialidadList;
-    }
-
-    public CUsuario getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(CUsuario idUsuario) {
-        this.idUsuario = idUsuario;
     }
 
     @Override
@@ -311,6 +332,24 @@ public class CContenido implements Serializable, Comparable<CContenido> {
         } else {
             return 1;
         }
+    }
+
+    @XmlTransient
+    public List<CuUsuarioContenido> getCuUsuarioContenidoList() {
+        return cuUsuarioContenidoList;
+    }
+
+    public void setCuUsuarioContenidoList(List<CuUsuarioContenido> cuUsuarioContenidoList) {
+        this.cuUsuarioContenidoList = cuUsuarioContenidoList;
+    }
+
+    @XmlTransient
+    public List<CuGrupoContenido> getCuGrupoContenidoList() {
+        return cuGrupoContenidoList;
+    }
+
+    public void setCuGrupoContenidoList(List<CuGrupoContenido> cuGrupoContenidoList) {
+        this.cuGrupoContenidoList = cuGrupoContenidoList;
     }
 
 }

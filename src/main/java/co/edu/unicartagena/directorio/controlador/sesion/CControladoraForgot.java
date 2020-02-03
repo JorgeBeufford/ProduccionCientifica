@@ -6,48 +6,66 @@
 package co.edu.unicartagena.directorio.controlador.sesion;
 
 import co.edu.unicartagena.directorio.modelo.logica.CSesion;
+import java.io.IOException;
 import java.io.Serializable;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
-import javax.inject.Named;
-import javax.enterprise.context.RequestScoped;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.SessionScoped;
+import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.primefaces.PrimeFaces;
 
 /**
  *
  * @author JORGE HERNANDEZ
  */
-@Named(value = "cControladoraForgot")
-@RequestScoped
-public class CControladoraForgot extends ControladorInicial implements Serializable{
+@ManagedBean(name = "cControladoraForgot")
+@SessionScoped
+public class CControladoraForgot extends ControladorInicial implements Serializable {
 
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CSesionFacade ejbFacadeSesion;
-    
+
     private FacesContext context = FacesContext.getCurrentInstance();
-    private String contrasenia;
-    
+    private CSesion sesion;
+
     public CControladoraForgot() {
     }
-    
+
     @PostConstruct
     @Override
     public void init() {
         this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
+        this.sesion = this.usuario.getCSesion();
     }
 
-    public String getContrasenia() {
-        return contrasenia;
+    public CSesion getSesion() {
+        return sesion;
     }
 
-    public void setContrasenia(String contrasenia) {
-        this.contrasenia = contrasenia;
+    public void setSesion(CSesion sesion) {
+        this.sesion = sesion;
     }
-    public void cambiarContraseña(){
-        CSesion sesion = ejbFacadeSesion.find(this.usuario.getCodigo());
-        sesion.setContrasenia(contrasenia);
-        ejbFacadeSesion.edit(sesion);
+
+    public void cambiarContraseña() throws InterruptedException {
+        this.sesion.setContrasenia(DigestUtils.md5Hex(this.sesion.getContrasenia()));
+        ejbFacadeSesion.edit(this.sesion);
+        FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_INFO, "Contraseña cambiada", "Por favor vuelva a iniciar sesión");
+        PrimeFaces.current().dialog().showMessageDynamic(message);
+//        Thread.sleep(4000);
         this.cerrarSesion();
     }
-    
+
+    public void cancelar() {
+        try {
+            FacesContext.getCurrentInstance().getExternalContext().redirect("index");
+        } catch (IOException ex) {
+            Logger.getLogger(CControladoraForgot.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
 }

@@ -6,6 +6,7 @@
 package co.edu.unicartagena.directorio.modelo.logica;
 
 import java.io.Serializable;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
@@ -92,18 +93,29 @@ public class CPatente implements Serializable {
     @Lob
     @Size(min = 1, max = 65535)
     @Column(name = "Institucion")
-    private String institucion;
-    @Basic(optional = false)
-    @NotNull
+    private String institucion;        
     @Lob
     @Size(min = 1, max = 65535)
     @Column(name = "Gaceta")
     private String gaceta;
+    @Column(name ="Inventores")
+    private String inventores;
+    @Column(name = "Palabras_Clave")
+    private String palabrasClave;
+    @Column(name = "Descripcion")
+    private String descripcion;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPatentePU")
     private List<CuUsuarioPatente> cuUsuarioPatenteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPatenteEP")
     private List<CuPatenteEspecialidad> cuPatenteEspecialidadList;
 
+    public String APA(){
+        Calendar fecha = Calendar.getInstance();
+        fecha.setTime(this.fechaSolicitud);
+        return this.inventores + "(" + fecha.get(Calendar.YEAR) + "). Patente N°." + this.numPatente + ". " + this.pais 
+                + ". " + this.institucion + ".";
+    }
+    
     public CPatente() {
     }
 
@@ -202,6 +214,30 @@ public class CPatente implements Serializable {
 
     public void setGaceta(String gaceta) {
         this.gaceta = gaceta;
+    }
+
+    public String getInventores() {
+        return inventores;
+    }
+
+    public void setInventores(String inventores) {
+        this.inventores = inventores;
+    }
+
+    public String getPalabrasClave() {
+        return palabrasClave;
+    }
+
+    public void setPalabrasClave(String palabrasClave) {
+        this.palabrasClave = palabrasClave;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     @XmlTransient

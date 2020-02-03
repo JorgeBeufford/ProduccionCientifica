@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
+            <ui:define name="pageTitle">
+                Variedad Vegetal - Directorio Investigativo Institucional de la Universidad de Cartagena
+            </ui:define>
+
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Variedad Vegetal" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="VariedadVegetalListForm">
+                    <p:dataTable id="datalist" value="#{controladorVariedadVegetal.items}" var="item"
+                                 selectionMode="single" selection="#{controladorVariedadVegetal.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.idUIA}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+                        <f:facet name="header">
+                            Nuevas Variedades Vegetales: #{controladorVariedadVegetal.items.size()}
+                        </f:facet>
+                        <p:ajax event="rowSelect"   update="editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="editButton deleteButton"/>
+                        <p:column headerText="Nueva Variedad Vegetal">
+                            <a>                                
+                                <h:outputText value="#{item.idInvestigacionUIA.nombre}" style="font-weight : bold;"/><br/>
+                                <h:outputLabel value="Fecha: "/>
+                                <h:outputText value="#{item.idInvestigacionUIA.anio}">
+                                    <a>
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </a>
+                                </h:outputText><br/>
+                                <h:outputLabel value="Tipo de ciclo:"/>
+                                <h:outputText value="#{item.idInvestigacionUIA.tipoCiclo}"/>
+                                <h:outputLabel value="Ciudad: "/>                            
+                                <h:outputText value="#{item.idInvestigacionUIA.ciudad}"/><br/>
+                                <h:outputLabel value="Estado de Solicitud: "/>
+                                <h:outputText value="#{item.idInvestigacionUIA.estadoSolicitud}"/><br/>
+                                <h:outputLabel value="Institución Patrocinadora: "/>
+                                <h:outputText value="#{item.idInvestigacionUIA.institucion}"/><br/>     
+                            </a>
+                        </p:column>
+                        <f:facet name="footer">                            
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="Editar" update=":VariedadVegetalEditForm" disabled="#{empty controladorVariedadVegetal.selected}" actionListener="#{controladorVariedadVegetal.setRenderEdit(true)}" oncomplete="location.reload();"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorVariedadVegetal.eliminar()}" update=":growl,datalist" disabled="#{empty controladorVariedadVegetal.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{controladorVariedadVegetal.selected.idInvestigacionUIA.nombre}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
+                        </f:facet>
+                    </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
+                </h:form>
+                <h:form id="VariedadVegetalCreateForm" rendered="#{controladorVariedadVegetal.renderCreate}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Nueva Variedad Vegetal</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación ingrese los datos de la nueva variedad vegetal. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Variedad Vegetal".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">                                                        
+                            <p:outputLabel value="Nombre de la nueva variedad vegetal" for="nombre" />
+                            <p:inputText id="nombre" value="#{controladorVariedadVegetal.variedadVegetal.nombre}" title="#{bundle.CreateCInvestigacionAnimalTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCInvestigacionAnimalRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="Fecha" for="anio" />
+                            <p:calendar id="anio" pattern="MM/dd/yyyy" value="#{controladorVariedadVegetal.variedadVegetal.anio}" title="#{bundle.EditCInvestigacionAnimalTitle_anio}" required="true" requiredMessage="#{bundle.EditCInvestigacionAnimalRequiredMessage_anio}" showOn="button" yearRange="1900:c+0" navigator="true"/>                            
+                            <p:outputLabel value="#{bundle.CreateCInvestigacionAnimalLabel_ciudad}" for="ciudad" />
+                            <p:inputText id="ciudad" value="#{controladorVariedadVegetal.variedadVegetal.ciudad}" title="#{bundle.CreateCInvestigacionAnimalTitle_ciudad}" class="inputForm"/>
+                            <p:outputLabel for="tipoCiclo" value="Tipo de ciclo"/>
+                            <p:selectOneMenu id="tipoCiclo" value="#{controladorVariedadVegetal.variedadVegetal.tipoCiclo}" class="inputForm">
+                                <f:selectItem itemLabel="Corto" itemValue="Corto"/>
+                                <f:selectItem itemLabel="Largo" itemValue="Largo"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Estado de la Solicitud" for="estadoSolicitud" />
+                            <p:selectOneMenu id="estadoSolicitud" value="#{controladorVariedadVegetal.variedadVegetal.estadoSolicitud}">
+                                <f:selectItem itemLabel="En Proceso" itemValue="En Proceso"/>
+                                <f:selectItem itemLabel="Obtenida" itemValue="Obtenida"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Institución patrocinadora" for="institucion" />
+                            <p:inputText id="institucion" value="#{controladorVariedadVegetal.variedadVegetal.institucion}" title="#{bundle.CreateCInvestigacionAnimalTitle_institucion}" class="inputForm"/>
+                            <p:outputLabel value="Sitio web URL" for="link" />
+                            <p:inputTextarea rows="4" cols="30" id="link" value="#{controladorVariedadVegetal.variedadVegetal.link}" title="#{bundle.CreateCInvestigacionAnimalTitle_link}" class="inputForm"/>                            
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorVariedadVegetal.variedadVegetal.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorVariedadVegetal.variedadVegetal.resumen}" class="inputFormtext"/>
+                            <p:outputLabel for="txtCoautores" value="Coautores"/>
+                            <p:autoComplete id="txtCoautores" value="#{controladorVariedadVegetal.coautores}" completeMethod="#{controladorVariedadVegetal.completeCoautor}" multiple="true"
+                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
+                                            minQueryLength="3">
+                                <h:outputText value="#{coautor.displayName}"/>
+                            </p:autoComplete>
+                            <h:panelGrid cellspacing="5">
+                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:selectOneMenu id="txtGranArea" value="@@@" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                    <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
+                                    <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                    <p:ajax update="txtArea txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtArea" value="#{controladorVariedadVegetal.area}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladorVariedadVegetal.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <p:ajax update="txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtEspecialidad" value="#{controladorVariedadVegetal.especilidad}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
+                                    <f:selectItems value="#{controladorVariedadVegetal.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{controladorVariedadVegetal.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:autoComplete id="txtEspecialidades" value="#{controladorVariedadVegetal.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                                            itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
+                            </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorVariedadVegetal.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{controladorVariedadVegetal.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
+                        </h:panelGrid>                        
+                    </h:panelGroup>
+                    <hr/>
+                    <br/>
+                    <p:commandButton actionListener="#{controladorVariedadVegetal.crear()}" value="Registrar Variedad Vegetal" update="VariedadVegetalCreateForm,:VariedadVegetalListForm:datalist,:growl"/>
+                    <p:commandButton value="Cancelar" type="reset"/>
+                </h:form>
+                <h:form id="VariedadVegetalEditForm" rendered="#{controladorVariedadVegetal.renderEdit}">
+                    <h:panelGroup>
+                        <br/>
+                        <h2 style="text-align: center">Editar Variedad Vegetal</h2>
+                        <hr/>
+                        <p:outputPanel>
+                            <p align="justify">
+                                A continuación edite los datos de la raza animal. 
+                                Recuerde que los campos marcados con asterisco (*) son obligatorios.<br/>                                
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Editar Variedad Vegetal".
+                            </p>                            
+                        </p:outputPanel>
+                        <br/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">                                                        
+                            <p:outputLabel value="Nombre de la nueva raza" for="nombre" />
+                            <p:inputText id="nombre" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.nombre}" title="#{bundle.CreateCInvestigacionAnimalTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCInvestigacionAnimalRequiredMessage_nombre}" class="inputForm"/>
+                            <p:outputLabel value="Fecha" for="anio" />
+                            <p:calendar id="anio" pattern="MM/dd/yyyy" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.anio}" title="#{bundle.EditCInvestigacionAnimalTitle_anio}" required="true" requiredMessage="#{bundle.EditCInvestigacionAnimalRequiredMessage_anio}" showOn="button" yearRange="1900:c+0" navigator="true"/>                            
+                            <p:outputLabel value="#{bundle.CreateCInvestigacionAnimalLabel_ciudad}" for="ciudad" />
+                            <p:inputText id="ciudad" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.ciudad}" title="#{bundle.CreateCInvestigacionAnimalTitle_ciudad}" class="inputForm"/>
+                            <p:outputLabel id="estadoSolicitud" value="Estado de la Solicitud" for="estadoSolicitud" />
+                            <p:selectOneMenu value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.estadoSolicitud}">
+                                <f:selectItem itemLabel="En Proceso" itemValue="En Proceso"/>
+                                <f:selectItem itemLabel="Obtenida" itemValue="Obtenida"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Institución patrocinadora" for="institucion" />
+                            <p:inputText id="institucion" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.institucion}" title="#{bundle.CreateCInvestigacionAnimalTitle_institucion}" class="inputForm"/>
+                            <p:outputLabel value="Sitio web URL" for="link" />
+                            <p:inputTextarea rows="4" cols="30" id="link" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.link}" title="#{bundle.CreateCInvestigacionAnimalTitle_link}" class="inputForm"/>                           
+                        </h:panelGrid>
+                        <br/>
+                        <h2 style="text-align: center">Generalidades</h2>
+                        <hr/>
+                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="txtPCs" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.palabrasClave}" class="inputFormtext"/>
+                            <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorVariedadVegetal.selected.idInvestigacionUIA.resumen}" class="inputFormtext"/>                            
+                        </h:panelGrid>                        
+                    </h:panelGroup>
+                    <hr/>
+                    <br/>
+                    <p:commandButton actionListener="#{controladorVariedadVegetal.editar()}" value="Editar Variedad Vegetal" update="VariedadVegetalEditForm,:VariedadVegetalListForm:datalist,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton value="Cancelar" actionListener="#{controladorVariedadVegetal.setRenderEdit(false)}" update="VariedadVegetalCreateForm" onclick="location.reload();"/>
+                </h:form>
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

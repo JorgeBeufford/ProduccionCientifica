@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="CuGrupoProyectoCreateDlg" widgetVar="CuGrupoProyectoCreateDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.CreateCuGrupoProyectoTitle}">
+            <h:form id="CuGrupoProyectoCreateForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{cuGrupoProyectoController.selected != null}">
+                        <p:outputLabel value="#{bundle.CreateCuGrupoProyectoLabel_idGPr}" for="idGPr" />
+                        <p:inputText id="idGPr" value="#{cuGrupoProyectoController.selected.idGPr}" title="#{bundle.CreateCuGrupoProyectoTitle_idGPr}" required="true" requiredMessage="#{bundle.CreateCuGrupoProyectoRequiredMessage_idGPr}"/>
+                        <p:outputLabel value="#{bundle.CreateCuGrupoProyectoLabel_idGrupoGPr}" for="idGrupoGPr" />
+                        <p:selectOneMenu id="idGrupoGPr" value="#{cuGrupoProyectoController.selected.idGrupoGPr}" required="true" requiredMessage="#{bundle.EditCuGrupoProyectoRequiredMessage_idGrupoGPr}">
+                            <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectOne}"
+                                           var="idGrupoGPrItem"
+                                           itemValue="#{idGrupoGPrItem}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCuGrupoProyectoLabel_idProyectoGPr}" for="idProyectoGPr" />
+                        <p:selectOneMenu id="idProyectoGPr" value="#{cuGrupoProyectoController.selected.idProyectoGPr}" required="true" requiredMessage="#{bundle.EditCuGrupoProyectoRequiredMessage_idProyectoGPr}">
+                            <f:selectItems value="#{cProyectoController.itemsAvailableSelectOne}"
+                                           var="idProyectoGPrItem"
+                                           itemValue="#{idProyectoGPrItem}"/>
+                        </p:selectOneMenu>
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{cuGrupoProyectoController.create}" value="#{bundle.Save}" update="display,:CuGrupoProyectoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CuGrupoProyectoCreateDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="CuGrupoProyectoCreateDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

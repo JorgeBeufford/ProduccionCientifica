@@ -9,10 +9,13 @@ import co.edu.unicartagena.directorio.modelo.logica.CContenido;
 import javax.inject.Named;
 import javax.enterprise.context.SessionScoped;
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.faces.context.FacesContext;
+import org.primefaces.event.ToggleEvent;
+import org.primefaces.model.Visibility;
 
 /**
  *
@@ -22,15 +25,17 @@ import javax.faces.context.FacesContext;
 @SessionScoped
 public class CControladoraInformeContenidoMultimedia extends ControladorInicial implements Serializable  {
 
-
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CContenidoFacade ejbFacade;
+    
     private List<CContenido> items = null;
+    private List<Boolean> list;
     
     @PostConstruct
     @Override
     public void init() {
         this.usuario = FacesContext.getCurrentInstance().getApplication().evaluateExpressionGet(FacesContext.getCurrentInstance(), "#{controladorInicial}", ControladorInicial.class).getUsuario();
+        list = Arrays.asList(true, true, true, true, true, true, true, true, true, true);
     }
 
     public List<CContenido> getItems() {
@@ -44,4 +49,16 @@ public class CControladoraInformeContenidoMultimedia extends ControladorInicial 
         this.items = items;
     }
     
+    public void onToggle(ToggleEvent e) {
+        list.set((Integer) e.getData(), e.getVisibility() == Visibility.VISIBLE);
+    }
+
+    public List<Boolean> getList() {
+        return list;
+    }
+
+    public void setList(List<Boolean> list) {
+        this.list = list;
+    }
+        
 }

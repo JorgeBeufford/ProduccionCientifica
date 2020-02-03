@@ -11,7 +11,6 @@ import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPublicacion;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
@@ -26,9 +25,7 @@ import javax.faces.context.FacesContext;
 @ManagedBean(name = "cControladoraBusqueda")
 @ViewScoped
 public class CControladoraBusqueda extends ControladorInicial implements Serializable {
-    
-    @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade ejbFacadeGrupo;
+        
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioProyectoFacade ejbFacadeUsuarioProyecto;
 
@@ -51,13 +48,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     private String tipoProducto;
 
     protected String pais;
-    private String autor;
-
-    private String tipoProyecto;
-    private int anioIniProyecto;
-    private int anioFinProyecto;
-    private String institutoProyecto;
-    private String contratoProyecto;
+    private String autor;  
 
     private String tipoTutoria;
     private int anioIniTutoria;
@@ -66,12 +57,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     private String tipoOrientacion;
     private String estadoTutoria;
 
-    private boolean renderInvestigador = false;
-    private boolean renderGrupo = false;
-    private boolean renderProducto = false;
-    private boolean renderBibliografico = false;
-    private boolean renderProyecto = false;
-    private boolean renderTut = false;
 
     @PostConstruct
     @Override
@@ -112,110 +97,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
         }
 
         return nuevasPalabras.toArray(new String[nuevasPalabras.size()]);
-    } 
-
-    public List<CProyecto> resultadosProyectos() {
-        textoBusqueda = textoBusqueda.toUpperCase();
-        textoBusqueda = textoBusqueda.replace("  ", " ");
-        String[] palabras = textoBusqueda.split(" ");
-        List<CuUsuarioProyecto> publicaciones = ejbFacadeUsuarioProyecto.findAll();
-        List<CProyecto> resultados = new ArrayList<>();
-
-        if (this.especilidad != null) {
-            boolean esta = false;
-            int i = 0;
-            while (i < publicaciones.size()) {
-                for (int j = 0; j < publicaciones.get(i).getIdProyectoUPr().getCuProyectoEspecialidadList().size(); j++) {
-                    if (publicaciones.get(i).getIdProyectoUPr().getCuProyectoEspecialidadList().get(j).getIdEspecialidadPrE().equals(this.especilidad)) {
-                        esta = true;
-                    }
-                }
-                if (!esta) {
-                    publicaciones.remove(i);
-                } else {
-                    i++;
-                }
-            }
-        }
-
-        if (this.programa != null) {
-            int i = 0;
-            while (i < publicaciones.size()) {
-                if (publicaciones.get(i).getIdUsuarioUPr().getPrograma().equals(this.programa.getNombre())) {
-                    i++;
-                } else {
-                    publicaciones.remove(i);
-                }
-            }
-        }
-
-        if (this.anioFinProyecto != 0) {
-            int anioConverter;
-            Calendar fecha = Calendar.getInstance();
-            int i = 0;
-            while (i < publicaciones.size()) {
-                fecha.setTime(publicaciones.get(i).getIdProyectoUPr().getFechaInicio());
-                anioConverter = fecha.get(Calendar.YEAR);
-                if (anioConverter == anioFinProyecto) {
-                    i++;
-                } else {
-                    publicaciones.remove(i);
-                }
-            }
-        }
-
-        if (this.anioIniProyecto != 0) {
-            int anioConverter;
-            Calendar fecha = Calendar.getInstance();
-            int i = 0;
-            while (i < publicaciones.size()) {
-                fecha.setTime(publicaciones.get(i).getIdProyectoUPr().getFechaFinal());
-                anioConverter = fecha.get(Calendar.YEAR);
-                if (anioConverter == anioIniProyecto) {
-                    i++;
-                } else {
-                    publicaciones.remove(i);
-                }
-            }
-        }
-
-        if ((this.tipoProyecto != null) && (!this.tipoProyecto.equals(""))) {
-            int i = 0;
-            while (i < publicaciones.size()) {
-                if (publicaciones.get(i).getIdProyectoUPr().getTipo().equals(this.tipoProyecto)) {
-                    i++;
-                } else {
-                    publicaciones.remove(i);
-                }
-            }
-        }
-
-        for (CuUsuarioProyecto resultado : publicaciones) {
-            if (palabras.length != 0) {
-                for (String palabra : palabras) {
-                    if (resultado.getIdProyectoUPr().getPalabrasClave().toUpperCase().contains(palabra) || resultado.getIdUsuarioUPr().nombreCompleto().contains(palabra) || resultado.getIdProyectoUPr().getTitulo().toUpperCase().contains(palabra)) {
-                        if (!resultados.contains(resultado.getIdProyectoUPr())) {
-                            resultados.add(resultado.getIdProyectoUPr());
-                        }
-                        break;
-                    }
-                }
-            } else if (resultado.getIdProyectoUPr().getPalabrasClave().toUpperCase().contains(textoBusqueda) || resultado.getIdUsuarioUPr().nombreCompleto().contains(textoBusqueda) || resultado.getIdProyectoUPr().getTitulo().toUpperCase().contains(textoBusqueda)) {
-                if (!resultados.contains(resultado.getIdProyectoUPr())) {
-                    resultados.add(resultado.getIdProyectoUPr());
-                }
-            }
-        }
-        return resultados;
-    }    
-
-    public String direccionarPerfil(CUsuario usuario) {
-        try {
-            return "/Directorio/faces/ficha.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();
-        } catch (NullPointerException e) {
-            return "";
-        }
-    }
+    }         
 
     public List<CGrupoDeInvestigacion> gruposResultadoInvestigador(CUsuario investigador) {
         List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
@@ -231,15 +113,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
             resultadosUsuarios.add(union.getCodigoUsuario());
         }
         return resultadosUsuarios;
-    }
-
-    public List<CUsuario> investigadoresResultadoPublicacion(CPublicacionBibliografica publicacion) {
-        List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioPublicacion union : publicacion.getCuUsuarioPublicacionList()) {
-            resultadosUsuarios.add(union.getIdUsuarioTU());
-        }
-        return resultadosUsuarios;
-    }
+    }    
 
     public List<CUsuario> investigadoresResultadoProyecto(CProyecto proyecto) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
@@ -277,54 +151,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
 
     public void setAutor(String autor) {
         this.autor = autor;
-    }
-
-    public boolean isRenderInvestigador() {
-        return renderInvestigador;
-    }
-
-    public void setRenderInvestigador(boolean renderInvestigador) {
-        this.renderInvestigador = renderInvestigador;
-    }
-
-    public boolean isRenderGrupo() {
-        return renderGrupo;
-    }
-
-    public void setRenderGrupo(boolean renderGrupo) {
-        this.renderGrupo = renderGrupo;
-    }
-
-    public boolean isRenderProducto() {
-        return renderProducto;
-    }
-
-    public void setRenderProducto(boolean renderProducto) {
-        this.renderProducto = renderProducto;
-    }
-
-    public boolean isRenderBibliografico() {
-        return renderBibliografico;
-    }
-
-    public void setRenderBibliografico(boolean renderBibliografico) {
-        this.renderBibliografico = renderBibliografico;
-    }
-
-    public boolean isRenderProyecto() {
-        return renderProyecto;
-    }
-
-    public void setRenderProyecto(boolean renderProyecto) {
-        this.renderProyecto = renderProyecto;
-    }
-
-    public boolean isRenderTut() {
-        return renderTut;
-    }
-
-    public void setRenderTut(boolean renderTut) {
-        this.renderTut = renderTut;
     }
 
     public CFacultad getFacultad() {
@@ -382,47 +208,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     public void setPais(String pais) {
         this.pais = pais;
     }
-
-    public String getTipoProyecto() {
-        return tipoProyecto;
-    }
-
-    public void setTipoProyecto(String tipoProyecto) {
-        this.tipoProyecto = tipoProyecto;
-    }
-
-    public int getAnioIniProyecto() {
-        return anioIniProyecto;
-    }
-
-    public void setAnioIniProyecto(int anioIniProyecto) {
-        this.anioIniProyecto = anioIniProyecto;
-    }
-
-    public int getAnioFinProyecto() {
-        return anioFinProyecto;
-    }
-
-    public void setAnioFinProyecto(int anioFinProyecto) {
-        this.anioFinProyecto = anioFinProyecto;
-    }
-
-    public String getInstitutoProyecto() {
-        return institutoProyecto;
-    }
-
-    public void setInstitutoProyecto(String institutoProyecto) {
-        this.institutoProyecto = institutoProyecto;
-    }
-
-    public String getContratoProyecto() {
-        return contratoProyecto;
-    }
-
-    public void setContratoProyecto(String contratoProyecto) {
-        this.contratoProyecto = contratoProyecto;
-    }
-
+    
     public String getTipoTutoria() {
         return tipoTutoria;
     }

@@ -6,6 +6,7 @@
 package co.edu.unicartagena.directorio.modelo.persistencia;
 
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoPublicacion;
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
@@ -46,4 +47,17 @@ public class CuGrupoPublicacionFacade extends AbstractFacade<CuGrupoPublicacion>
         }
     }
     
+    public List<CuGrupoPublicacion> gruposPublicacion(int id) {
+        List<CuGrupoPublicacion> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuGrupoPublicacion c JOIN c.idPublicacionGP u WHERE u.idPublicacion = :id";
+            Query query = em.createQuery(consulta, CuGrupoPublicacion.class);
+            query.setParameter("id", id);
+            resultados= query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }    
 }

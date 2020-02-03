@@ -7,7 +7,7 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core">
     <h:body>
         <ui:composition template="#{controladorInicial.templateInicial()}">
-            <ui:define name="pageTitle">Contenido Multimedia - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
+            <ui:define name="pageTitle">Contenido Impreso - #{cControladoraPerfil.investigador.displayName()}</ui:define>
             <ui:define name="content">
                 <h:form id="ContenidosImpresosForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
@@ -15,39 +15,48 @@
                         <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" url="ficha.xhtml?cod=#{cControladoraPerfil.investigador.codigo}" class="presentacion"/>
                         <p:menuitem value="Contenido impreso" class="presentacion"/>
                     </p:breadCrumb>
+                </h:form>
+                <div class="content">
                     <div id="left">
+                        <br/>
                         <h2>#{cControladoraPerfil.investigador.nombreCitaciones}</h2>
+                        <br/>
                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
                     </div>
-                    <div id="right" class="left_content">
-                        <ul style="margin: 0">
-                            <h:dataTable id="ArticulosList" value="#{cControladoraPerfil.contenidosImpresos}" var="item"
-                                         class="table table-striped">
-                                <f:facet name="header">
-                                    <h:outputText value="Contenido impreso"/>
-                                </f:facet>
-                                <h:column>
-                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
-                                </h:column>
-                                <h:column>
-                                    <h:outputText value="#{item.coautores} "/>
-                                    <h:outputText value="(#{item.fecha.year})."/>
-                                    <b><i><h:outputText value="#{item.nombre}"/></i></b>
-                                    <h:outputText value=". #{item.lugar}."/>
-                                    <br/>
-                                    <h:outputLabel value="Publicaco por: "/>
-                                    <h:outputText value="#{item.institucion}"/>
-                                    <br/>
-                                    <h:outputLabel value="DOI: "/>
-                                    <h:outputText value="#{item.doiId}"/>
-                                    <br/>
-                                    <h:outputLabel value="Link: " rendered="#{item.link!=null}"/>
-                                    <p:link href="#{item.link}" value="#{item.link}" target="_blank"/>
-                                </h:column>
-                            </h:dataTable>
-                        </ul>
+                    <div style="width: 76%">
+                        <p:outputPanel>
+                            <ul style="margin: 0">
+                                <h:dataTable id="ContenidoImpresoList" value="#{cControladoraPerfil.contenidosImpresos}" var="item"
+                                             class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="N°"/>
+                                        </f:facet>
+                                        <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Contenido Impreso"/>
+                                        </f:facet>
+                                        <h:outputText value="#{item.coautores} "/>
+                                        <h:outputText value="(#{item.fecha.year})."/>
+                                        <b><i><h:outputText value="#{item.nombre}"/></i></b>
+                                        <h:outputText value=". #{item.lugar}."/>
+                                        <br/>
+                                        <h:outputLabel value="Publicaco por: "/>
+                                        <h:outputText value="#{item.institucion}"/>
+                                        <br/>
+                                        <h:outputLabel value="DOI: "/>
+                                        <h:outputText value="#{item.doiId}"/>
+                                        <br/>
+                                        <h:outputLabel value="Link: " rendered="#{item.link!=null}"/>
+                                        <p:link href="#{item.link}" value="#{item.link}" target="_blank"/>
+                                    </h:column>
+                                </h:dataTable>
+                            </ul>
+                        </p:outputPanel>
                     </div>
-                </h:form>
+                </div>
             </ui:define>
         </ui:composition>
     </h:body>

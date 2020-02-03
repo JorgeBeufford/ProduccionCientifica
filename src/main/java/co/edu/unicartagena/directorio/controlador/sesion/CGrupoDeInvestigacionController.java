@@ -27,7 +27,6 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
-import org.primefaces.event.CellEditEvent;
 
 @Named("cGrupoDeInvestigacionController")
 @SessionScoped
@@ -44,7 +43,6 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CLineaFacade ejbFacadeLinea;
 
-
     private List<CGrupoDeInvestigacion> items = null;
     private CGrupoDeInvestigacion selected;
     private boolean render = false;
@@ -55,7 +53,7 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
     private CuGrupoLinea linea;
     private CLinea lineaDeInvestigacion;
     private CuUsuarioGi miembro;
-    
+
     private FacesContext context = FacesContext.getCurrentInstance();
 
     @PostConstruct
@@ -63,7 +61,7 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
     public void init() {
         this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
     }
-    
+
     public CGrupoDeInvestigacionController() {
     }
 
@@ -129,7 +127,6 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
 
     public CGrupoDeInvestigacion prepareCreate() {
         selected = new CGrupoDeInvestigacion();
-        selected.getIdGrupoPrograma().setNombre("Derecho");
         setRender(true);
         initializeEmbeddableKey();
         return selected;
@@ -172,10 +169,12 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
         this.render = render;
     }
 
+    @Override
     public boolean isRenderEdit() {
         return renderEdit;
     }
 
+    @Override
     public void setRenderEdit(boolean renderEdit) {
         this.renderEdit = renderEdit;
         if (this.renderEdit) {
@@ -203,7 +202,7 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
     }
 
     public List<CuGrupoLinea> getUnionesGL() {
-        if(this.unionesGL == null){
+        if (this.unionesGL == null) {
             this.unionesGL = ejbFacadeGrupoLinea.findAll();
             int i = 0;
             while (i < this.unionesGL.size()) {
@@ -219,7 +218,7 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
 
     public void setUnionesGL(List<CuGrupoLinea> unionesGL) {
         this.unionesGL = unionesGL;
-    }  
+    }
 
     public CuGrupoLinea getLinea() {
         return linea;
@@ -228,25 +227,28 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
     public void setLinea(CuGrupoLinea linea) {
         this.linea = linea;
     }
-    
+
     public List<String> cargos() {
         List<String> palabras = new ArrayList<>();
         palabras.add("Lider");
         palabras.add("Integrante");
-        for (CuUsuarioGi item : miembros) {
-            if (item.getCodigoGI().getCodigo().equals(selected.getCodigo())) {
+        try {
+            for (CuUsuarioGi item : this.getMiembros()) {
                 if (item.getCargo().equals("Lider")) {
                     palabras.remove("Lider");
                 }
             }
+        } catch (NullPointerException e) {
+
+        } finally {
+            return palabras;
         }
-        return palabras;
     }
 
-    public void editarCargo(){
+    public void editarCargo() {
         this.ejbFacadeUsuarioGI.edit(miembro);
     }
-    
+
     public List<CUsuario> getUsuariosDisponibles() {
         List<CUsuario> usuarios = ejbFacadeUsuario.findAll();
         usuarios.remove(this.usuario);
@@ -259,26 +261,26 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
         }
         return usuarios;
     }
-    
-    public CuUsuarioGi prepararMiembro(CGrupoDeInvestigacion grupo){
+
+    public CuUsuarioGi prepararMiembro(CGrupoDeInvestigacion grupo) {
         miembro = new CuUsuarioGi();
         miembro.setCodigoGI(grupo);
         miembro.setIdUGI(ejbFacadeUsuarioGI.maximoValor() + 1);
         initializeEmbeddableKey();
         return miembro;
     }
-    
+
     public CuGrupoLinea prepararLinea(CGrupoDeInvestigacion grupo) {
         this.lineaDeInvestigacion = new CLinea();
-        this.lineaDeInvestigacion.setIdLinea(ejbFacadeLinea.maximoValor()+1);
+        this.lineaDeInvestigacion.setIdLinea(ejbFacadeLinea.maximoValor() + 1);
         linea = new CuGrupoLinea();
         linea.setCodigoGL(grupo);
-        linea.setIdGL(ejbFacadeGrupoLinea.maximoValor()+1);
+        linea.setIdGL(ejbFacadeGrupoLinea.maximoValor() + 1);
         initializeEmbeddableKey();
         return linea;
     }
-    
-    public void insertarLinea(){
+
+    public void insertarLinea() {
         this.ejbFacadeLinea.create(lineaDeInvestigacion);
         this.linea.setIdLineaGL(lineaDeInvestigacion);
         this.ejbFacadeGrupoLinea.create(linea);
@@ -286,22 +288,22 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
         this.lineaDeInvestigacion = null;
         this.unionesGL = null;
     }
-    
-    public void eliminarLinea(){
+
+    public void eliminarLinea() {
         this.ejbFacadeGrupoLinea.remove(linea);
         this.unionesGL = null;
     }
-    
-    public void nuevoMiembro(){
+
+    public void nuevoMiembro() {
         this.ejbFacadeUsuarioGI.create(miembro);
         this.miembros = null;
     }
-    
-    public void eliminarMiembro(){
+
+    public void eliminarMiembro() {
         this.ejbFacadeUsuarioGI.remove(miembro);
         this.miembros = null;
     }
-    
+
     @Override
     public String direccionarGrupos(CGrupoDeInvestigacion grupo) {
         return "/Directorio/faces/grupo.xhtml?faces-redirect=true&cod=" + grupo.getCodigo();

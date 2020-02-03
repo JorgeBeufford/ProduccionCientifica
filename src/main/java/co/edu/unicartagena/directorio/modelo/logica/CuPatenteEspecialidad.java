@@ -45,6 +45,12 @@ public class CuPatenteEspecialidad implements Serializable {
     public CuPatenteEspecialidad() {
     }
 
+    public CuPatenteEspecialidad(Integer idEP, CEspecialidad idEspecialidadEP, CPatente idPatenteEP) {
+        this.idEP = idEP;
+        this.idEspecialidadEP = idEspecialidadEP;
+        this.idPatenteEP = idPatenteEP;
+    }
+
     public CuPatenteEspecialidad(Integer idEP) {
         this.idEP = idEP;
     }

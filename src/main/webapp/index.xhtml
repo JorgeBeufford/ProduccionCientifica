@@ -12,100 +12,26 @@
             <ui:define name="content">
                 <center>
                     <div style="display: flex; margin: 90px 10px 20px 10px; width: 95%;"> 
-                        <h:graphicImage value="/resources/images/images/bienvenidos.png" style="width: 70%; margin-right: 35px"/>
+                        <h:graphicImage value="/resources/images/images/bienvenidos2.png" style="width: 70%; margin-right: 35px"/>
                         <p:outputPanel style="text-align: justify; font-size: 17.5px">
                             El Directorio Investigativo Institucional de la Universidad de Cartagena brinda información cuantitativa sobre los investigadores en activo en la universidad.                                                
                             Tiene como objetivos principales incrementar la visibilidad y el impacto en un contexto digital de procesos resultados de investigación, dar a conocer nuestros investigadores, grupos de investigación y facilitar el acceso de información sobre la producción científica. 
                         </p:outputPanel>
                     </div>
                 </center>
-                <p:outputPanel>
-                    <ui:repeat value="#{controladorInicial.facultades}" var="facultad" class="presentacion">
+                <ui:repeat value="#{controladorInicial.facultades}" var="facultad" class="presentacion">
+                    <p:outputPanel rendered="#{!controladorInicial.conseguirGrupo(facultad).isEmpty()}">
                         <h1>#{facultad.nombre}</h1>
                         <ul>
                             <ui:repeat value="#{controladorInicial.conseguirGrupo(facultad)}" var="grupo">                        
                                 <li><h:link value="#{grupo.nombre}" outcome="#{controladorInicial.direccionarGrupos(grupo)}" class="presentacion"/></li>
-                                </ui:repeat>
+                            </ui:repeat>
                         </ul>
                         <hr style="border-color: #ffdd57;"/>
-                    </ui:repeat>
-                </p:outputPanel>
-                <!--
-                <br />
-                <h:link outcome="/cArea/List" value="Show All CArea Items"/>
-                <br />
-                <h:link outcome="/cContenido/List" value="Show All CContenido Items"/>
-                <br />
-                <h:link outcome="/cEspecialidad/List" value="Show All CEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cEventoCientifico/List" value="Show All CEventoCientifico Items"/>
-                <br />
-                <h:link outcome="/cFacultad/List" value="Show All CFacultad Items"/>
-                <br />
-                <h:link outcome="/cGranArea/List" value="Show All CGranArea Items"/>
-                <br />
-                <h:link outcome="/cGrupoDeInvestigacion/List" value="Show All CGrupoDeInvestigacion Items"/>
-                <br />
-                <h:link outcome="/cProducto/List" value="Show All CProducto Items"/>
-                <br />
-                <h:link outcome="/cProyecto/List" value="Show All CProyecto Items"/>
-                <br />
-                <h:link outcome="/cPrograma/List" value="Show All Programas Items"/>
-                <br />
-                <h:link outcome="/cuContenidoEspecialidad/List" value="Show All CuContenidoEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuProyectoEspecialidad/List" value="Show All CuProyectoEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuPublicacionEspecialidad/List" value="Show All CuPublicacionEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioEspecialidad/List" value="Show All CuUsuarioEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioGi/List" value="Show All CuUsuarioGi Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioProyecto/List" value="Show All CuUsuarioProyecto Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioPublicacion/List" value="Show All CuUsuarioPublicacion Items"/>
-                <br />
-                <h:link outcome="/cUsuario/List" value="Show All CUsuario Items"/>
-                <br />
-                <h:link outcome="/cPublicacionBibliografica/List" value="Show All CPublicacionBibliografica Items"/>
-                <br />
-                <h:link outcome="/cuGrupoLinea/List" value="Show All CuGrupoLinea Items"/>                
-                <br />
-                <h:link outcome="/cPrograma/List" value="Show All CPrograma Items"/>
-                <br />
-                <h:link outcome="/cTutoria/List" value="Show All CTutoria Items"/>
-                <br />
-                <h:link outcome="/cuTutoriaEspecialidad/List" value="Show All CuTutoriaEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioTutoria/List" value="Show All CuUsuarioTutoria Items"/>
-                <br />
-                <h:link outcome="/cPatente/List" value="Show All CPatente Items"/>
-                <br />
-                <h:link outcome="/cuPatenteEspecialidad/List" value="Show All CuPatenteEspecialidad Items"/>
-                <br />
-                <h:link outcome="/cuUsuarioPatente/List" value="Show All CuUsuarioPatente Items"/>
-                -->
+                    </p:outputPanel>
+                </ui:repeat>                
             </ui:define> 
-        </ui:composition>                
-        <br />
-        <h:link outcome="/cInvestigacionAnimal/List" value="Show All CInvestigacionAnimal Items"/>
-        <br />
-        <h:link outcome="/cuGrupoIa/List" value="Show All CuGrupoIa Items"/>
-        <br />
-        <h:link outcome="/cuGrupoPatente/List" value="Show All CuGrupoPatente Items"/>
-        <br />
-        <h:link outcome="/cuIaEspecialidad/List" value="Show All CuIaEspecialidad Items"/>
-        <br />
-        <h:link outcome="/cuUsuarioIa/List" value="Show All CuUsuarioIa Items"/>
+        </ui:composition>                        
     </h:body>
-
-
-
-
-
-
-
-
 </html>
 

@@ -55,20 +55,5 @@ public class CContenidoFacade extends AbstractFacade<CContenido> {
 
         List<CContenido> resultado = query.getResultList();
         return resultado;
-    }
-    
-    public List<CContenido> contenidosUsuario(String codigo){
-        List<CContenido> resultados = null;
-        String consulta;
-        try {
-            consulta = "SELECT c FROM CContenido c JOIN c.idUsuario u WHERE u.codigo = :codigo";
-            Query query = em.createQuery(consulta, CContenido.class);
-            query.setParameter("codigo", codigo);
-            resultados= query.getResultList();
-
-        } catch (Exception e) {
-            throw e;
-        }
-        return resultados;
-    }
+    }       
 }

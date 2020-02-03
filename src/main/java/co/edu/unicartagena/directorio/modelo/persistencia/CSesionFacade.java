@@ -12,6 +12,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
+import org.apache.commons.codec.digest.DigestUtils;
 
 /**
  *
@@ -39,14 +40,16 @@ public class CSesionFacade extends AbstractFacade<CSesion> {
         return null;
     }
     public CSesion iniciarSesion(CSesion se) {
+        
+        se.setContrasenia(DigestUtils.md5Hex(se.getContrasenia()));
         CSesion sesion = null;
         String consulta;
 
         try {
-            consulta = "SELECT c FROM CSesion c WHERE c.correo = :correo AND c.contrasenia = :contrasenia";
+            consulta = "FROM CSesion c WHERE c.correo = ?1 AND c.contrasenia = ?2";
             Query query = em.createQuery(consulta, CSesion.class);
-            query.setParameter("correo", se.getCorreo());
-            query.setParameter("contrasenia", se.getContrasenia());
+            query.setParameter(1, se.getCorreo());
+            query.setParameter(2, se.getContrasenia());
 
             List<CSesion> resultado = query.getResultList();
             if (!resultado.isEmpty()) {

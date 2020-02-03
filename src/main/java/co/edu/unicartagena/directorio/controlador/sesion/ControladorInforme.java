@@ -26,34 +26,16 @@ public class ControladorInforme implements Serializable {
     private List<CPublicacionBibliografica> articulos = null;
     private List<CPublicacionBibliografica> libros = null;
     private List<CPublicacionBibliografica> capituloLibros = null;
-    private List<CPublicacionBibliografica> filtrados = null;
-    private int anio1;
-    private int anio2;
+    private List<CPublicacionBibliografica> filtrados = null;    
     private boolean disabled = true;
     private List<Boolean> list;
 
     @PostConstruct
     public void init() {
         llenar();
-        list = Arrays.asList(true, true, true, true, true, true, true, true);
+        list = Arrays.asList(true, true, true, true, true, true, true, true, true);
     }
-
-    public int getAnio1() {
-        return anio1;
-    }
-
-    public void setAnio1(int anio1) {
-        this.anio1 = anio1;
-    }
-
-    public int getAnio2() {
-        return anio2;
-    }
-
-    public void setAnio2(int anio2) {
-        this.anio2 = anio2;
-    }
-
+    
     public boolean isDisabled() {
         return disabled;
     }
@@ -107,18 +89,6 @@ public class ControladorInforme implements Serializable {
             }
         }
         return capituloLibros;
-    }
-
-    public void buscar() {
-        int i = 0;
-        while (i < resultados.size()) {
-            if ((resultados.get(i).getAnio() > this.anio2) || (resultados.get(i).getAnio() < this.anio1)) {
-                resultados.remove(i);
-            } else {
-                i++;
-            }
-        }
-        this.disabled = false;
     }
 
     public void llenar() {
