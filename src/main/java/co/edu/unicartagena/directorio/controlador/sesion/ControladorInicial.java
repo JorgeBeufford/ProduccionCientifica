@@ -29,7 +29,8 @@ import javax.ejb.EJBException;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.SessionScoped;
 import javax.faces.context.FacesContext;
-import org.apache.commons.codec.digest.DigestUtils;
+import javax.servlet.ServletContext;
+//import javax.servlet.http.HttpServletRequest;
 
 /**
  *
@@ -365,7 +366,9 @@ public class ControladorInicial implements Serializable {
 
     public String direccionarPerfil(CUsuario usuario) {
         try {
-            return "/Directorio/faces/ficha.xhtml?faces-redirect=true&cod=" + usuario.getCodigo();
+            ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+            String realPath = servletContext.getContextPath(); // Sustituye "/" por el directorio ej: "/upload"            
+            return realPath + "/ficha.xhtml?cod=" + usuario.getCodigo();
         } catch (NullPointerException e) {
             return "";
         }

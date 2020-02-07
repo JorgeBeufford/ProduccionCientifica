@@ -14,16 +14,16 @@
         <header>
             <h:form>
                 <div class="container">
-                    <h:commandLink action="index.xhtml?faces-redirect=true" title="Directorio Investigativo Institucional">
+                    <h:outputLink value="#{request.contextPath}" title="Directorio Investigativo Institucional">
                         <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img"/>
-                    </h:commandLink>
+                    </h:outputLink>
                 </div>
             </h:form>
         </header>
         <div id="center" style="width: 61%">
             <h:form>
                 <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0">
-                    <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                    <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
                     <p:menuitem value="Políticas, Términos y Condiciones" class="presentacion"/>
                 </p:breadCrumb>
             </h:form>
@@ -409,9 +409,9 @@
                 </div>
                 <div style="text-align: left; display: block">
                     <ul type="none">
-                        <li><h:link outcome="index" value="Manual de usuario"/></li>
+                        <li><a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a></li>
                         <li><h:link outcome="index" value="Glosario"/></li>
-                        <li><h:link outcome="index" value="Acerca de este sitio web"/></li>
+                        <li><h:link outcome="acercaDe" value="Acerca de este sitio web"/></li>
                     </ul> 
                 </div>               
             </div>

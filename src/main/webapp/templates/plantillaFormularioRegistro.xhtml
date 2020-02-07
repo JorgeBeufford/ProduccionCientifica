@@ -9,7 +9,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
         <f:event type="preRenderView" listener="#{controladorFormularioRegistro.verificarRegistro()}"/>
         <h:outputStylesheet library="css" name="cssFormularioRegistro.css"/>
-        <link rel="icon" type="image/png" href="../resources/images/ESCUDOPNG.png"/>
+        <link rel="icon" type="image/png" href="#{request.contextPath}/resources/images/ESCUDOPNG.png"/>
         <title><ui:insert name="pageTitle">Default title</ui:insert></title>
     </h:head>
 
@@ -18,9 +18,9 @@
             <h:form>
                 <ui:insert name="top"/>
                 <div class="container">
-                    <h:commandLink action="index.xhtml?faces-redirect=true" title="Directorio Investigativo Institucional">
+                    <h:outputLink value="#{request.contextPath}" title="Directorio Investigativo Institucional">
                         <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img"/>
-                    </h:commandLink>
+                    </h:outputLink>
                 </div>
             </h:form>
         </header>
@@ -37,8 +37,8 @@
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
                     <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
-                    <h:link outcome="index" value="Glosario"/><br/>
-                    <h:link outcome="acercaDe" value="Acerca de este sitio web"/><br/>                     
+                    <h:outputLink value="#{request.contextPath}">Glosario</h:outputLink><br/>
+                    <h:outputLink value="#{request.contextPath}/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">

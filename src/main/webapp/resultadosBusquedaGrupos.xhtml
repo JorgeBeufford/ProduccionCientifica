@@ -14,7 +14,7 @@
             <ui:define name="content">
                 <h:form>
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0;">
-                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
                         <p:menuitem value="Búsqueda de grupos" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
@@ -143,17 +143,6 @@
                                     </f:facet>
                                     <h:outputText value="#{item.idGrupoPrograma.nombre}"/>
                                 </p:column>
-                                <!--
-                                <p:column>
-                                    <f:facet name="header">
-                                        <h:outputText value="Investigadores"/>
-                                    </f:facet>
-                                    <ui:repeat value="#{cControladoraBusquedaGrupo.investigadoresResultadoGrupo(item)}" var="investigador">
-                                        <h:outputText value="#{investigador.displayName()}"/>
-                                        <br/>
-                                    </ui:repeat>
-                                </p:column>
-                                -->
                                 <f:facet name="footer" >
                                     <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                
                                         <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>

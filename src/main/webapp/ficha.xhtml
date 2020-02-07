@@ -12,7 +12,7 @@
                 <h:form>
                     <p:outputPanel>
                         <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0">
-                            <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                            <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
                             <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" class="presentacion"/>
                         </p:breadCrumb>
                         <p:accordionPanel dynamic="true" cache="true" multiple="true">
@@ -61,9 +61,9 @@
                                             <h:outputLabel value="Grupo(s) de investigación: " style="font-weight: bolder"/>
                                             <ui:repeat value="#{cControladoraPerfil.unionesUGI}" var="grupo">                                                    
                                                 <li type="disc">
-                                                    <a href="#{cControladoraPerfil.direccionarGrupos(grupo.codigoGI)}" target="_blank" class="perfil">
+                                                    <h:link outcome="#{cControladoraPerfil.direccionarGrupos(grupo.codigoGI)}" target="_blank" class="perfil">
                                                         #{grupo.codigoGI.nombre}
-                                                    </a>
+                                                    </h:link>
                                                 </li>                                                    
                                             </ui:repeat>
                                         </li>                                        

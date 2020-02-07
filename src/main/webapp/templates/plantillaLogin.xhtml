@@ -10,7 +10,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
         <f:event type="preRenderView" listener="#{controladorInicial.verficarActivo()}"/>
         <h:outputStylesheet library="css" name="csslogin.css"/>
-        <link rel="icon" type="image/png" href="../resources/images/ESCUDOPNG.png"/>
+        <link rel="icon" type="image/png" href="#{request.contextPath}/resources/images/ESCUDOPNG.png"/>
         <script src="https://apis.google.com/js/platform.js" async="async" defer="defer"></script>
         <script src="https://kit.fontawesome.com/9787306461.js" crossorigin="anonymous"></script>
         <meta name="google-signin-client_id" content="42356110595-k66oqt3mtv4vqa4nd1jsh4223ra8dlle.apps.googleusercontent.com"/>
@@ -22,9 +22,9 @@
             <h:form>
                 <ui:insert name="top"/>
                 <div class="container">
-                    <h:commandLink action="index.xhtml?faces-redirect=true" title="Directorio Investigativo Institucional">
+                    <h:outputLink value="#{request.contextPath}" title="Directorio Investigativo Institucional">
                         <h:graphicImage value="/resources/images/logo_UDC.png" class="logo-img"/>
-                    </h:commandLink>
+                    </h:outputLink>
                 </div>
             </h:form>
         </header>

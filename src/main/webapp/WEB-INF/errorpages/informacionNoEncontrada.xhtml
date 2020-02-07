@@ -3,15 +3,15 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html">
     <head>
-        <link type="text/css" rel="stylesheet" href="../../resources/css/csslogin.css"/>
+        <link type="text/css" rel="stylesheet" href="#{request.contextPath}/resources/css/csslogin.css"/>
         <title>Información no encontrada</title>
     </head>
     <body>                                   
         <header>
             <form>
                 <div class="container">
-                    <a href="../../faces/index.xhtml" title="Directorio Investigativo Institucional">
-                        <img src="../../resources/images/logo_UDC.png" class="logo-img"/>
+                    <a href="#{request.contextPath}" title="Directorio Investigativo Institucional">
+                        <img src="#{request.contextPath}/resources/images/logo_UDC.png" class="logo-img"/>
                     </a>
                 </div>
             </form>
@@ -29,21 +29,21 @@
             <div class="container-footer">
                 <div style="text-align: right">
                     <a href="https://unicartagena.edu.co/" target="_blank" title="Universidad de Cartagena">
-                        <img src="../../resources/images/logo_UDC.png" class="logo-img-UDC"/>
+                        <img src="#{request.contextPath}/resources/images/logo_UDC.png" class="logo-img-UDC"/>
                     </a>
                 </div>
                 <div style="text-align: left; display: block">
                     <ul type="none">
                         <li><a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a></li>
-                        <li><a href="../../index.xhtml">Glosario</a></li>
-                        <li><a href="../../acercaDe.xhtml">Acerca de este sitio web</a></li>
+                        <li><a href="#{request.contextPath}">Glosario</a></li>
+                        <li><a href="#{request.contextPath}/acercaDe.xhtml">Acerca de este sitio web</a></li>
                     </ul> 
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
                 <div class="container-footer">
                     <p align="justify">© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
-                        Conoce nuestros <a href="politicas-terminos-y-condiciones" target="_blank">
+                        Conoce nuestros <a href="#{request.contextPath}/politicas-terminos-y-condiciones" target="_blank">
                             Terminos de uso y Politicas de privacidad</a>.
                     </p>
                 </div>

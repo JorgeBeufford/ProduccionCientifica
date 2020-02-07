@@ -11,7 +11,7 @@
             <ui:define name="content">
                 <h:form id="ReconcimientosForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="index.xhtml" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
                         <p:menuitem value="#{cControladoraPerfil.investigador.nombres}" url="ficha.xhtml?cod=#{cControladoraPerfil.investigador.codigo}" class="presentacion"/>
                         <p:menuitem value="Reconocimientos" class="presentacion"/>
                     </p:breadCrumb>

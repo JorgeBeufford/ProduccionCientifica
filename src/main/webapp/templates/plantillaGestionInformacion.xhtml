@@ -15,7 +15,7 @@
         <h:outputStylesheet library="css" name="jquery.dataTables.min.css"/>
         <h:outputScript library="js" name="jquery.dataTables.min.js"/>
         <script src="https://kit.fontawesome.com/9787306461.js" crossorigin="anonymous"></script>
-        <link rel="icon" type="image/png" href="../../resources/images/ESCUDOPNG.png"/>
+        <link rel="icon" type="image/png" href="#{request.contextPath}/resources/images/ESCUDOPNG.png"/>
         <title><ui:insert name="pageTitle">Default title</ui:insert></title>
     </h:head>
     <h:body>
@@ -28,12 +28,12 @@
                 <br/>
                 <h3>#{controladorInicial.usuario.displayName()}</h3>
                 <br/>
-                <h:outputLink value="/Directorio/faces/forgotSesion.xhtml">
+                <h:outputLink value="#{request.contextPath}/forgotSesion.xhtml">
                     <i class="icono fas fa-key"></i>
                     Cambiar de contraseña
                 </h:outputLink>
                 <br/>
-                <h:outputLink value="/Directorio/faces/#{controladorInicial.direccionarPerfil()}" target="_blank">
+                <h:outputLink value="#{request.contextPath}/#{controladorInicial.direccionarPerfil()}" target="_blank">
                     <i class="icono fas fa-search-plus"></i>
                     Perfil
                 </h:outputLink>
@@ -50,13 +50,12 @@
                     <div class="navbar">
                         <ul class="menu">
                             <li id="inicio">
-                                <h:outputLink value="/Directorio/faces/index.xhtml">                                    
-                                    <i class="icono fas fa-home"></i>
-                                    INICIO
+                                <h:outputLink value="#{request.contextPath}">
+                                    <i class="icono fas fa-home"></i>Inicio
                                 </h:outputLink>
                             </li>
                             <li id="gestion" class="active">
-                                <h:outputLink value="/Directorio/faces/Investigador/inicio.xhtml">
+                                <h:outputLink value="#{request.contextPath}/Investigador/inicio.xhtml">
                                     <i class="icono fas fa-tasks"></i>
                                     Gestión investigación
                                 </h:outputLink>
@@ -148,14 +147,14 @@
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
                     <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Glosario</h:outputLink><br/>
-                    <h:outputLink value="/Directorio/faces/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>              
+                    <h:outputLink value="#{request.contextPath}">Glosario</h:outputLink><br/>
+                    <h:outputLink value="#{request.contextPath}/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>              
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
                 <div class="container-footer">
                     <p>© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
-                        Conoce nuestros <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank">
+                        Conoce nuestros <h:outputLink value="#{request.contextPath}/politicas-terminos-y-condiciones.xhtml" target="_blank">
                             Terminos de uso y Politicas de privacidad</h:outputLink>.
                     </p>
                 </div>

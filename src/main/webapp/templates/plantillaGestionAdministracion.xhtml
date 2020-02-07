@@ -13,7 +13,7 @@
         <h:outputStylesheet library="css" name="default.css"/> 
         <h:outputScript library="js" name="jsfcrud.js"/>
         <script src="https://kit.fontawesome.com/9787306461.js" crossorigin="anonymous"></script>
-        <link rel="icon" type="image/png" href="../../resources/images/ESCUDOPNG.png"/>
+        <link rel="icon" type="image/png" href="#{request.contextPath}/resources/images/ESCUDOPNG.png"/>
         <title><ui:insert name="pageTitle">Default title</ui:insert></title>
     </h:head>
     <h:body>
@@ -26,12 +26,12 @@
                 <br/>
                 <h3>#{controladorInicial.usuario.nombres}</h3>
                 <br/>
-                <h:outputLink value="/Directorio/faces/forgotSesion.xhtml" dir="RTL">
+                <h:outputLink value="#{request.contextPath}/forgotSesion.xhtml" dir="RTL">
                     Cambiar de contraseña
                     <i class="icono fas fa-key"></i>                    
                 </h:outputLink>               
                 <br/>
-                <h:commandLink actionListener="#{controladorInicial.cerrarSesion()}" value="Cerrar Sesión" action="/Directorio/faces/login?faces-redirect=true" dir="RTL">
+                <h:commandLink actionListener="#{controladorInicial.cerrarSesion()}" value="Cerrar Sesión" action="/login?faces-redirect=true" dir="RTL">
                     <i class="icono fas fa-sign-out-alt"></i>
                 </h:commandLink>
             </p:sidebar>
@@ -43,13 +43,13 @@
                     <div class="navbar">
                         <ul class="menu">
                             <li id="inicio">
-                                <h:outputLink value="/Directorio/faces/index.xhtml">                                    
+                                <h:outputLink value="#{request.contextPath}/index.xhtml">                                    
                                     <i class="icono fas fa-home"></i>
                                     INICIO
                                 </h:outputLink>
                             </li>
                             <li id="gestion" class="active">
-                                <h:outputLink value="/Directorio/faces/Administracion/inicio.xhtml">
+                                <h:outputLink value="#{request.contextPath}/Administracion/inicio.xhtml">
                                     <i class="icono fas fa-tasks"></i>
                                     Gestión vicerrectoría
                                 </h:outputLink>
@@ -137,14 +137,14 @@
                 </a>
                 <div style="display: block; float: right; margin: 0 auto">                   
                     <a href="https://drive.google.com/open?id=1qxj6MbG5BB9ekBt1mxwO7mVZalpMiFfi">Manual de usuario</a><br/>
-                    <h:outputLink value="/Directorio/faces/index.xhtml">Glosario</h:outputLink><br/>
-                    <h:outputLink value="/Directorio/faces/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>                  
+                    <h:outputLink value="#{request.contextPath}">Glosario</h:outputLink><br/>
+                    <h:outputLink value="#{request.contextPath}/acercaDe.xhtml">Acerca de este sitio web</h:outputLink><br/>                  
                 </div>               
             </div>
             <div style="background: #0b0b0b; border-top: 1px solid #181f28;">
                 <div class="container-footer">
                     <p>© 2019 Universidad de Cartagena. Responsable de la Información: Vicerrectoría de Investigaciones. 
-                        Conoce nuestros <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank">
+                        Conoce nuestros <h:outputLink value="#{request.contextPath}/politicas-terminos-y-condiciones.xhtml" target="_blank">
                             Terminos de uso y Politicas de privacidad</h:outputLink>.
                     </p>
                 </div>

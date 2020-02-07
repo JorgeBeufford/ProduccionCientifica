@@ -14,8 +14,8 @@
             <ui:define name="breadCrumb">
             <h:form id="inicioForm">
                 <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                    <p:menuitem value="Inicio" url="/faces/index.xhtml" class="presentacion"/>
-                    <p:menuitem value="Gestion investigativa" url="/faces/Investigador/inicio.xhtml" class="presentacion"/>                       
+                    <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="../#{request.contextPath}/Investigador/inicio.xhtml" class="presentacion"/>
                     <p:menuitem value="Datos Personales" class="presentacion"/>                       
                 </p:breadCrumb>
             </h:form>

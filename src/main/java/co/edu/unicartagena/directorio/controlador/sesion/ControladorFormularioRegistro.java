@@ -127,7 +127,7 @@ public class ControladorFormularioRegistro extends ControladorInicial implements
             ci.setUsuario(selected);
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Aviso", "Usuario registrado exitosamente");
             context.addMessage(null, facesMsg);
-            context.getExternalContext().redirect("index.xhtml");
+            context.getExternalContext().redirect("Investigador/inicio.xhtml");
         } catch (ELException | IOException e) {
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_FATAL, "Aviso", "Error al realizar registro");
             context.addMessage(null, facesMsg);

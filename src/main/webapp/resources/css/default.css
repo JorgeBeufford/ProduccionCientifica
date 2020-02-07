@@ -343,7 +343,7 @@ h4{
 }
 
 .icono{
-    margin-right: 2px;
+    margin-right: 5px;
 }
 
 .infoClave{
@@ -366,4 +366,9 @@ h4{
 
 .oculto {
     display: none;
+}
+
+.imagenPrincipal{
+    width: 70%; 
+    margin-right: 35px
 }

@@ -7,7 +7,6 @@ package co.edu.unicartagena.directorio.controlador.sesion;
 
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
-import co.edu.unicartagena.directorio.modelo.persistencia.CGrupoDeInvestigacionFacade;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
