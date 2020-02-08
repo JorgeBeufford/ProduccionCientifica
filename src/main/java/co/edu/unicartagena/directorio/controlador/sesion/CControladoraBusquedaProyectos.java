@@ -18,6 +18,7 @@ import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
 import javax.faces.context.FacesContext;
 import javax.faces.bean.ViewScoped;
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -152,28 +153,32 @@ public class CControladoraBusquedaProyectos extends CControladoraBusqueda implem
             }
         }
 
-        if ((this.anioFinProyecto != null) && (this.anioFinProyecto.equals(""))) {
+        if ((this.anioFinProyecto != null) && (!this.anioFinProyecto.equals(""))) {
             int anioConverter;
             Calendar fecha = Calendar.getInstance();
             int i = 0;
             while (i < proyectos.size()) {
-                fecha.setTime(proyectos.get(i).getFechaInicio());
-                anioConverter = fecha.get(Calendar.YEAR);
-                if (anioConverter == Integer.parseInt(anioFinProyecto)) {
-                    i++;
+                if (proyectos.get(i).getFechaFinal() != null) {
+                    fecha.setTime(proyectos.get(i).getFechaFinal());
+                    anioConverter = fecha.get(Calendar.YEAR);
+                    if (anioConverter == Integer.parseInt(anioFinProyecto)) {
+                        i++;
+                    } else {
+                        proyectos.remove(i);
+                    }
                 } else {
                     proyectos.remove(i);
                 }
             }
         }
 
-        if ((this.anioIniProyecto != null) && (this.anioIniProyecto.equals(""))) {
+        if ((this.anioIniProyecto != null) && (!this.anioIniProyecto.equals(""))) {
             int anioConverter;
             Calendar fecha = Calendar.getInstance();
             int i = 0;
             while (i < proyectos.size()) {
-                fecha.setTime(proyectos.get(i).getFechaFinal());
-                anioConverter = fecha.get(Calendar.YEAR);
+                fecha.setTime(proyectos.get(i).getFechaInicio());
+                anioConverter = fecha.get(Calendar.YEAR);                
                 if (anioConverter == Integer.parseInt(anioIniProyecto)) {
                     i++;
                 } else {
@@ -256,7 +261,10 @@ public class CControladoraBusquedaProyectos extends CControladoraBusqueda implem
     }
 
     public void busquedaAvanzada() throws IOException {
-        String direccion = "/Directorio/faces/resultadosBusquedaProyectos.xhtml?";
+        ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+        String realPath = servletContext.getContextPath();
+
+        String direccion = realPath + "/resultadosBusquedaProyectos.xhtml?";
 
         if ((this.textoBusqueda != null) && (!this.textoBusqueda.equals(""))) {
             direccion += "search=" + this.textoBusqueda;

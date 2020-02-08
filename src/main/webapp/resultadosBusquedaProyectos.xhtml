@@ -80,10 +80,7 @@
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusquedaProyectos.resultados.size()}</b> proyecto(s) sobre <b>#{cControladoraBusqueda.textoBusqueda}</b>                            
-                        </p:outputPanel>
-                        <br/>
-                        <p:outputPanel>
+                            Encontrado(s) <b>#{cControladoraBusquedaProyectos.resultados.size()}</b> proyecto(s) sobre <b>#{cControladoraBusqueda.textoBusqueda}</b><br/><br/>
                             <h:dataTable id="datalistProyectos" value="#{cControladoraBusquedaProyectos.resultados}" var="proyecto"
                                          class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
                                 <h:column>

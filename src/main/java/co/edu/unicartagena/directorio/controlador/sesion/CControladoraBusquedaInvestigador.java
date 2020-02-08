@@ -15,6 +15,7 @@ import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
 import javax.faces.context.FacesContext;
 import javax.faces.bean.ViewScoped;
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -54,10 +55,7 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
     public List<CUsuario> resultadosInvestigador() {
         List<CUsuario> investigadores = ejbFacadeUsuario.findAll();
         investigadores.remove(ejbFacadeUsuario.find("123456789"));
-        if (this.textoBusqueda == null) {
-            return investigadores;
-        }
-        String[] palabras = this.palabras();
+
         List<CUsuario> resultados = new ArrayList<>();
 
         if ((this.pEsp != null) && (!this.pEsp.equals(""))) {
@@ -119,7 +117,7 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
             int i = 0;
             while (i < investigadores.size()) {
                 for (int j = 0; j < investigadores.get(i).getCuUsuarioLineaList().size(); j++) {
-                    if (investigadores.get(i).getCuUsuarioLineaList().get(j).getIdLineaUL().getNombre().equalsIgnoreCase(linea)) {
+                    if (investigadores.get(i).getCuUsuarioLineaList().get(j).getIdLineaUL().getNombre().toUpperCase().contains(this.linea.toUpperCase())) {
                         esta = true;
                     }
                 }
@@ -127,6 +125,7 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
                     investigadores.remove(i);
                 } else {
                     i++;
+                    esta = false;
                 }
             }
         }
@@ -167,39 +166,47 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
             }
         }
 
-        if (!textoBusqueda.equals("")) {
-            for (CUsuario resultado : investigadores) {
-                if (palabras.length != 0) {
-                    for (String palabra : palabras) {
-                        if (resultado.nombreCompleto().contains(palabra.toUpperCase())) {
-                            resultados.add(resultado);
-                            break;
-                        }
-                    }
-                } else {
-                    if (resultado.nombreCompleto().contains(textoBusqueda.toUpperCase())) {
-                        resultados.add(resultado);
-                    }
-                }
-            }
+        if (this.textoBusqueda == null) {
+            return investigadores;
+        }
+        String[] palabras = this.palabras();
 
-            for (CUsuario investigadore : investigadores) {
-                for (int j = 0; j < investigadore.getCuUsuarioGiList().size(); j++) {
-                    if ((investigadore.getCuUsuarioGiList().get(j).getCodigoGI().getNombre().toUpperCase().contains(textoBusqueda.toUpperCase())) && (!resultados.contains(investigadore))) {
-                        resultados.add(investigadore);
+        for (CUsuario resultado : investigadores) {
+            if (palabras.length != 0) {
+                for (String palabra : palabras) {
+                    if (resultado.nombreCompleto().contains(palabra.toUpperCase())) {
+                        resultados.add(resultado);
                         break;
                     }
                 }
+            } else {
+                if (resultado.nombreCompleto().contains(textoBusqueda.toUpperCase())) {
+                    resultados.add(resultado);
+                }
             }
-        } else {
-            return investigadores;
+        }
+
+        for (CUsuario investigadore : investigadores) {
+            for (int j = 0; j < investigadore.getCuUsuarioGiList().size(); j++) {
+                if ((investigadore.getCuUsuarioGiList().get(j).getCodigoGI().getNombre().toUpperCase().contains(textoBusqueda.toUpperCase())) && (!resultados.contains(investigadore))) {
+                    resultados.add(investigadore);
+                    break;
+                }
+            }
         }
 
         return resultados;
     }
 
     public void busquedaAvanzada() throws IOException {
-        String direccion = "/Directorio/faces/resultadosBusquedaInvestigador.xhtml?search=" + textoBusqueda;
+        ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+        String realPath = servletContext.getContextPath();
+
+        String direccion = realPath + "/resultadosBusquedaInvestigador.xhtml?";
+
+        if ((this.textoBusqueda != null) && (!this.textoBusqueda.equals(""))) {
+            direccion += "search=" + this.textoBusqueda;
+        }
 
         if (this.especilidad != null) {
             direccion += "&pEsp=" + this.pEsp;
@@ -215,7 +222,7 @@ public class CControladoraBusquedaInvestigador extends CControladoraBusqueda imp
             direccion += "&fac=" + this.fac;
         }
 
-        if (this.linea != null) {
+        if ((this.linea != null) && (!this.linea.equals(""))) {
             direccion += "&linea=" + this.linea;
         }
 

@@ -4,11 +4,9 @@ import co.edu.unicartagena.directorio.modelo.logica.CFacultad;
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
 import co.edu.unicartagena.directorio.modelo.logica.CPrograma;
 import co.edu.unicartagena.directorio.modelo.logica.CProyecto;
-import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioProyecto;
-import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPublicacion;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,10 +38,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     protected CPrograma programa;
     
     private String grupoInvestigacion;
-
-    private String líneaInvestigacionGrupo;
-    private String liderGrupo;
-    private String clasificacion;
 
     private String tipoProducto;
 
@@ -107,6 +101,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
         return gruposResultados;
     }
 
+    @Override
     public List<CUsuario> investigadoresResultadoGrupo(CGrupoDeInvestigacion grupo) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
         for (CuUsuarioGi union : grupo.getCuUsuarioGiList()) {
@@ -115,6 +110,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
         return resultadosUsuarios;
     }    
 
+    @Override
     public List<CUsuario> investigadoresResultadoProyecto(CProyecto proyecto) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
         for (CuUsuarioProyecto union : proyecto.getCuUsuarioProyectoList()) {
@@ -135,14 +131,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     }
 
     protected void initializeEmbeddableKey() {
-    }
-
-    public String getClasificacion() {
-        return clasificacion;
-    }
-
-    public void setClasificacion(String clasificacion) {
-        this.clasificacion = clasificacion;
     }
 
     public String getAutor() {
@@ -175,22 +163,6 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
 
     public void setGrupoInvestigacion(String grupoInvestigacion) {
         this.grupoInvestigacion = grupoInvestigacion;
-    }
-
-    public String getLíneaInvestigacionGrupo() {
-        return líneaInvestigacionGrupo;
-    }
-
-    public void setLíneaInvestigacionGrupo(String líneaInvestigacionGrupo) {
-        this.líneaInvestigacionGrupo = líneaInvestigacionGrupo;
-    }
-
-    public String getLiderGrupo() {
-        return liderGrupo;
-    }
-
-    public void setLiderGrupo(String liderGrupo) {
-        this.liderGrupo = liderGrupo;
     }
 
     public String getTipoProducto() {

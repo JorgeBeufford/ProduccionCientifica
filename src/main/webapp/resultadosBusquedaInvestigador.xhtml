@@ -18,7 +18,7 @@
                         <p:menuitem value="Búsqueda de investigadores" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
-                <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
+                <div class="content">
                     <div style="width: 22%">
                         <p:outputPanel>
                             <b>Investigadores</b>
@@ -32,30 +32,31 @@
                                 <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
                                                itemLabel="#{facultad.nombre}"
                                                itemValue="#{facultad}"/>
-                                <p:ajax update="filtroPrograma"/>
+                                <p:ajax update="filtroPrograma" listener="#{cControladoraBusquedaInvestigador.setFac(cControladoraBusquedaInvestigador.facultad.codigo)}"/>
                             </p:selectOneMenu>
                             <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusquedaInvestigador.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.facultad == null}">
                                 <f:selectItem itemLabel="Programa" itemValue="#{null}"/>                                
                                 <f:selectItems value="#{cControladoraBusquedaInvestigador.facultad.CProgramaList}" var="programa"
                                                itemLabel="#{programa.nombre}"
                                                itemValue="#{programa}"/>
+                                <p:ajax listener="#{cControladoraBusquedaInvestigador.setProg(cControladoraBusquedaInvestigador.programa.codigo)}"/>
                             </p:selectOneMenu>
                             <br/><br/>
-
                             <p:outputLabel value="Filtro por área de conocimiento"/><br/>
                             <p:selectOneMenu id="txtGranArea" value="#{cControladoraBusquedaInvestigador.granArea}" style="width: 85%" autoWidth="false">
                                 <f:selectItem itemLabel="Gran área de conocimiento" itemValue=""/>                                    
                                 <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
-                                <p:ajax update="txtArea txtEspecialidad"/>
+                                <p:ajax update="txtArea txtEspecialidad" listener="#{cControladoraBusquedaInvestigador.setgArea(cControladoraBusquedaInvestigador.granArea.idGranArea.toString())}"/>
                             </p:selectOneMenu>
                             <p:selectOneMenu id="txtArea" value="#{cControladoraBusquedaInvestigador.area}" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.granArea == null}">
                                 <f:selectItem itemLabel="Área de conocimiento" itemValue=""/>
                                 <f:selectItems value="#{cControladoraBusquedaInvestigador.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
-                                <p:ajax update="txtEspecialidad"/>
+                                <p:ajax update="txtEspecialidad" listener="#{cControladoraBusquedaInvestigador.setmArea(cControladoraBusquedaInvestigador.area.idArea.toString())}"/>
                             </p:selectOneMenu>
                             <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraBusquedaInvestigador.especilidad}" style="width: 85%" autoWidth="false" disabled="#{cControladoraBusquedaInvestigador.area == null || cControladoraBusquedaInvestigador.granArea == null}">
                                 <f:selectItem itemLabel="Especialidad" itemValue="#{null}"/>
                                 <f:selectItems value="#{cControladoraBusquedaInvestigador.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                <p:ajax listener="#{cControladoraBusquedaInvestigador.setpEsp(cControladoraBusquedaInvestigador.especilidad.idEspecialidad.toString())}"/>
                             </p:selectOneMenu>
                             <br/><br/>
                             <p:outputLabel value="Línea de investigación:"/><br/>
@@ -68,10 +69,7 @@
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusquedaInvestigador.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusquedaInvestigador.textoBusqueda}</b>                            
-                        </p:outputPanel>
-                        <br/>
-                        <p:outputPanel>
+                            Encontrado(s) <b>#{cControladoraBusquedaInvestigador.resultadosInvestigador().size()}</b> investigador(es) con <b>#{cControladoraBusquedaInvestigador.textoBusqueda}</b><br/><br/>
                             <h:dataTable id="datalistInvestigadores" value="#{cControladoraBusquedaInvestigador.resultadosInvestigador()}" var="item" 
                                          class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
                                 <p:column sortBy="#{item.displayName()}">

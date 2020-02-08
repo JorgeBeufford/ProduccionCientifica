@@ -18,7 +18,7 @@
                         <p:menuitem value="Búsqueda de grupos" class="presentacion"/>
                     </p:breadCrumb>
                 </h:form>
-                <div style="display: inline-flex; justify-content: space-between; margin-top: 5px">
+                <div class="content">
                     <div style="width: 22%">
                         <p:outputPanel>
                             <b>Grupos</b>
@@ -32,19 +32,20 @@
                                 <f:selectItems value="#{cFacultadController.itemsAvailableSelectMany}" var="facultad"
                                                itemLabel="#{facultad.nombre}"
                                                itemValue="#{facultad}"/>
-                                <p:ajax update="filtroPrograma"/>
+                                <p:ajax update="filtroPrograma" listener="#{cControladoraBusquedaGrupo.setFac(cControladoraBusquedaGrupo.facultad.codigo)}"/>
                             </p:selectOneMenu>
                             <p:selectOneMenu id="filtroPrograma" value="#{cControladoraBusquedaGrupo.programa}" title="Filtro Facultad" style="width: 85%" autoWidth="false"  disabled="#{cControladoraBusquedaGrupo.facultad == null}">
                                 <f:selectItem itemLabel="Programa" itemValue="#{null}"/>                                
                                 <f:selectItems value="#{cControladoraBusquedaGrupo.facultad.CProgramaList}" var="programa"
                                                itemLabel="#{programa.nombre}"
                                                itemValue="#{programa}"/>
+                                <p:ajax listener="#{cControladoraBusquedaGrupo.setProg(cControladoraBusquedaGrupo.programa.codigo)}"/>
                             </p:selectOneMenu>                                                       
                             <br/><br/>
                             <p:outputLabel value="Línea de investigación:"/><br/>
-                            <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaGrupo.líneaInvestigacionGrupo}"/><br/><br/>
+                            <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaGrupo.linea}"/><br/><br/>
                             <p:outputLabel for="txtClasificacion" value="Clasificación el Colciencias"/><br/>
-                            <p:selectOneMenu id="txtClasificacion" value="#{cControladoraBusquedaGrupo.clasificacion}" style="width: 85%">
+                            <p:selectOneMenu id="txtClasificacion" value="#{cControladoraBusquedaGrupo.clas}" style="width: 85%">
                                 <f:selectItem itemLabel="Seleccione clasificación" itemValue=""/>
                                 <f:selectItem itemLabel="A" itemValue="A"/>
                                 <f:selectItem itemLabel="A1" itemValue="A1"/>
@@ -53,19 +54,16 @@
                                 <f:selectItem itemLabel="Reconocido" itemValue="Reconocido"/>
                                 <f:selectItem itemLabel="Sin reconocimiento" itemValue="Sin reconocimiento"/>
                                 <f:selectItem itemLabel="N/A" itemValue="N/A"/>
-                            </p:selectOneMenu><br/><br/>
+                            </p:selectOneMenu>
                             <br/><br/>
                             <center>
-                                <p:commandButton icon="ui-icon-search" value="Buscar" action="#{cControladoraBusquedaGrupo.direccionarResultados()}"/>
+                                <p:commandButton icon="ui-icon-search" value="Buscar" actionListener="#{cControladoraBusquedaGrupo.busquedaAvanzada()}"/>
                             </center>
                         </h:form>
                     </div>
                     <div style="width: 76%;">
                         <p:outputPanel>
-                            Encontrado(s) <b>#{cControladoraBusquedaGrupo.resultadosGrupos().size()}</b> grupo(s) de investigación con <b>#{cControladoraBusquedaGrupo.textoBusqueda}</b>                            
-                        </p:outputPanel>
-                        <br/>
-                        <p:outputPanel>
+                            Encontrado(s) <b>#{cControladoraBusquedaGrupo.resultadosGrupos().size()}</b> grupo(s) de investigación con <b>#{cControladoraBusquedaGrupo.textoBusqueda}</b><br/><br/>
                             <h:dataTable id="datalistGrupos" value="#{cControladoraBusquedaGrupo.resultadosGrupos()}" var="item" 
                                          class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
                                 <p:column>

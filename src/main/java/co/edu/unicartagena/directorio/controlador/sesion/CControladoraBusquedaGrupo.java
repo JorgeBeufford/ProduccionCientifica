@@ -15,6 +15,7 @@ import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -37,59 +38,77 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
         this.textoBusqueda = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("search");
         this.fac = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("fac");
         this.prog = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("prog");
-        this.gArea = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("gArea");
-        this.mArea = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("mArea");
-        this.pEsp = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("pEsp");
         this.linea = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("linea");
         this.clas = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("clas");
     }
 
     public List<CGrupoDeInvestigacion> resultadosGrupos() {
-        List<CGrupoDeInvestigacion> grupos = ejbFacadeGrupo.findAll();
-        if (this.textoBusqueda == null) {
-            return grupos;
-        }
-        List<CGrupoDeInvestigacion> resultados = new ArrayList<>();
-        String[] palabras = this.palabras();
+        List<CGrupoDeInvestigacion> grupos = ejbFacadeGrupo.findAll();        
+        List<CGrupoDeInvestigacion> resultados = new ArrayList<>();    
+        
         if ((this.linea != null) && (!this.linea.equals(""))) {
+            
             int i = 0;
             boolean esta = false;
             while (i < grupos.size()) {
-                for (int j = 0; j < grupos.get(i).getCuGrupoLineaList().size(); j++) {
-                    if (grupos.get(i).getCuGrupoLineaList().get(j).getIdLineaGL().getNombre().equals(this.linea)) {
-                        esta = true;
+                for (int j = 0; j < grupos.get(i).getCuGrupoLineaList().size(); j++) { 
+                    if (grupos.get(i).getCuGrupoLineaList().get(j).getIdLineaGL().getNombre().toUpperCase().contains(this.linea.toUpperCase())) {                        
+                        esta = true;                        
                     }
                 }
                 if (!esta) {
                     grupos.remove(i);
                 } else {
                     i++;
+                    esta = false;
                 }
             }
         }
 
-        if (this.programa != null) {
+        if ((this.prog != null) && (!this.prog.equals(""))) {
             int i = 0;
             while (i < grupos.size()) {
-                if (grupos.get(i).getIdGrupoPrograma().equals(this.programa)) {
+                if (grupos.get(i).getIdGrupoPrograma().getCodigo().equals(this.prog)) {
+                    i++;
+                } else {
+                    grupos.remove(i);
+                }
+            }
+        } else {
+            if ((this.fac != null) && (!this.fac.equals(""))) {
+                boolean esta = false;
+                int i = 0;
+                while (i < grupos.size()) {                    
+                        if (grupos.get(i).getIdGrupoPrograma().getCodFacultadP().getCodigo().equals(this.fac)) {
+                            esta = true;
+                        }                    
+                    if (!esta) {
+                        grupos.remove(i);
+                    } else {
+                        i++;
+                        esta = false;
+                    }
+                }
+            }
+        }
+
+        if ((this.clas != null) && (!this.clas.equals(""))) {
+            int i = 0;
+            while (i < grupos.size()) {
+                if (grupos.get(i).getClasificacion().equalsIgnoreCase(this.clas)) {
                     i++;
                 } else {
                     grupos.remove(i);
                 }
             }
         }
-
-        if ((this.clas != null) && (this.clas.equals(""))) {
-            int i = 0;
-            while (i < grupos.size()) {
-                if (grupos.get(i).getClasificacion().equals(this.clas)) {
-                    i++;
-                } else {
-                    grupos.remove(i);
-                }
-            }
+        
+        if (this.textoBusqueda == null) {
+            return grupos;
         }
 
+        String[] palabras = this.palabras();
+        
         for (CGrupoDeInvestigacion resultado : grupos) {
             if (palabras.length != 0) {
                 for (String palabra : palabras) {
@@ -130,8 +149,13 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
     }
 
     public void busquedaAvanzada() throws IOException {
-        String direccion = "/Directorio/faces/resultadosBusquedaGrupos.xhtml?search=" + textoBusqueda;
-
+        ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+        String realPath = servletContext.getContextPath();
+        String direccion = realPath + "/resultadosBusquedaGrupos.xhtml?";
+        
+        if ((this.textoBusqueda != null) && (!this.textoBusqueda.equals(""))) {
+            direccion += "search=" + this.textoBusqueda;
+        }
         if (this.especilidad != null) {
             direccion += "&pEsp=" + this.pEsp;
         } else if (this.area != null) {
@@ -146,12 +170,12 @@ public class CControladoraBusquedaGrupo extends CControladoraBusqueda implements
             direccion += "&fac=" + this.fac;
         }
 
-        if (this.linea != null) {
+        if ((this.linea != null) && (!this.linea.equals(""))) {
             direccion += "&linea=" + this.linea;
         }
 
-        if (this.clas != null) {
-            direccion += "&clas" + this.clas;
+        if ((this.clas != null) && (!this.clas.equals(""))) {
+            direccion += "&clas=" + this.clas;
         }
         FacesContext.getCurrentInstance().getExternalContext().redirect(direccion);
     }

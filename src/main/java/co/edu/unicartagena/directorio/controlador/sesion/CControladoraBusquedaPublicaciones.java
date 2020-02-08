@@ -18,6 +18,7 @@ import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
 import javax.faces.context.FacesContext;
 import javax.faces.bean.ViewScoped;
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -194,7 +195,7 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
         if ((this.pais != null) && (!this.pais.equals(""))) {
             int i = 0;
             while (i < publicaciones.size()) {
-                if (publicaciones.get(i).getPais().equals(this.pais)) {
+                if (publicaciones.get(i).getPais().equalsIgnoreCase(this.pais)) {
                     i++;
                 } else {
                     publicaciones.remove(i);
@@ -249,7 +250,7 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
                 }
 
                 for (CuUsuarioPublicacion cuUsuarioPublicacion : resultado.getCuUsuarioPublicacionList()) {
-                    if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(textoBusqueda)) 
+                    if ((cuUsuarioPublicacion.getIdUsuarioTU().nombreCompleto().toUpperCase().contains(textoBusqueda))
                             && (!resultados.contains(resultado))) {
                         resultados.add(resultado);
                     }
@@ -269,7 +270,9 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
     }
 
     public void busquedaAvanzada() throws IOException {
-        String direccion = "/Directorio/faces/resultadosBusquedaPublicacion.xhtml?";
+        ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+        String realPath = servletContext.getContextPath();
+        String direccion = realPath + "/resultadosBusquedaPublicacion.xhtml?";
 
         if ((this.textoBusqueda != null) && (!this.textoBusqueda.equals(""))) {
             direccion += "search=" + this.textoBusqueda;
@@ -319,7 +322,7 @@ public class CControladoraBusquedaPublicaciones extends CControladoraBusqueda im
         }
         if (!this.renderizarReporte()) {
             Collections.sort(publicaciones);
-        }        
+        }
         return publicaciones;
     }
 
