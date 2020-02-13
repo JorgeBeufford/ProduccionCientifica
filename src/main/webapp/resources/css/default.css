@@ -369,6 +369,9 @@ h4{
 }
 
 .imagenPrincipal{
-    width: 70%; 
-    margin-right: 35px
+    max-width: 100%; 
+    margin-right: 2.56vw;
+    width: 70%;
+    max-width: 100%;
+    height: 70%;
 }

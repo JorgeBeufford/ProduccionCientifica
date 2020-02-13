@@ -15,8 +15,8 @@
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
-                        <p:menuitem value="Gestion investigativa" url="../#{request.contextPath}/Investigador/inicio.xhtml" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="../../" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="../inicio.xhtml" class="presentacion"/>
                         <p:menuitem value="Patentes" class="presentacion"/>                       
                     </p:breadCrumb>
                 </h:form>
@@ -66,8 +66,8 @@
                             <p align="justify">
                                 A continuación ingrese los datos de la patente a registrar. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
-                                Para registrar coinventores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo.<br/>
+                                Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Patente".
                             </p>                            
                         </p:outputPanel>
@@ -121,6 +121,8 @@
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
                             </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
+                            <p:inputText id="txtCoautoresExt" value="#{controladorPatente.coautoresExternos}" class="inputForm" />
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorPatente.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >

@@ -32,7 +32,7 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CPublicacionBibliograficaFacade ejbFacadePublicacion;
     @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;    
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuPublicacionEspecialidadFacade ejbFacadePublicacionEspecialidad;
     @EJB
@@ -45,6 +45,7 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
     private CPublicacionBibliografica libro;
     private CPublicacionBibliografica capituloLibro;
     private List<CUsuario> coautores;
+    private String coautoresExternos;
 
     @PostConstruct
     @Override
@@ -104,6 +105,10 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 Coautores = Coautores.concat(", ");
             }
         }
+
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
         articulo.setCoautores(Coautores);
 
         this.ejbFacadePublicacion.create(new CPublicacionBibliografica(idArticulo = ejbFacadePublicacion.maximoValor() + 1, articulo));
@@ -124,6 +129,7 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
         this.articulo = new CPublicacionBibliografica();
         this.especialidades = new ArrayList<>();
         this.coautores = new ArrayList<>();
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -149,6 +155,11 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         libro.setCoautores(Coautores);
 
         this.ejbFacadePublicacion.create(new CPublicacionBibliografica(idLibro = ejbFacadePublicacion.maximoValor() + 1, libro));
@@ -169,6 +180,7 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
         this.libro = new CPublicacionBibliografica();
         this.especialidades = new ArrayList<>();
         this.coautores = null;
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -194,6 +206,11 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         capituloLibro.setCoautores(Coautores);
 
         this.ejbFacadePublicacion.create(new CPublicacionBibliografica(idCapituloDeLibro = ejbFacadePublicacion.maximoValor() + 1, capituloLibro));
@@ -214,6 +231,7 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
         this.capituloLibro = new CPublicacionBibliografica();
         this.especialidades = new ArrayList<>();
         this.coautores = null;
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -231,9 +249,9 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
     public void eliminar() throws ELException {
         try {
             this.ejbFacadeUsuarioPublicacion.remove(this.selected);
-            
+
             CPublicacionBibliografica producto = this.ejbFacadePublicacion.find(this.selected.getIdPublicacionTU().getIdPublicacion());
-            
+
             List<CuUsuarioPublicacion> usuarioPublicaciones = this.ejbFacadeUsuarioPublicacion.usuariosPublicacion(producto.getIdPublicacion());
             if (!usuarioPublicaciones.isEmpty()) {
                 String NuevosCoautores = "";
@@ -246,11 +264,11 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 producto.setCoautores(NuevosCoautores);
                 this.ejbFacadePublicacion.edit(producto);
             } else {
-                
+
                 for (CuPublicacionEspecialidad cuPublicacionEspecialidadList : this.ejbFacadePublicacionEspecialidad.especialidadesPublicacion(producto.getIdPublicacion())) {
                     this.ejbFacadePublicacionEspecialidad.remove(cuPublicacionEspecialidadList);
                 }
-                
+
                 for (CuGrupoPublicacion cuGrupoPublicacionList : this.ejbFacadeGrupoPublicacion.gruposPublicacion(producto.getIdPublicacion())) {
                     this.ejbFacadeGrupoPublicacion.remove(cuGrupoPublicacionList);
                 }
@@ -326,5 +344,13 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
 
     public void setCoautores(List<CUsuario> coautores) {
         this.coautores = coautores;
+    }
+
+    public String getCoautoresExternos() {
+        return coautoresExternos;
+    }
+
+    public void setCoautoresExternos(String coautoresExternos) {
+        this.coautoresExternos = coautoresExternos;
     }
 }

@@ -46,6 +46,7 @@ public class ControladorPoblacionMejorada extends ControladorInicial implements 
     private CInvestigacionAnimal poblacionMejorada;
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CUsuario> coautores;
+    private String coautoresExternos;
     
     @PostConstruct
     @Override
@@ -77,6 +78,11 @@ public class ControladorPoblacionMejorada extends ControladorInicial implements 
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         poblacionMejorada.setCoautores(Coautores);
 
         this.ejbFacadeIA.create(new CInvestigacionAnimal(idIA = ejbFacadeIA.maximoValor() + 1, poblacionMejorada));
@@ -97,6 +103,7 @@ public class ControladorPoblacionMejorada extends ControladorInicial implements 
         this.poblacionMejorada = new CInvestigacionAnimal();
         this.especialidades = new ArrayList<>();
         this.coautores = new ArrayList<>();
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -191,5 +198,13 @@ public class ControladorPoblacionMejorada extends ControladorInicial implements 
 
     public void setCoautores(List<CUsuario> coautores) {
         this.coautores = coautores;
+    }
+
+    public String getCoautoresExternos() {
+        return coautoresExternos;
+    }
+
+    public void setCoautoresExternos(String coautoresExternos) {
+        this.coautoresExternos = coautoresExternos;
     }
 }

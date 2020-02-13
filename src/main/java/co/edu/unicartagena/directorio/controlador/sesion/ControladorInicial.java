@@ -59,6 +59,7 @@ public class ControladorInicial implements Serializable {
     protected String buscarPor;
     private boolean renderCreate = true;
     private boolean renderEdit = false;
+    protected String contexto;
 
     @PostConstruct
     public void init() {
@@ -139,6 +140,12 @@ public class ControladorInicial implements Serializable {
 
     public void setGrupos(List<CGrupoDeInvestigacion> grupos) {
         this.grupos = grupos;
+    }
+
+    public String getContexto() {
+        ServletContext servletContext = (ServletContext) FacesContext.getCurrentInstance().getExternalContext().getContext();
+        String realPath = servletContext.getContextPath(); // Sustituye "/" por el directorio ej: "/upload"            
+        return realPath;
     }
 
     public boolean isRenderCreate() {
@@ -232,7 +239,7 @@ public class ControladorInicial implements Serializable {
 
     public void verificarInvestigador() throws IOException {
         if ((this.usuario == null) || (this.usuario.getAdministra() != 0)) {
-            FacesContext.getCurrentInstance().getExternalContext().redirect("/Directorio/faces/login.xhtml");
+            FacesContext.getCurrentInstance().getExternalContext().redirect(this.getContexto() + "/login.xhtml");
         }
     }
 
@@ -244,7 +251,7 @@ public class ControladorInicial implements Serializable {
 
     public void verificarAdministracion() throws IOException {
         if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
-            FacesContext.getCurrentInstance().getExternalContext().redirect("/Directorio/faces/login.xhtml");
+            FacesContext.getCurrentInstance().getExternalContext().redirect(this.getContexto() + "/login.xhtml");
         }
     }
 

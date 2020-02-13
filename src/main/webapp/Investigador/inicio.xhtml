@@ -16,7 +16,7 @@
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="../" class="presentacion"/>
                         <p:menuitem value="Gestion investigativa" class="presentacion"/>                       
                     </p:breadCrumb>
                 </h:form>
@@ -30,7 +30,7 @@
                     <h:outputText value="#{controladorInicial.usuario.CSesion.ultimaSesion}">
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
                     </h:outputText><br/><br/>
-                    Tiene pendientes solicitudes de:<br/>
+                    No tienes pendientes solicitudes<br/>
                     <br/>
                     <br/>
                     Para leer y conocer los términos y condiciones del sistema haga en el enlace "Terminos de uso y Politicas de privacidad"<br/>

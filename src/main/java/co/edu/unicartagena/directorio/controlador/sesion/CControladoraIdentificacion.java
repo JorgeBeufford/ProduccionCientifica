@@ -43,6 +43,7 @@ public class CControladoraIdentificacion extends ControladorInicial implements S
     public void editarUsuario() {
         nuevoImagen();
         this.ejbFacade.edit(this.usuario);
+        this.setRenderEdit(false);
         FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Cuenta actualizada", "Cuenta actualizada");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }
@@ -117,18 +118,22 @@ public class CControladoraIdentificacion extends ControladorInicial implements S
         this.destino = destino;
     }
 
+    @Override
     public boolean isRenderCreate() {
         return renderCreate;
     }
 
+    @Override
     public void setRenderCreate(boolean renderCreate) {
         this.renderCreate = renderCreate;
     }
 
+    @Override
     public boolean isRenderEdit() {
         return renderEdit;
     }
 
+    @Override
     public void setRenderEdit(boolean renderEdit) {
         this.renderEdit = renderEdit;
         if (this.renderEdit) {

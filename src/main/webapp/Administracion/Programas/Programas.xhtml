@@ -9,13 +9,13 @@
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
             <ui:define name="pageTitle">
-                ProducciÃ³n por Programas
+                Producción por Programas
             </ui:define>
             <ui:define name="breadCrumb">
                 <h:form id="informeForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
-                        <p:menuitem value="Gestion vicerrectoría" url="../#{request.contextPath}/Administracion/inicio.xhtml" class="presentacion"/>
+                        <p:menuitem value="Inicio" url="#{controladorInicial.contexto}" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="#{controladorInicial.contexto}/Administracion/inicio.xhtml" class="presentacion"/>
                         <p:menuitem value="ProducciÃ³n por Programas" class="presentacion"/>   
                     </p:breadCrumb>
                 </h:form>

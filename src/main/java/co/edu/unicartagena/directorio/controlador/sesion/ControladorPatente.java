@@ -46,6 +46,7 @@ public class ControladorPatente extends ControladorInicial implements Serializab
     private CPatente patente;
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CUsuario> inventores;
+    private String coautoresExternos;
 
     @PostConstruct
     @Override
@@ -73,6 +74,11 @@ public class ControladorPatente extends ControladorInicial implements Serializab
                 Inventores = Inventores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Inventores += this.coautoresExternos;
+        }
+        
         this.patente.setInventores(Inventores);
 
         this.ejbFacadePatente.create(patente);
@@ -92,6 +98,7 @@ public class ControladorPatente extends ControladorInicial implements Serializab
         this.patente = new CPatente();
         this.especialidades = new ArrayList<>();
         this.inventores = new ArrayList<>();
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -177,4 +184,13 @@ public class ControladorPatente extends ControladorInicial implements Serializab
     public void setSelected(CuUsuarioPatente selected) {
         this.selected = selected;
     }
+
+    public String getCoautoresExternos() {
+        return coautoresExternos;
+    }
+
+    public void setCoautoresExternos(String coautoresExternos) {
+        this.coautoresExternos = coautoresExternos;
+    }
+    
 }

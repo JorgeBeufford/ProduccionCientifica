@@ -46,6 +46,12 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioContenidoFacade ejbFacadeUsuarioContenido;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CFormacionAcademicaFacade ejbFacadeFormacion;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CExperienciaProfesionalFacade ejbFacadeExperiencia;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CReconocimientoFacade ejbFacadeReconocimiento;
 
     private CUsuario investigador;
     private List<CPublicacionBibliografica> articulos = null;
@@ -203,7 +209,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
 
     public List<CFormacionAcademica> getFormaciones() {
         if (formaciones == null) {
-            formaciones = this.getInvestigador().getCFormacionAcademicaList();
+            formaciones = this.ejbFacadeFormacion.formacionesAcademicasUsuario(this.getInvestigador().getCodigo());
         }
         Collections.sort(formaciones);
         return formaciones;
@@ -215,7 +221,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
 
     public List<CExperienciaProfesional> getExperiencias() {
         if (experiencias == null) {
-            experiencias = this.getInvestigador().getCExperienciaProfesionalList();
+            experiencias = this.ejbFacadeExperiencia.experienciasProfesionalUsuario(this.getInvestigador().getCodigo());
         }
         Collections.sort(experiencias);
         return experiencias;
@@ -227,7 +233,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
 
     public List<CReconocimiento> getReconocimientos() {
         if (reconocimientos == null) {
-            reconocimientos = this.getInvestigador().getCReconocimientoList();
+            reconocimientos = this.ejbFacadeReconocimiento.reconocimientosUsuario(this.getInvestigador().getCodigo());
         }
         Collections.sort(reconocimientos);
         return reconocimientos;

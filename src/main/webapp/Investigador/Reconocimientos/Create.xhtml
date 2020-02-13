@@ -13,25 +13,25 @@
             <h:form id="CReconocimientoCreateForm">
                 <h:panelGroup id="display">
                     <h:panelGrid columns="2" rendered="#{cReconocimientoController.selected != null}">
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_nombre}" for="nombre" />
-                        <h:inputTextarea rows="4" cols="30" id="nombre" value="#{cReconocimientoController.selected.nombre}" title="#{bundle.CreateCReconocimientoTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_nombre}"/>
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_institucion}" for="institucion" />
-                        <h:inputTextarea rows="4" cols="30" id="institucion" value="#{cReconocimientoController.selected.institucion}" title="#{bundle.CreateCReconocimientoTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_institucion}"/>
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_otorgadoInstitucion}" for="otorgadoInstitucion" />
-                        <h:selectOneMenu id="otorgadoInstitucion" value="#{cReconocimientoController.selected.otorgadoInstitucion}" title="#{bundle.CreateCReconocimientoTitle_otorgadoInstitucion}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_otorgadoInstitucion}">
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_nombre}" for="nombre" />
+                        <p:inputTextarea rows="4" cols="30" id="nombre" value="#{cReconocimientoController.selected.nombre}" title="#{bundle.CreateCReconocimientoTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_nombre}"/>
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_institucion}" for="institucion" />
+                        <p:inputTextarea rows="4" cols="30" id="institucion" value="#{cReconocimientoController.selected.institucion}" title="#{bundle.CreateCReconocimientoTitle_institucion}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_institucion}"/>
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_otorgadoInstitucion}" for="otorgadoInstitucion" />
+                        <p:selectOneMenu id="otorgadoInstitucion" value="#{cReconocimientoController.selected.otorgadoInstitucion}" title="#{bundle.CreateCReconocimientoTitle_otorgadoInstitucion}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_otorgadoInstitucion}">
                             <f:selectItem itemValue="1" itemLabel="Si"/>
                             <f:selectItem itemValue="0" itemLabel="No"/>
-                        </h:selectOneMenu>
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_tipo}" for="tipo" />
-                        <h:selectOneMenu id="tipo" value="#{cReconocimientoController.selected.tipo}" title="#{bundle.CreateCReconocimientoTitle_tipo}" >
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_tipo}" for="tipo" />
+                        <p:selectOneMenu id="tipo" value="#{cReconocimientoController.selected.tipo}" title="#{bundle.CreateCReconocimientoTitle_tipo}" >
                             <f:selectItem itemValue="Condecoración" itemLabel="Condecoración"/>
-                        </h:selectOneMenu>
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_ambito}" for="ambito" />
-                        <h:selectOneMenu id="ambito" value="#{cReconocimientoController.selected.ambito}" title="#{bundle.CreateCReconocimientoTitle_ambito}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_ambito}">
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_ambito}" for="ambito" />
+                        <p:selectOneMenu id="ambito" value="#{cReconocimientoController.selected.ambito}" title="#{bundle.CreateCReconocimientoTitle_ambito}" required="true" requiredMessage="#{bundle.CreateCReconocimientoRequiredMessage_ambito}">
                             <f:selectItem itemValue="Nacional" itemLabel="Nacional"/>
                             <f:selectItem itemValue="Internacional" itemLabel="Internacional"/>
-                        </h:selectOneMenu>
-                        <h:outputLabel value="#{bundle.CreateCReconocimientoLabel_fecha}" for="fecha" />
+                        </p:selectOneMenu>
+                        <p:outputLabel value="#{bundle.CreateCReconocimientoLabel_fecha}" for="fecha" />
                         <p:calendar id="fecha" pattern="MM/dd/yyyy" value="#{cReconocimientoController.selected.fecha}" title="#{bundle.EditCReconocimientoTitle_fecha}" required="true" requiredMessage="#{bundle.EditCReconocimientoRequiredMessage_fecha}" showOn="button"/>
                     </h:panelGrid>
                     <p:commandButton actionListener="#{cReconocimientoController.create}" value="#{bundle.Save}" update="display,:CReconocimientoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CReconocimientoCreateDialog');"/>

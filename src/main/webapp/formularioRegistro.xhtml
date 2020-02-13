@@ -34,7 +34,7 @@
                                            itemValue="#{programa.nombre}"/>
                         </p:selectOneMenu>
                         <p:outputLabel for="txtNombreCita" >Nombre en citaciones</p:outputLabel>
-                        <p:inputText id="txtNombreCita" class="inputForm" value="#{controladorFormularioRegistro.selected.nombreCitaciones}"/>
+                        <p:inputText id="txtNombreCita" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.nombreCitaciones}"/>
                         <p:outputLabel for="fileFoto" >Foto de perfil (Opcional)</p:outputLabel>
                         <p:fileUpload id="fileFoto" style="height: 25px; font-size: 17.6px;" 
                                       value="#{controladorFormularioRegistro.file}" mode="simple" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"/>

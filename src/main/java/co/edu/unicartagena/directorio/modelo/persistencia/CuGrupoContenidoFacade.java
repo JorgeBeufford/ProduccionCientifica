@@ -61,5 +61,19 @@ public class CuGrupoContenidoFacade extends AbstractFacade<CuGrupoContenido> {
         }
         return resultados;
     }
+    
+    public List<CuGrupoContenido> contenidosGrupo(String codigo) {
+        List<CuGrupoContenido> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuGrupoContenido c JOIN c.idGrupoGC u WHERE u.codigo = :codigo";
+            Query query = em.createQuery(consulta, CuGrupoContenido.class);
+            query.setParameter("codigo", codigo);
+            resultados = query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }
 
 }

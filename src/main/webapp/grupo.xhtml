@@ -32,8 +32,8 @@
                     <h:outputLabel value="Clasificación en Colciencias: " class="presentacionLabel"/>
                     <h:outputText value="#{cControladoraGrupo.grupo.clasificacion}"/> <br/>
                     <h:outputLabel value="Presentacion:" class="presentacionLabel"/>
-                    <h:outputText value="#{cControladoraGrupo.grupo.presentacion}" escape="false" class="presentacion"/>
-                    <h:outputText value="#{cControladoraGrupo.grupo.descripcion}" escape="false" class="presentacion" style="display: block"/>
+                    <h:outputText value="#{cControladoraGrupo.grupo.presentacion}" escape="false" class="presentacion" style="text-align: justify"/>
+                    <h:outputText value="#{cControladoraGrupo.grupo.descripcion}" escape="false" class="presentacion" style="display: block; text-align: justify"/>
                     <h:outputLabel value="Lineas de investigación: " class="presentacionLabel"/>
                     <ul>
                         <ui:repeat value="#{cControladoraGrupo.unionesGL}" var="Glinea">                       
@@ -56,7 +56,8 @@
                     <h:panelGroup rendered="#{!cControladoraGrupo.renderizarReporte()}">
                         <h:outputLabel id="Articulos" value="Articulos:" class="presentacionLabel"/>
                         <ul>
-                            <h:dataTable id="ArticulosList" value="#{cControladoraGrupo.articulos}" var="item" class="table table-striped">                            
+                            <h:outputText value="No hay artículos disponibles" rendered="#{empty cControladoraGrupo.articulos}"/>
+                            <h:dataTable id="ArticulosList" value="#{cControladoraGrupo.articulos}" var="item" class="table table-striped" rendered="#{!empty cControladoraGrupo.articulos}">                            
                                 <h:column>
                                     <f:facet name="header">
                                         <h:outputText value="N°"/>
@@ -143,7 +144,8 @@
                         </ul>
                         <h:outputLabel id="Libros" value="Libros:" class="presentacionLabel"/>
                         <ul>
-                            <h:dataTable id="LibrosList" value="#{cControladoraGrupo.libros}" var="item" class="table table-striped">
+                            <h:outputText value="No hay libros disponibles" rendered="#{empty cControladoraGrupo.libros}"/>
+                            <h:dataTable id="LibrosList" value="#{cControladoraGrupo.libros}" var="item" class="table table-striped" rendered="#{!empty cControladoraGrupo.libros}">
                                 <h:column>
                                     <f:facet name="header">
                                         <h:outputText value="N°"/>
@@ -230,7 +232,8 @@
                         </ul>                    
                         <h:outputLabel id="Capitulos" value="Capítulos de libros:" class="presentacionLabel"/>
                         <ul>
-                            <h:dataTable id="CapitulosLibrosList" value="#{cControladoraGrupo.capituloLibros}" var="item" class="table table-striped">                            
+                            <h:outputText value="No hay capítulos de libros disponibles" rendered="#{empty cControladoraGrupo.capituloLibros}"/>
+                            <h:dataTable id="CapitulosLibrosList" value="#{cControladoraGrupo.capituloLibros}" var="item" class="table table-striped" rendered="#{!empty cControladoraGrupo.capituloLibros}">
                                 <h:column>
                                     <f:facet name="header">
                                         <h:outputText value="N°"/>
@@ -245,7 +248,7 @@
                                 </h:column>
                                 <h:column>
                                     <f:facet name="header">
-                                        <h:outputText value="Artículos de revista: #{cControladoraGrupo.articulos.size()}"/>
+                                        <h:outputText value="Capítulos de libros: #{cControladoraGrupo.capituloLibros.size()}"/>
                                     </f:facet>
                                     <b><h:outputText value="#{item.titulo}" /></b><br/>
                                     <h:outputText value="#{item.informacionCualitativa()}" escape="false"/><br/>
@@ -317,7 +320,8 @@
                         </ul>
                         <h:outputLabel id="Proyectos" value="Proyectos :" class="presentacionLabel"/>
                         <ul>
-                            <h:dataTable id="ProyectosList" value="#{cControladoraGrupo.unionesUPr}" var="proyecto" class="table table-striped">
+                            <h:outputText value="No hay proyectos disponibles" rendered="#{empty cControladoraGrupo.unionesUPr}"/>
+                            <h:dataTable id="ProyectosList" value="#{cControladoraGrupo.unionesUPr}" var="proyecto" class="table table-striped" rendered="#{!empty cControladoraGrupo.unionesUPr}">
                                 <f:facet name="header">
                                     <h:outputText value="Proyectos: #{cControladoraGrupo.unionesUPr.size()}"/>
                                 </f:facet>
@@ -352,7 +356,7 @@
                                     <h:outputLabel value="Instución participante: "/>
                                     <h:outputText value="#{proyecto.institucion}, "/>
                                     <h:outputText value="#{proyecto.participacionInstitucion}"/><br/>
-                                    <h:outputLabel value="Otras instituciones participantes : "/>
+                                    <h:outputLabel value="Otras instituciones participantes: "/>
                                     <h:outputText value="#{proyecto.otraInstitucion}"/><br/>
                                     <h:form style="margin-top: 7px">
                                         <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{proyecto.idProyecto})" class="linkInfo" target="_self">
@@ -416,9 +420,17 @@
                 <h:form id="GrupoDeinvestigacion" rendered="#{cControladoraPerfil.renderizarReporte()}">
                     <h:outputLabel value="Articulos:" class="presentacionLabel"/>
                     <p:dataTable id="Articulos" value="#{cControladoraGrupo.articulos}" var="item"
+                                 draggableColumns="true"
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
                                  class="table table-striped">
                         <f:facet name="header">
                             <h:outputText value="Artículos de revista: #{cControladoraGrupo.articulos.size()}"/>
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Articulos" fileName="Articulos - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
                         </f:facet>
                         <p:column sortBy="#{item.titulo}">
                             <f:facet name="header">
@@ -469,17 +481,25 @@
                             <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
                         </p:column>
                         <f:facet name="footer">
-                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte2">                                    
-                                <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
-                                <p:dataExporter type="xls" target="Articulos" fileName="Articulos-#{cControladoraGrupo.grupo.nombre}" />
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Articulos" fileName="Articulos - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
                             </h:commandLink>
                         </f:facet>
                     </p:dataTable>
                     <h:outputLabel value="Libros:" class="presentacionLabel"/>
                     <p:dataTable id="Libros" value="#{cControladoraGrupo.libros}" var="item"
+                                 draggableColumns="true"
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
                                  class="table table-striped">
                         <f:facet name="header">
-                            <h:outputText value="Libros publicados: #{cControladoraGrupo.articulos.size()}"/>
+                            <h:outputText value="Libros publicados: #{cControladoraGrupo.libros.size()}"/>
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Libros" fileName="Libros - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
                         </f:facet>
                         <p:column sortBy="#{item.titulo}">
                             <f:facet name="header">
@@ -530,17 +550,25 @@
                             <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
                         </p:column>
                         <f:facet name="footer">
-                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte2">                                    
-                                <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
-                                <p:dataExporter type="xls" target="Libros" fileName="Libros-#{cControladoraGrupo.grupo.nombre}" />
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Libros" fileName="Libros - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
                             </h:commandLink>
                         </f:facet>
                     </p:dataTable>
                     <h:outputLabel value="Capítulos de libros:" class="presentacionLabel"/>
                     <p:dataTable id="CapitulosLibros" value="#{cControladoraGrupo.capituloLibros}" var="item"
+                                 draggableColumns="true"
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
                                  class="table table-striped">
                         <f:facet name="header">
                             <h:outputText value="Capítulos de libro: #{cControladoraGrupo.capituloLibros.size()}"/>
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capitulos de libro - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
                         </f:facet>
                         <p:column sortBy="#{item.titulo}">
                             <f:facet name="header">
@@ -591,9 +619,9 @@
                             <h:outputText value="#{item.facultad}" style="font-size: 14px"/>
                         </p:column>
                         <f:facet name="footer">
-                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte2">                                    
-                                <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
-                                <p:dataExporter type="xls" target="CapitulosLibros" fileName="CapitulosLibro-#{cControladoraGrupo.grupo.nombre}" />
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capitulos de libro - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
                             </h:commandLink>
                         </f:facet>
                     </p:dataTable>
@@ -602,6 +630,10 @@
                                  class="table table-striped">
                         <f:facet name="header">
                             <h:outputText value="Proyectos: #{cControladoraGrupo.unionesUPr.size()}"/>
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Proyectos" fileName="Proyectos - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
                         </f:facet>
                         <p:column sortBy="#{item.titulo}">
                             <f:facet name="header">
@@ -680,12 +712,188 @@
                             <h:outputText value="#{item.coautores}"/>
                         </p:column>
                         <f:facet name="footer">
-                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte2">                                    
-                                <h:graphicImage value="/resources/images/excel.png" width="30" style="float: left"/>
-                                <p:dataExporter type="xls" target="Proyectos" fileName="Proyectos-#{cControladoraGrupo.grupo.nombre}" />
+                            <h:commandLink value="Generar reporte" title="Generar Excel" style="float: right" class="reporte">                                    
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="Proyectos" fileName="Proyectos - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
                             </h:commandLink>
                         </f:facet>
                     </p:dataTable>                        
+                    <h:outputLabel value="Contenidos impresos generados:" class="presentacionLabel"/>
+                    <p:dataTable id="impresos" value="#{cControladoraGrupo.impresos}" var="item"
+                                 draggableColumns="true"
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
+                                 class="table table-striped"
+                                 >
+                        <f:facet name="header">
+                            <h:outputText value="Contenidos impresos: #{cControladoraGrupo.impresos.size()}"/>
+                            <h:commandLink value="Generar reporte" title="Contenidos impresos" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="impresos" fileName="Contenido impreso - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+
+                        </f:facet>                        
+                        <p:column sortBy="#{item.tipoProducto}" filterMatchMode="contains" filterBy="#{item.tipoProducto}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_tipoProducto}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoProducto}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.nombre}" filterMatchMode="contains" filterBy="#{item.nombre}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_nombre}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombre}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.ambito}" filterMatchMode="contains" filterBy="#{item.ambito}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_ambito}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ambito}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fecha}" filterMatchMode="contains" filterBy="#{item.fecha}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_fecha}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fecha}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.medio}" filterMatchMode="contains" filterBy="#{item.medio}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_medio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.medio}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.institucion}" filterMatchMode="contains" filterBy="#{item.institucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.lugar}" filterMatchMode="contains" filterBy="#{item.lugar}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_lugar}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lugar}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.duracion}" filterMatchMode="contains" filterBy="#{item.duracion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_duracion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.duracion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.entidadEmisora}" filterMatchMode="contains" filterBy="#{item.entidadEmisora}">
+                            <f:facet name="header">
+                                <h:outputText value="Entidad emisora"/>
+                            </f:facet>
+                            <h:outputText value="#{item.entidadEmisora}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.doiId}" filterMatchMode="contains" filterBy="#{item.doiId}"> 
+                            <f:facet name="header">
+                                <h:outputText value="DOI"/>
+                            </f:facet>
+                            <h:outputText value="#{item.doiId}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.coautores}" filterMatchMode="contains" filterBy="#{item.coautores}">
+                            <f:facet name="header">
+                                <h:outputText value="Coautores"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>                                               
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Contenidos impresos" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="impresos" fileName="Contenido impreso - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                    <h:outputLabel value="Contenidos multimedias generados:" class="presentacionLabel"/>
+                    <p:dataTable id="multimedias" value="#{cControladoraGrupo.multimedias}" var="item"                                 
+                                 paginator="true" draggableColumns="true"                                
+                                 rows="10"
+                                 rowsPerPageTemplate="10,50,100,200"
+                                 class="table table-striped"
+                                 >
+                        <f:facet name="header">
+                            <h:outputText value="Contenidos multimedias: #{cControladoraGrupo.multimedias.size()}"/>          
+                            <p:outputPanel>                                                                
+                                <h:commandLink value="Generar reporte" title="Contenidos multimedias" class="reporte">                                
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="multimedias" fileName="Contenidos multimedias - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                                </h:commandLink>
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column sortBy="#{item.tipoProducto}" filterMatchMode="contains" filterBy="#{item.tipoProducto}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_tipoProducto}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.tipoProducto}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.nombre}" filterMatchMode="contains" filterBy="#{item.nombre}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_nombre}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombre}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.ambito}" filterMatchMode="contains" filterBy="#{item.ambito}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_ambito}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ambito}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.fecha}" filterMatchMode="contains" filterBy="#{item.fecha}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_fecha}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fecha}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.medio}" filterMatchMode="contains" filterBy="#{item.medio}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_medio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.medio}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.institucion}" filterMatchMode="contains" filterBy="#{item.institucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.lugar}" filterMatchMode="contains" filterBy="#{item.lugar}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_lugar}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lugar}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.link}" filterMatchMode="contains" filterBy="#{item.link}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_link}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.link}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.duracion}" filterMatchMode="contains" filterBy="#{item.duracion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_duracion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.duracion}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.entidadEmisora}" filterMatchMode="contains" filterBy="#{item.entidadEmisora}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCContenidoTitle_entidadEmisora}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.entidadEmisora}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Contenidos multimedias" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="multimedias" fileName="Contenidos multimedias - #{cControladoraGrupo.grupo.nombre}" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
                 </h:form>                
             </ui:define>
         </ui:composition>    

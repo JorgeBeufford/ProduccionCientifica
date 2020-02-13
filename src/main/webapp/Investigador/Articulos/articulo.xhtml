@@ -11,8 +11,8 @@
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
-                        <p:menuitem value="Inicio" url="../#{request.contextPath}" class="presentacion"/>
-                        <p:menuitem value="Gestion investigativa" url="../#{request.contextPath}/Investigador/inicio.xhtml" class="presentacion"/>                       
+                        <p:menuitem value="Inicio" url="../../" class="presentacion"/>
+                        <p:menuitem value="Gestion investigativa" url="../inicio.xhtml" class="presentacion"/>                       
                         <p:menuitem value="Artículos" class="presentacion"/>                       
                     </p:breadCrumb>
                 </h:form>
@@ -61,7 +61,7 @@
                                 A continuación ingrese los datos del artículo publicado en revista especializada. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo.<br/>
+                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear artículo".
                             </p>                            
                         </p:outputPanel>
@@ -118,15 +118,17 @@
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorArticulo.articulo.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" cols="30" required="true" value="#{controladorArticulo.articulo.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorArticulo.articulo.resumen}" class="inputFormtext"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores"/>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="30" value="#{controladorArticulo.articulo.resumen}" class="inputForm"/>
+                            <p:outputLabel for="txtCoautores" value="Coautores internos"/>
                             <p:autoComplete id="txtCoautores" value="#{controladorArticulo.coautores}" completeMethod="#{controladorArticulo.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
                             </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
+                            <p:inputText id="txtCoautoresExt" value="#{controladorArticulo.coautoresExternos}" class="inputForm" />
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorArticulo.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >

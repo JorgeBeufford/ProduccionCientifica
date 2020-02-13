@@ -40,6 +40,7 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
     private List<CUsuario> coautores;
     private boolean renderCreate = true;
     private boolean renderEdit = false;
+    private String coautoresExternos;
 
     @PostConstruct
     @Override
@@ -99,6 +100,14 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.coautores = coautores;
     }
 
+    public String getCoautoresExternos() {
+        return coautoresExternos;
+    }
+
+    public void setCoautoresExternos(String coautoresExternos) {
+        this.coautoresExternos = coautoresExternos;
+    }
+
     @Override
     public boolean isRenderCreate() {
         return renderCreate;
@@ -150,6 +159,11 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         Coautores = Coautores.concat(".");
         tutoria.setCoautores(Coautores);
 
@@ -171,7 +185,8 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.tutoria = new CTutoria();
         this.especialidades = new ArrayList<>();
         this.items = null;
-        coautores = null;
+        this.coautores = null;
+        this.coautoresExternos = null;
 
         FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Producto registrado", "Producto Registrado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);

@@ -47,6 +47,7 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
     private CContenido multimedia;
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CUsuario> coautores = new ArrayList<>();
+    private String coautoresExternos;
 
     @PostConstruct
     @Override
@@ -79,6 +80,11 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         impreso.setCoautores(Coautores);
 
         this.ejbFacadeContenido.create(new CContenido(idImpreso = ejbFacadeContenido.maximoValor() + 1, impreso));
@@ -99,6 +105,7 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
         this.impreso = new CContenido();
         this.especialidades = new ArrayList<>();
         this.coautores = new ArrayList<>();
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -124,6 +131,11 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
                 Coautores = Coautores.concat(", ");
             }
         }
+        
+        if (this.coautoresExternos != null) {
+            Coautores += this.coautoresExternos;
+        }
+        
         multimedia.setCoautores(Coautores);
 
         this.ejbFacadeContenido.create(new CContenido(idMultimedia = ejbFacadeContenido.maximoValor() + 1, multimedia));
@@ -144,6 +156,7 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
         this.multimedia = new CContenido();
         this.especialidades = new ArrayList<>();
         this.coautores = new ArrayList<>();
+        this.coautoresExternos = null;
         this.items = null;
         this.grupos = new ArrayList<>();
 
@@ -253,6 +266,14 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
 
     public void setCoautores(List<CUsuario> coautores) {
         this.coautores = coautores;
+    }
+
+    public String getCoautoresExternos() {
+        return coautoresExternos;
+    }
+
+    public void setCoautoresExternos(String coautoresExternos) {
+        this.coautoresExternos = coautoresExternos;
     }
 
 }
