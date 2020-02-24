@@ -82,7 +82,7 @@
                                 A continuación ingrese los datos del trabajo o tutoría dirigido. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
+                                al mostrarse en el campo.<br/>
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Guardar".
                             </p>                            
                         </p:outputPanel>
@@ -127,20 +127,24 @@
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" width="100%" cellspacing="5">                                                        
-                            <p:outputLabel value="#{bundle.CreateCTutoriaLabel_palabrasClave}" for="palabrasClave" />
-                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.tutoria.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:outputLabel for="palabrasClave" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea rows="3" cols="30" id="palabrasClave" value="#{cControladoraDirigidos.tutoria.palabrasClave}" title="#{bundle.CreateCTutoriaTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCTutoriaRequiredMessage_palabrasClave}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCTutoriaLabel_resumen}" for="resumen" />
                             <p:inputTextarea rows="10" cols="30" id="resumen" value="#{cControladoraDirigidos.tutoria.resumen}" title="#{bundle.CreateCTutoriaTitle_resumen}" class="inputForm"/>
-                            <p:outputLabel value="Directores y co-directores" for="txtCoautores" />
+                            <p:outputLabel for="txtCoautores" >
+                                Co-directores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{cControladoraDirigidos.coautores}" completeMethod="#{cControladoraDirigidos.completeCoautor}" multiple="true" class="inputForm"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{cControladoraDirigidos.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
-                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:outputLabel value="Áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{cControladoraDirigidos.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
                                     <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
                                     <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
@@ -160,6 +164,11 @@
                             <p:autoComplete id="txtEspecialidades" value="#{cControladoraDirigidos.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{cControladoraDirigidos.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{cControladoraDirigidos.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
                         </h:panelGrid>                        
                     </h:panelGroup>
                     <hr/>

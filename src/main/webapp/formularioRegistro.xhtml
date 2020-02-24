@@ -67,8 +67,9 @@
                         <p:outputLabel for="txtFechaNac" >Fecha de nacimiento</p:outputLabel>
                         <p:calendar  id="txtFechaNac" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0" value="#{controladorFormularioRegistro.fechaNacimiento}"/>
                         <p:outputLabel for="txtGrupo" value="Grupo(s) de investigación"/>
-                        <p:selectManyMenu id="txtGrupo" value="#{controladorFormularioRegistro.gruposUsuario}" required="true" requiredMessage="Por favor introdusca el grupo al que pertenece" style="max-width: 400px; width: 400px" 
-                                          converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                        <p:selectManyMenu id="txtGrupo" value="#{controladorFormularioRegistro.gruposUsuario}" required="true" requiredMessage="Por favor introdusca el grupo al que pertenece" style=" width: 100%" 
+                                          converter="cGrupoDeInvestigacionConverter" showCheckbox="true"
+                                          filter="true" filterMatchMode="startsWith">
                             <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectMany}" var="item" itemLabel="#{item.nombre}" itemValue="#{item}"/>
                         </p:selectManyMenu>
                     </h:panelGrid>

@@ -26,6 +26,8 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
         
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioProyectoFacade ejbFacadeUsuarioProyecto;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioGiFacade ejbFacadeUsuarioGrupo;
 
     private FacesContext context = FacesContext.getCurrentInstance();
     protected String fac;
@@ -95,7 +97,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
 
     public List<CGrupoDeInvestigacion> gruposResultadoInvestigador(CUsuario investigador) {
         List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
-        for (CuUsuarioGi union : investigador.getCuUsuarioGiList()) {
+        for (CuUsuarioGi union : this.ejbFacadeUsuarioGrupo.gruposUsuario(investigador.getCodigo())) {
             gruposResultados.add(union.getCodigoGI());
         }
         return gruposResultados;
@@ -104,7 +106,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     @Override
     public List<CUsuario> investigadoresResultadoGrupo(CGrupoDeInvestigacion grupo) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioGi union : grupo.getCuUsuarioGiList()) {
+        for (CuUsuarioGi union : this.ejbFacadeUsuarioGrupo.usuariosGrupo(grupo.getCodigo())) {
             resultadosUsuarios.add(union.getCodigoUsuario());
         }
         return resultadosUsuarios;
@@ -113,7 +115,7 @@ public class CControladoraBusqueda extends ControladorInicial implements Seriali
     @Override
     public List<CUsuario> investigadoresResultadoProyecto(CProyecto proyecto) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioProyecto union : proyecto.getCuUsuarioProyectoList()) {
+        for (CuUsuarioProyecto union : this.ejbFacadeUsuarioProyecto.usuariosProyecto(proyecto.getIdProyecto())) {
             resultadosUsuarios.add(union.getIdUsuarioUPr());
         }
         return resultadosUsuarios;

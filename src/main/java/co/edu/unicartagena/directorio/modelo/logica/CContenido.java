@@ -161,6 +161,25 @@ public class CContenido implements Serializable, Comparable<CContenido> {
         this.palabrasClave = palabrasClave;
     }
 
+    public String informacionReporte() {
+        String informacion = "";
+        if (!this.resumen.equals("")) {
+            informacion += "<b>Resumen: </b>" + this.resumen + "<br/>";
+        }
+
+        informacion += "<b>Palabras clave: </b>" + this.palabrasClave + "<br/>";
+
+        if (!this.cuContenidoEspecialidadList.isEmpty()) {
+            informacion += "<b>Áreas de conocimiento: </b></br>";
+            for (CuContenidoEspecialidad cuPublicacionEspecialidadList1 : this.cuContenidoEspecialidadList) {
+                informacion += "<li>" + cuPublicacionEspecialidadList1.getIdEspecialidadCE().getIdArea().getIdGranArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadCE().getIdArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadCE().getNombre() + "</li>";
+            }
+        }
+        return informacion;
+    }
+    
     public String getTipoContenido() {
         return tipoContenido;
     }

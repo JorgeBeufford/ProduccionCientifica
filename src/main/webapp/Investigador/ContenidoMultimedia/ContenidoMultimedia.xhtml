@@ -72,8 +72,8 @@
                                 A continuación ingrese los datos del contenido Multimedia. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
-                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear Contenido Multimedia".
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Contenido Multimedia".
                             </p>                            
                         </p:outputPanel>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
@@ -121,17 +121,18 @@
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladoraContenido.multimedia.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladoraContenido.multimedia.palabrasClave}" class="inputFormtext"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
                             <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladoraContenido.multimedia.resumen}" class="inputFormtext"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores"/>
+                            <p:outputLabel for="txtCoautores">
+                                Coautores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladoraContenido.coautores}" completeMethod="#{controladoraContenido.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{controladoraContenido.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladoraContenido.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -162,7 +163,7 @@
                     </h:panelGroup>
                     <br/>
                     <br/>
-                    <p:commandButton actionListener="#{controladoraContenido.crearMultimedia()}" value="Crear Contenido Multimedia" update="CContenidoCreateForm,:CContenidoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CContenidoCreateDialog');"/>
+                    <p:commandButton actionListener="#{controladoraContenido.crearMultimedia()}" value="Registrar Contenido Multimedia" update="CContenidoCreateForm,:CContenidoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CContenidoCreateDialog');"/>
                     <p:commandButton value="Cancelar" onclick="CContenidoCreateDialog.hide()"/>
                 </h:form>
                 <h:form id="CContenidoEditForm" rendered="#{controladoraContenido.renderEdit}">

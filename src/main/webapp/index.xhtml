@@ -25,13 +25,25 @@
                         <ul>
                             <ui:repeat value="#{controladorInicial.conseguirGrupo(facultad)}" var="grupo">                        
                                 <li><h:link value="#{grupo.nombre}" outcome="#{controladorInicial.direccionarGrupos(grupo)}" class="presentacion"/></li>
-                            </ui:repeat>
+                                </ui:repeat>
                         </ul>
                         <hr style="border-color: #ffdd57;"/>
                     </p:outputPanel>
                 </ui:repeat>                
             </ui:define> 
         </ui:composition>                        
+        <br />
+        <h:link outcome="/cuEcEspecialidad/List" value="Show All CuEcEspecialidad Items"/>
+        <br />
+        <h:link outcome="/cuEcGi/List" value="Show All CuEcGi Items"/>
+        <br />
+        <h:link outcome="/cuTutoriaGrupo/List" value="Show All CuTutoriaGrupo Items"/>
+        <br />
+        <h:link outcome="/cuUsuarioEc/List" value="Show All CuUsuarioEc Items"/>
     </h:body>
+
+
+
+
 </html>
 

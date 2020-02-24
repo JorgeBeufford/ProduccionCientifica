@@ -146,6 +146,25 @@ public class CProyecto implements Serializable, Comparable<CProyecto> {
         this.palabrasClave = palabrasClave;
     }
 
+    public String informacionReporte() {
+        String informacion = "";
+        if (!this.resumen.equals("")) {
+            informacion += "<b>Resumen: </b>" + this.resumen + "<br/>";
+        }
+
+        informacion += "<b>Palabras clave: </b>" + this.palabrasClave + "<br/>";
+
+        if (!this.cuProyectoEspecialidadList.isEmpty()) {
+            informacion += "<b>Áreas de conocimiento: </b></br>";
+            for (CuProyectoEspecialidad cuPublicacionEspecialidadList1 : this.cuProyectoEspecialidadList) {
+                informacion += "<li>" + cuPublicacionEspecialidadList1.getIdEspecialidadPrE().getIdArea().getIdGranArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadPrE().getIdArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadPrE().getNombre() + "</li>";
+            }
+        }
+        return informacion;
+    }
+    
     public String getTitulo() {
         return titulo;
     }

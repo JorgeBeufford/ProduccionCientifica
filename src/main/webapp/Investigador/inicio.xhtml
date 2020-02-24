@@ -4,7 +4,8 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
     <h:head>
     </h:head>
 
@@ -12,7 +13,7 @@
         <ui:composition template="./../templates/plantillaGestionInformacion.xhtml">
 
             <ui:define name="pageTitle">Gestion Investigativa - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
-            
+
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
@@ -23,23 +24,52 @@
             </ui:define>
 
             <ui:define name="content">
-                <h3>#{controladorInicial.usuario.displayName()}</h3>
+                <h3>#{controladorInicialInvestigador.usuario.displayName()}</h3>
                 <hr/>
                 <p:outputPanel>
-                    Fecha de ultimo ingreso al sistema:<br/>
-                    <h:outputText value="#{controladorInicial.usuario.CSesion.ultimaSesion}">
-                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
-                    </h:outputText><br/><br/>
-                    No tienes pendientes solicitudes<br/>
-                    <br/>
+                    <c:if test="#{!controladorInicialInvestigador.usuario.CSesion.primeraSesion}">
+                        Fecha de ultimo ingreso al sistema:<br/>
+                        <h:outputText value="#{controladorInicial.usuario.CSesion.ultimaSesion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+                        </h:outputText><br/><br/>
+                    </c:if>
+                    <c:if test="#{controladorInicialInvestigador.usuario.CSesion.primeraSesion}">
+                        <p align="justify">
+                            Bienvenido al Directorio Investigativo Institucional de la Universidad de Cartagena. Al haberse
+                            registrado, a continución deberá configurar los cargos en los grupos de investigación seleccionados
+                            en el anterior formulario de registro. En caso de que su cargo sea correcto, haga caso omiso a 
+                            este mensaje.<br/>                            
+                            <b>Por favor diligencie la información con la mayor objetividad posible.</b>
+                        </p>
+                    </c:if>
+                    <h:form id="gruposList">
+                        <p:panelGrid columns="4">
+                            <h:outputText value="Grupos de investigación" style="font-weight: bold"/>
+                            <h:outputText value="Cargo actual" style="font-weight: bold"/>
+                            <h:outputText value="Cambiar cargo" style="font-weight: bold"/>
+                            <h:outputText value=""/>
+                            <c:forEach items="#{controladorInicialInvestigador.gruposUsuario}" var="union">
+                                <h:outputText value="#{union.codigoGI.nombre}"/>
+                                <h:outputText value="#{union.cargo}"/>
+                                <p:selectOneMenu id="cargo" value="#{controladorInicialInvestigador.nuevoCargo}" title="Cargo" class="inputForm">
+                                    <f:selectItem itemLabel="Seleccione cargo" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Integrante" itemValue="Integrante" itemDisabled="#{union.cargo == 'Integrante'}"/>
+                                    <f:selectItem itemLabel="Estudiante" itemValue="Estudiante" itemDisabled="#{union.cargo == 'Estudiante'}"/>
+                                    <f:selectItem itemLabel="Lider"      itemValue="Lider"      itemDisabled="#{union.cargo == 'Lider'}"/>                                    
+                                </p:selectOneMenu>
+                                <h:commandButton id="editarCargoBTN#{union.idUGI}" actionListener="#{controladorInicialInvestigador.editarCargo(union)}" value="Editar cargo"/>
+                            </c:forEach>                                                                                                 
+                        </p:panelGrid>                                                                                                                                        
+                    </h:form>
                     <br/>
                     Para leer y conocer los términos y condiciones del sistema haga en el enlace "Terminos de uso y Politicas de privacidad"<br/>
-                    <h:outputLink value="/Directorio/faces/politicas-terminos-y-condiciones.xhtml" target="_blank" class="busqueda">
+                    <h:outputLink value="/Directorio/politicas-terminos-y-condiciones.xhtml" target="_blank" class="busqueda">
                         Terminos de uso y Politicas de privacidad
                     </h:outputLink>
                 </p:outputPanel>
-            </ui:define>
 
+
+            </ui:define>
         </ui:composition>
     </h:body>
 </html>

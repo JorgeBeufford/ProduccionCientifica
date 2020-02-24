@@ -106,7 +106,7 @@
                         </h:panelGrid>
                         <br/>
                         <p:commandButton actionListener="#{cGrupoDeInvestigacionController.create}" value="Guardar" update="display,:CGrupoDeInvestigacionListForm:datalist,:growl" oncomplete="location.reload();"/>
-                        <p:commandButton actionListener="#{cGrupoDeInvestigacionController.setRender(false)}" value="Cancelar" onclick="location.reload();"/>
+                        <p:commandButton actionListener="#{cGrupoDeInvestigacionController.setRender(false)}" value="Cancelar" oncomplete="location.reload();"/>
                     </h:panelGroup>
                 </h:form>                
                 <h:form id="CGrupoDeInvestigacionEditForm" rendered="#{cGrupoDeInvestigacionController.renderEdit}" enctype="multipart/form-data">

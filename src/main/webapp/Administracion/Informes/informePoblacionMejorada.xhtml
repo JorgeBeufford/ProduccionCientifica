@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="./../../templates/plantillaGestionAdministracion.xhtml">
+
+            <ui:define name="pageTitle">
+                Informe Población Mejorada - Directorio Investigativo Institucional Universidad de Cartagena
+            </ui:define>
+
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="../../" class="presentacion"/>
+                        <p:menuitem value="Gestion vicerrectoría" url="../inicio.xhtml" class="presentacion"/>
+                        <p:menuitem value="Informe Nueva Raza Animal" class="presentacion"/>
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+
+            <ui:define name="content">
+                <h:form>
+                    <h2>Producción de poblaciones mejoradas: #{cControladoraInformeInvestigacionAnimal.poblacionesMejorada.size()} poblaciones mejoradas</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <p align="justify">Producción total de de poblaciones mejoradas</p>                            
+                    </p:outputPanel>
+                    <p:dataTable id="produccionPoblacionMejorada" value="#{cControladoraInformeInvestigacionAnimal.poblacionesMejorada}" var="item"                                 
+                                 paginator="true"                                 
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 draggableColumns="true" class="table table-striped"
+                                 >
+                        <f:facet name="header">
+                            <p:outputPanel>                                
+                                <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                <p:columnToggler datasource="produccionPoblacionMejorada" trigger="toggler" >
+                                    <p:ajax event="toggle" listener="#{cControladoraInformeInvestigacionAnimal.onToggle}" />
+                                </p:columnToggler>
+                                <h:commandLink value="Generar reporte" title="Produccion Academica - poblaciones mejoradas" class="reporte">                                
+                                    <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                    <p:dataExporter type="xls" target="produccionPoblacionMejorada" fileName="Produccion Academica - Poblaciones Mejoradas" encoding="ISO-8859-10"/>
+                                </h:commandLink>
+                            </p:outputPanel>
+                        </f:facet>
+                        <p:column sortBy="#{item.nombre}" exportable="#{cControladoraInformeInvestigacionAnimal.list[0]}" filterMatchMode="contains" filterBy="#{item.nombre}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCInvestigacionAnimalTitle_nombre}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nombre}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.anio}" exportable="#{cControladoraInformeInvestigacionAnimal.list[1]}" filterMatchMode="contains" filterBy="#{item.anio}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCInvestigacionAnimalTitle_anio}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.anio}" >
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column sortBy="#{item.actoAdministrativo}" exportable="#{cControladoraInformeInvestigacionAnimal.list[2]}" filterMatchMode="contains" filterBy="#{item.actoAdministrativo}">
+                            <f:facet name="header">
+                                <h:outputText value="Tipo de Ciclo"/>
+                            </f:facet>
+                            <h:outputText value="#{item.actoAdministrativo}"/>
+                        </p:column>
+                        <p:column sortBy="#{item.ciudad}" exportable="#{cControladoraInformeInvestigacionAnimal.list[3]}" filterMatchMode="contains" filterBy="#{item.ciudad}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCInvestigacionAnimalTitle_ciudad}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ciudad}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.institucion}" exportable="#{cControladoraInformeInvestigacionAnimal.list[5]}" filterMatchMode="contains" filterBy="#{item.institucion}">
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListCInvestigacionAnimalTitle_institucion}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.institucion}"/>
+                        </p:column>                        
+                        <p:column sortBy="#{item.coautores}" exportable="#{cControladoraInformeInvestigacionAnimal.list[6]}" filterMatchMode="contains" filterBy="#{item.coautores}">
+                            <f:facet name="header">
+                                <h:outputText value="Coautores"/>
+                            </f:facet>
+                            <h:outputText value="#{item.coautores}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <h:commandLink value="Generar reporte" title="Produccion Academica - poblaciones mejoradas" class="reporte">                                
+                                <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                <p:dataExporter type="xls" target="produccionPoblacionMejorada" fileName="Produccion Academica - Poblaciones Mejoradas" encoding="ISO-8859-10"/>
+                            </h:commandLink>
+                        </f:facet>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

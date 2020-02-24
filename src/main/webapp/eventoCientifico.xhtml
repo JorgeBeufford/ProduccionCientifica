@@ -57,90 +57,102 @@
                             </ul>
                         </p:outputPanel>
                         <h:form>
-                            <p:dataTable id="EventoCientificoList" value="#{cControladoraPerfil.eventoCientificos}" var="item"
+                            <p:dataTable id="eventoCientificos" value="#{cControladoraPerfil.eventoCientificos}" var="item"
                                          class="table table-striped" rendered="#{cControladoraPerfil.renderizarReporte()}">
-                                <p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_nombre}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.nombre}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_tipo}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.tipo}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_ambito}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.ambito}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_cuidad}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.cuidad}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaInicio}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.fechaInicio}">
-                                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                                        </h:outputText>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaFin}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.fechaFin}">
-                                            <f:convertDateTime pattern="MM/dd/yyyy" />
-                                        </h:outputText>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_lugar}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.lugar}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_rol}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.rol}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="Participación de la institución"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.participacionInstitucion}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_institucion}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.institucion}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_descripcion}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.descripcion}"/>
-                                    </p:column>
-                                    <p:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="#{bundle.ListCEventoCientificoTitle_palabrasClave}"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.palabrasClave}"/>
-                                    </p:column>
-                                </p:column>
-                                <f:facet name="footer">
-                                    <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte2" rendered="#{cControladoraPerfil.renderizarReporte()}">                                       
+                                <f:facet name="header">
+                                    <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                    <p:columnToggler datasource="eventoCientificos" trigger="toggler" />
+                                    <h:commandLink value="Generar reporte" title="Eventos Científicos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
                                         <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
-                                        <p:dataExporter type="xls" target="EventoCientificoList" fileName="EventosCientificos-#{cControladoraPerfil.investigador.displayName()}" />
+                                        <p:dataExporter type="xls" target="eventoCientificos" fileName="Eventos Científicos - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                    </h:commandLink>
+                                </f:facet>
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{item.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_nombre}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_tipo}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.tipo}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_ambito}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.ambito}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_cuidad}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.cuidad}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaInicio}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaFin}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.fechaFin}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_lugar}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.lugar}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_rol}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.rol}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Participación de la institución"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.participacionInstitucion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_institucion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.institucion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_descripcion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.descripcion}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCEventoCientificoTitle_palabrasClave}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.palabrasClave}"/>
+                                </p:column>                                
+                                <f:facet name="footer">                                    
+                                    <h:commandLink value="Generar reporte" title="Eventos Científicos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="eventoCientificos" fileName="Eventos Científicos - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
                                     </h:commandLink>
                                 </f:facet>
                             </p:dataTable>

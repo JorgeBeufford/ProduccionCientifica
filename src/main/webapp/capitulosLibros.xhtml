@@ -107,13 +107,19 @@
                                          paginator="true" draggableColumns="true"
                                          rowsPerPageTemplate="10,50,70,90,200">
                                 <f:facet name="header">
-                                    <p:outputPanel>
-                                        <p:outputLabel value="Buscar:"/>
-                                        <p:inputText onkeyup="PF('CapitulosLibros').filter()" placeholder="Introdusca un palabra"/>
-                                        <p:commandButton id="toggler" type="button" value="Columnas"/>
-                                        <p:columnToggler datasource="CapitulosLibros" trigger="toggler" />
-                                    </p:outputPanel>
+                                    <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                    <p:columnToggler datasource="CapitulosLibros" trigger="toggler" />
+                                    <h:commandLink value="Generar reporte" title="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" style="float: right" class="reporte">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                    </h:commandLink>
                                 </f:facet>
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{resultado.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
                                 <p:column sortBy="#{resultado.titulo}">
                                     <f:facet name="header">
                                         <h:outputText value="Libro"/>
@@ -162,13 +168,11 @@
                                     </f:facet>
                                     <h:outputText value="#{resultado.facultad}" style="font-size: 14px"/>
                                 </p:column>
-                                <f:facet name="footer">
-                                    <p:outputPanel>
-                                        <h:commandLink value="Generar reporte" title="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" style="float: right" class="reporte">                                    
-                                            <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
-                                            <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
-                                        </h:commandLink>
-                                    </p:outputPanel>
+                                <f:facet name="footer">                                    
+                                    <h:commandLink value="Generar reporte" title="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" style="float: right" class="reporte">                                    
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="CapitulosLibros" fileName="Capítulos de libros - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                    </h:commandLink>                                    
                                 </f:facet>
                             </p:dataTable>
                         </h:form>

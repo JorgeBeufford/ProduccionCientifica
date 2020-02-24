@@ -10,6 +10,7 @@ import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
 import co.edu.unicartagena.directorio.modelo.logica.CReconocimiento;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioContenido;
+import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioEc;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioIdioma;
@@ -39,7 +40,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioEspecialidadFacade ejbFacadeUsuarioEspecialidad;
     @EJB
-    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;    
+    private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CDireccionProfesionalFacade ejbFacadeDireccion;
     @EJB
@@ -52,6 +53,12 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     private co.edu.unicartagena.directorio.modelo.persistencia.CExperienciaProfesionalFacade ejbFacadeExperiencia;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CReconocimientoFacade ejbFacadeReconocimiento;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioEcFacade ejbFacadeUsuarioEvento;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioTutoriaFacade ejbFacadeUsuarioTutoria;
+    @EJB    
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioGiFacade ejbFacadeUsuarioGrupo;
 
     private CUsuario investigador;
     private List<CPublicacionBibliografica> articulos = null;
@@ -139,7 +146,9 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
                 }
             }
         }
-        Collections.sort(libros);
+        if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
+            Collections.sort(libros);
+        }
         return libros;
     }
 
@@ -156,7 +165,9 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
                 }
             }
         }
-        Collections.sort(capituloLibros);
+        if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
+            Collections.sort(capituloLibros);
+        }
         return capituloLibros;
     }
 
@@ -173,7 +184,9 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
                 }
             }
         }
-        Collections.sort(contenidosImpresos);
+        if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
+            Collections.sort(contenidosImpresos);
+        }
         return contenidosImpresos;
     }
 
@@ -190,7 +203,9 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
                 }
             }
         }
-        Collections.sort(contenidosMultimedias);
+        if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
+            Collections.sort(contenidosMultimedias);
+        }
         return contenidosMultimedias;
     }
 
@@ -245,9 +260,14 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
 
     public List<CEventoCientifico> getEventoCientificos() {
         if (eventoCientificos == null) {
-            eventoCientificos = this.getInvestigador().getCEventoCientificoList();
+            eventoCientificos = new ArrayList<>();
+            for (CuUsuarioEc usuarioEvento : this.ejbFacadeUsuarioEvento.eventosUsuario(this.getInvestigador().getCodigo())) {
+                eventoCientificos.add(usuarioEvento.getIdEventoEC());
+            }
         }
-        Collections.sort(eventoCientificos);
+        if ((this.usuario == null) || (this.usuario.getAdministra() != 1)) {
+            Collections.sort(eventoCientificos);
+        }
         return eventoCientificos;
     }
 
@@ -290,7 +310,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
 
     public List<CuUsuarioGi> getUnionesUGI() {
         if (unionesUGI == null) {
-            unionesUGI = this.getInvestigador().getCuUsuarioGiList();
+            unionesUGI = this.ejbFacadeUsuarioGrupo.gruposUsuario(this.getInvestigador().getCodigo());
         }
         return unionesUGI;
     }
@@ -307,8 +327,11 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     }
 
     public List<CuUsuarioTutoria> getUnionesUT() {
-        if (unionesUT == null) {
-            unionesUT = this.getInvestigador().getCuUsuarioTutoriaList();
+        if (this.unionesUT == null) {
+            this.unionesUT = new ArrayList<>();
+            for (CuUsuarioTutoria usuarioTutoria : this.ejbFacadeUsuarioTutoria.tutoriasUsuario(this.getInvestigador().getCodigo())) {
+                this.unionesUT.add(usuarioTutoria);
+            }
         }
         return unionesUT;
     }
@@ -376,5 +399,5 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     @Override
     public String direccionarGrupos(CGrupoDeInvestigacion grupo) {
         return "grupo.xhtml?faces-redirect=true&cod=" + grupo.getCodigo();
-    }    
+    }
 }

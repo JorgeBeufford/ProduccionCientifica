@@ -306,7 +306,7 @@ public class CGrupoDeInvestigacionController extends ControladorInicial implemen
 
     @Override
     public String direccionarGrupos(CGrupoDeInvestigacion grupo) {
-        return "/Directorio/faces/grupo.xhtml?faces-redirect=true&cod=" + grupo.getCodigo();
+        return this.getContexto() + "/grupo.xhtml?faces-redirect=true&cod=" + grupo.getCodigo();
     }
 
     private void persist(PersistAction persistAction, String successMessage) {

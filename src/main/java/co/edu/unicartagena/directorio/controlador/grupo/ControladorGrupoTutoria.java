@@ -1,0 +1,69 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package co.edu.unicartagena.directorio.controlador.grupo;
+
+import co.edu.unicartagena.directorio.modelo.logica.CuTutoriaGrupo;
+import java.io.Serializable;
+import java.util.List;
+import javax.annotation.PostConstruct;
+import javax.ejb.EJB;
+import javax.faces.application.FacesMessage;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
+
+/**
+ *
+ * @author JORGE HERNANDEZ
+ */
+@ManagedBean(name = "controladorGrupoTutoria")
+@ViewScoped
+public class ControladorGrupoTutoria extends ControladoraGestionGrupo implements Serializable {
+
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuTutoriaGrupoFacade ejbFacade;
+
+    private List<CuTutoriaGrupo> items = null;
+    private CuTutoriaGrupo selected;
+    private FacesContext context = FacesContext.getCurrentInstance();
+
+    @PostConstruct
+    @Override
+    public void init() {
+        this.grupo = context.getApplication().evaluateExpressionGet(context, "#{controladoraGestionGrupo}", ControladoraGestionGrupo.class).getGrupo();
+    }
+
+    public List<CuTutoriaGrupo> getItems() {
+        if (this.items == null) {
+            this.items = this.ejbFacade.tutoriasGrupo(this.grupo.getCodigo());
+        }
+        return items;
+    }
+
+    public void setItems(List<CuTutoriaGrupo> items) {
+        this.items = items;
+    }
+
+    public CuTutoriaGrupo getSelected() {
+        return selected;
+    }
+
+    public void setSelected(CuTutoriaGrupo selected) {
+        this.selected = selected;
+    }
+
+    public void eliminar() {
+        try {
+            this.ejbFacade.remove(selected);
+            this.items = null;
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Tutoría eliminada", "Tutoría eliminada del grupo");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        } catch (Exception e) {
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_FATAL, "Lo sentimos", "No es posible eliminar tutoría del grupo");
+            FacesContext.getCurrentInstance().addMessage(null, facesMsg);
+        }
+    }
+}

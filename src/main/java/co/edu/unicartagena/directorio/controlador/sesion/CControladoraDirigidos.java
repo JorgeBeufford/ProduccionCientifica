@@ -3,9 +3,11 @@ package co.edu.unicartagena.directorio.controlador.sesion;
 import co.edu.unicartagena.directorio.modelo.logica.CArea;
 import co.edu.unicartagena.directorio.modelo.logica.CEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CGranArea;
+import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
 import co.edu.unicartagena.directorio.modelo.logica.CTutoria;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuTutoriaEspecialidad;
+import co.edu.unicartagena.directorio.modelo.logica.CuTutoriaGrupo;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioTutoria;
 import javax.inject.Named;
 import javax.enterprise.context.SessionScoped;
@@ -31,6 +33,8 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioTutoriaFacade ejbFacadeUsuarioTutoria;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuTutoriaEspecialidadFacade ejbFacadeTutoriaEspecialidad;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuTutoriaGrupoFacade ejbFacadeGrupoTutoria;
 
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CuUsuarioTutoria> items = null;
@@ -51,6 +55,8 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         this.area = new CArea();
         this.especilidad = new CEspecialidad();
         this.especialidades = new ArrayList<>();
+        this.grupos = new ArrayList<>();
+        this.coautores = new ArrayList<>();
     }
 
     public List<CuUsuarioTutoria> getItems() {
@@ -134,68 +140,57 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
     }
 
     public void crear() {
-        this.tutoria.setIdTutoria(ejbFacadeTutorias.maximoValor() + 1);
-        List<CuUsuarioTutoria> uniones = new ArrayList<>();
-        CuUsuarioTutoria usuarioTutoria = new CuUsuarioTutoria();
-        List<CuTutoriaEspecialidad> unionesEspecialidad = new ArrayList<>();
-        int j = 0, k = 0;
+        int idTutoria;
 
-        usuarioTutoria.setIdUT(ejbFacadeUsuarioTutoria.maximoValor() + 1);
-        usuarioTutoria.setIdUsuarioUT(this.usuario);
-        usuarioTutoria.setIdTutoriaUT(this.tutoria);
-        uniones.add(usuarioTutoria);
-
-        if (coautores != null) {
-            for (CUsuario coautore : coautores) {
-                uniones.add(new CuUsuarioTutoria(usuarioTutoria.getIdUT() + 1 + j, true, this.tutoria, coautore));
-
-            }
+        if (coautores == null) {
+            coautores = new ArrayList<>();
         }
+        coautores.add(this.usuario);        
 
         String Coautores = "";
-        for (int i = 0; i < uniones.size(); i++) {
-            Coautores = Coautores.concat(uniones.get(i).getIdUsuarioUT().getNombreCitaciones());
-            if (i != uniones.size() - 1) {
+        for (int i = 0; i < coautores.size(); i++) {
+            Coautores = Coautores.concat(coautores.get(i).getNombreCitaciones());
+            if (i != coautores.size() - 1) {
                 Coautores = Coautores.concat(", ");
             }
         }
+
+//        if (this.coautoresExternos != null) {
+//            Coautores += this.coautoresExternos;
+//        }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
-        }
-        
-        Coautores = Coautores.concat(".");
         tutoria.setCoautores(Coautores);
 
+        this.ejbFacadeTutorias.create(new CTutoria(idTutoria = ejbFacadeTutorias.maximoValor() + 1, tutoria));
+        this.tutoria.setIdTutoria(idTutoria);
+               
+        for (CUsuario coautore : coautores) {
+            this.ejbFacadeUsuarioTutoria.create(new CuUsuarioTutoria(ejbFacadeUsuarioTutoria.maximoValor() + 1, true, tutoria, coautore));
+        }
+
         for (CEspecialidad especiales : especialidades) {
-            unionesEspecialidad.add(new CuTutoriaEspecialidad(ejbFacadeTutoriaEspecialidad.maximoValor() + 1 + k, especiales, tutoria));
-            k++;
+            this.ejbFacadeTutoriaEspecialidad.create(new CuTutoriaEspecialidad(ejbFacadeTutoriaEspecialidad.maximoValor() + 1, especiales, tutoria));
         }
-
-        this.ejbFacadeTutorias.create(tutoria);
-
-        for (CuTutoriaEspecialidad unionesEspeciales : unionesEspecialidad) {
-            this.ejbFacadeTutoriaEspecialidad.create(unionesEspeciales);
-        }
-
-        for (CuUsuarioTutoria unione : uniones) {
-            this.ejbFacadeUsuarioTutoria.create(unione);
+        
+        for (CGrupoDeInvestigacion grupo : grupos) {
+            this.ejbFacadeGrupoTutoria.create(new CuTutoriaGrupo(this.ejbFacadeGrupoTutoria.maximoValor() + 1, grupo, tutoria));
         }
 
         this.tutoria = new CTutoria();
         this.especialidades = new ArrayList<>();
+        this.grupos = new ArrayList<>();
         this.items = null;
-        this.coautores = null;
+        this.coautores = new ArrayList<>();
         this.coautoresExternos = null;
 
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Producto registrado", "Producto Registrado");
+        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido registrado", "Trabajo dirigido Registrado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }
 
     public void editar() {
         this.ejbFacadeTutorias.edit(this.selected.getIdTutoriaUT());
         this.setRenderEdit(false);
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutorÃ­a actualizado", "Trabajo dirigido/tutorÃ­a actualizado");
+        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido actualizado", "Trabajo dirigido actualizado");
         FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
     }
 
@@ -220,6 +215,9 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
                 for (CuTutoriaEspecialidad cuTutoriaEspecialidadList : this.ejbFacadeTutoriaEspecialidad.especialidadesTutoria(producto.getIdTutoria())) {
                     this.ejbFacadeTutoriaEspecialidad.remove(cuTutoriaEspecialidadList);
                 }
+                for (CuTutoriaGrupo cuGrupoTutoriaList : this.ejbFacadeGrupoTutoria.gruposTutoria(producto.getIdTutoria())) {
+                    this.ejbFacadeGrupoTutoria.remove(cuGrupoTutoriaList);
+                }
 
                 this.ejbFacadeTutorias.remove(producto);
             }
@@ -227,7 +225,7 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
             items = null;
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Trabajo dirigido/tutoría eliminado", "Trabajo dirigido/tutoría eliminado");
             FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
-            
+
         } catch (Exception e) {
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_FATAL, "No es posible eliminar trabajo dirigido/tutoría", "No es posible eliminar trabajo dirigido/tutoría");
             FacesContext.getCurrentInstance().addMessage(null, facesMsg);

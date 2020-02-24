@@ -93,9 +93,7 @@ public class CPatente implements Serializable {
     @Lob
     @Size(min = 1, max = 65535)
     @Column(name = "Institucion")
-    private String institucion;        
-    @Lob
-    @Size(min = 1, max = 65535)
+    private String institucion;            
     @Column(name = "Gaceta")
     private String gaceta;
     @Column(name ="Inventores")

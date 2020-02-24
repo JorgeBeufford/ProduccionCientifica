@@ -7,7 +7,7 @@
       xmlns:h="http://xmlns.jcp.org/jsf/html">
 
     <h:body>        
-        <ui:composition template="#{controladorInicial.templateInicial()}">
+        <ui:composition template="#{cControladoraBusquedaPublicaciones.templateInicial()}">
             <ui:define name="pageTitle">
                 Búsqueda de publicaciones - Directorio Investigativo Institucional Universidad de Cartagena
             </ui:define>
@@ -71,7 +71,7 @@
                             <p:inputText class="inputForm_busqueda" value="#{cControladoraBusquedaPublicaciones.pais}"/><br/><br/>
                             
                             <center>
-                                <p:commandButton icon="ui-icon-search" value="Buscar" actionListener="#{cControladoraBusquedaPublicaciones.busquedaAvanzada()}"/>
+                                <h:commandButton value="Buscar" actionListener="#{cControladoraBusquedaPublicaciones.busquedaAvanzada()}"/>
                             </center>
                         </h:form>
                     </div>
@@ -103,7 +103,7 @@
                                             <i class="icono fas fa-key"></i>
                                             Palabras clave
                                         </p:commandLink>
-                                        <p:commandLink oncomplete="mostrarAmagarGrupos(#{item.idPublicacion})" class="linkInfo" target="_self">
+                                        <p:commandLink oncomplete="mostrarAmagarGrupos(#{item.idPublicacion})" class="linkInfo" target="_self" rendered="#{!empty cControladoraBusquedaPublicaciones.gruposResultadoPublicacion(item)}">
                                             <i class="icono fas fa-users"></i>
                                             Grupo(s)
                                         </p:commandLink>
@@ -111,7 +111,7 @@
                                             <i class="icono far fa-file-alt"></i>
                                             Resumen
                                         </p:commandLink>
-                                        <p:commandLink oncomplete="mostrarAmagarAreas(#{item.idPublicacion})"  class="linkInfo" rendered="#{!empty item.cuPublicacionEspecialidadList}" target="_self">
+                                        <p:commandLink oncomplete="mostrarAmagarAreas(#{item.idPublicacion})"  class="linkInfo" rendered="#{!empty cControladoraBusquedaPublicaciones.especialidadesResultadoPublicacion(item)}" target="_self">
                                             <i class="icono fas fa-code-branch"></i>
                                             Áreas
                                         </p:commandLink>
@@ -139,9 +139,9 @@
                                     </div>
                                     <div id="areas-#{item.idPublicacion}" class="infoClave hidden">
                                         <ul>
-                                            <ui:repeat value="#{item.cuPublicacionEspecialidadList}" var="especialidad">
+                                            <ui:repeat value="#{cControladoraBusquedaPublicaciones.especialidadesResultadoPublicacion(item)}" var="especialidad">
                                                 <li type="disc">                                                
-                                                    #{especialidad.idEspecialidadPE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadPE.idArea.nombre} - #{especialidad.idEspecialidadPE.nombre}                                                
+                                                    #{especialidad.idArea.idGranArea.nombre} - #{especialidad.idArea.nombre} - #{especialidad.nombre}                                                
                                                 </li>
                                             </ui:repeat>
                                         </ul>

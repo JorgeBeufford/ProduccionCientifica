@@ -46,6 +46,13 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CEventoCientifico.findByInstitucion", query = "SELECT c FROM CEventoCientifico c WHERE c.institucion = :institucion"),
     @NamedQuery(name = "CEventoCientifico.findByIdEC", query = "SELECT c FROM CEventoCientifico c WHERE c.idEC = :idEC")})
 public class CEventoCientifico implements Serializable, Comparable<CEventoCientifico> {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEventoECES")
+    private List<CuEcEspecialidad> cuEcEspecialidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEventoEC")
+    private List<CuUsuarioEc> cuUsuarioEcList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idECEG")
+    private List<CuEcGi> cuEcGiList;
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
@@ -107,14 +114,17 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
     @Size(min = 1, max = 65535)
     @Column(name = "Palabras_Clave")
     private String palabrasClave;
+    @Size(min = 1, max = 65535)
+    @Column(name = "Coautores")
+    private String coautores;
+    @Size(max = 200)
+    @Column(name = "Facultad")
+    private String facultad;
     @Id
     @Basic(optional = false)
     @NotNull
     @Column(name = "Id_EC")
     private Integer idEC;
-    @JoinColumn(name = "Id_UsuarioEC", referencedColumnName = "Codigo")
-    @ManyToOne(optional = false)
-    private CUsuario idUsuarioEC;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idECP")
     private List<CProducto> cProductoList;
 
@@ -125,6 +135,22 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
         this.idEC = idEC;
     }
 
+    public CEventoCientifico(Integer idEC, CEventoCientifico eventoCientifico) {       
+        this.idEC = idEC;
+        this.nombre = eventoCientifico.nombre;
+        this.ambito = eventoCientifico.ambito;
+        this.cuidad = eventoCientifico.cuidad;
+        this.fechaInicio = eventoCientifico.fechaInicio;
+        this.fechaFin = eventoCientifico.fechaFin;
+        this.lugar = eventoCientifico.lugar;
+        this.rol = eventoCientifico.rol;
+        this.participacionInstitucion = eventoCientifico.participacionInstitucion;
+        this.institucion = eventoCientifico.institucion;
+        this.palabrasClave = eventoCientifico.palabrasClave;
+        this.descripcion = eventoCientifico.descripcion;
+        this.facultad = eventoCientifico.facultad;
+    }
+    
     public CEventoCientifico(Integer idEC, String nombre, String ambito, String cuidad, Date fechaInicio, Date fechaFin, String lugar, String rol, String participacionInstitucion, String institucion, String palabrasClave) {
         this.idEC = idEC;
         this.nombre = nombre;
@@ -138,9 +164,18 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
         this.institucion = institucion;
         this.palabrasClave = palabrasClave;
     }
-    
-    public String informacion(){
+
+    public String informacion() {
         return "<b>" + this.nombre + "</b><br/>" + this.tipo + this.ambito + "<br/>";
+    }
+
+    public String informacionReporte() {
+        String informacion = "";
+        if (!this.descripcion.equals("")) {
+            informacion += "<b>Resumen: </b>" + this.descripcion + "<br/>";
+        }
+        informacion += "<b>Palabras clave: </b>" + this.palabrasClave + "<br/>";
+        return informacion;
     }
 
     public String getNombre() {
@@ -239,20 +274,28 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
         this.palabrasClave = palabrasClave;
     }
 
+    public String getCoautores() {
+        return coautores;
+    }
+
+    public void setCoautores(String coautores) {
+        this.coautores = coautores;
+    }
+
+    public String getFacultad() {
+        return facultad;
+    }
+
+    public void setFacultad(String facultad) {
+        this.facultad = facultad;
+    }
+
     public Integer getIdEC() {
         return idEC;
     }
 
     public void setIdEC(Integer idEC) {
         this.idEC = idEC;
-    }
-
-    public CUsuario getIdUsuarioEC() {
-        return idUsuarioEC;
-    }
-
-    public void setIdUsuarioEC(CUsuario idUsuarioEC) {
-        this.idUsuarioEC = idUsuarioEC;
     }
 
     @XmlTransient
@@ -291,13 +334,40 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
 
     @Override
     public int compareTo(CEventoCientifico t) {
-        if(t.getFechaInicio().before(fechaInicio)){
+        if (t.getFechaInicio().before(fechaInicio)) {
             return -1;
-        } else if(t.getFechaInicio().before(fechaInicio)){
+        } else if (t.getFechaInicio().before(fechaInicio)) {
             return 0;
         } else {
             return 1;
         }
     }
-    
+
+    @XmlTransient
+    public List<CuEcEspecialidad> getCuEcEspecialidadList() {
+        return cuEcEspecialidadList;
+    }
+
+    public void setCuEcEspecialidadList(List<CuEcEspecialidad> cuEcEspecialidadList) {
+        this.cuEcEspecialidadList = cuEcEspecialidadList;
+    }
+
+    @XmlTransient
+    public List<CuUsuarioEc> getCuUsuarioEcList() {
+        return cuUsuarioEcList;
+    }
+
+    public void setCuUsuarioEcList(List<CuUsuarioEc> cuUsuarioEcList) {
+        this.cuUsuarioEcList = cuUsuarioEcList;
+    }
+
+    @XmlTransient
+    public List<CuEcGi> getCuEcGiList() {
+        return cuEcGiList;
+    }
+
+    public void setCuEcGiList(List<CuEcGi> cuEcGiList) {
+        this.cuEcGiList = cuEcGiList;
+    }
+
 }

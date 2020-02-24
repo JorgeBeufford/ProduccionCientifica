@@ -7,12 +7,10 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core">
 
     <h:body>
-
         <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
             <ui:define name="pageTitle">
                 Variedad Vegetal - Directorio Investigativo Institucional de la Universidad de Cartagena
             </ui:define>
-
             <ui:define name="breadCrumb">
                 <h:form id="inicioForm">
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
@@ -79,7 +77,7 @@
                                 A continuación ingrese los datos de la nueva variedad vegetal. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
+                                al mostrarse en el campo.<br/>
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Variedad Vegetal".
                             </p>                            
                         </p:outputPanel>
@@ -114,20 +112,21 @@
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorVariedadVegetal.variedadVegetal.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorVariedadVegetal.variedadVegetal.palabrasClave}" class="inputFormtext"/>
                             <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
                             <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorVariedadVegetal.variedadVegetal.resumen}" class="inputFormtext"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores"/>
+                            <p:outputLabel for="txtCoautores">
+                                Coautores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorVariedadVegetal.coautores}" completeMethod="#{controladorVariedadVegetal.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{controladorVariedadVegetal.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
-                                <p:selectOneMenu id="txtGranArea" value="@@@" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                <p:selectOneMenu id="txtGranArea" value="#{controladorVariedadVegetal.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
                                     <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
                                     <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
                                     <p:ajax update="txtArea txtEspecialidad"/>

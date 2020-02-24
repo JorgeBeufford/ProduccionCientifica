@@ -16,6 +16,7 @@ import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
 import javax.enterprise.context.SessionScoped;
+import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
@@ -24,7 +25,7 @@ import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
 @Named("cProyectoController")
-@SessionScoped
+@ViewScoped
 public class CProyectoController implements Serializable {
 
     @EJB

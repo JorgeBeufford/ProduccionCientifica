@@ -4,7 +4,8 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
 
     <h:head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -19,7 +20,7 @@
         <title><ui:insert name="pageTitle">Default title</ui:insert></title>
     </h:head>
     <h:body>
-        <p:growl id="growl" life="3000" />
+        <p:growl id="growl" life="4000" showDetail="true"/>
         <h:form>
             <p:sidebar widgetVar="sidebar1" baseZIndex="10000" class="left-side-panel">
                 <br/>
@@ -47,7 +48,7 @@
             <h:form>
                 <ui:insert name="top"/>
                 <div class="header-nav container logo-nav-container">
-                    <div class="navbar">
+                    <div class="navbar">                        
                         <ul class="menu">
                             <li id="inicio">
                                 <h:outputLink value="#{request.contextPath}/index.xhtml">
@@ -61,13 +62,21 @@
                                     Gestión investigación
                                 </h:outputLink>
                             </li>
-                        </ul>
+                            <c:if test="#{controladorInicial.renderizarGestionGupo()}">
+                                <li id="gestion">
+                                    <h:outputLink value="#{controladorInicial.contexto}/Grupo/inicio.xhtml" >
+                                        <i class="icono fas fa-users"></i>
+                                        Gestión grupo
+                                    </h:outputLink>
+                                </li>
+                            </c:if>
+                        </ul>                        
                     </div>
                     <div>
                         <div style="display: inline-flex">
                             <p:inputText value="#{controladorInicial.textoBusqueda}" placeholder="Buscar en directorio" class="inputForm_busqueda" style="float: left"/>
                             <p:selectOneMenu id="txtBuscarPor" value="#{controladorInicial.buscarPor}" style="border-radius: 0; min-width: min-content; float: left" >                                    
-                                <f:selectItem itemLabel="Productos" itemValue="PB"/>
+                                <f:selectItem itemLabel="Publicaciones" itemValue="PB"/>
                                 <f:selectItem itemLabel="Investigadores" itemValue="IN"/>
                                 <f:selectItem itemLabel="Grupos" itemValue="GI"/>                                
                                 <f:selectItem itemLabel="Proyectos" itemValue="PY"/>                                    
@@ -79,7 +88,7 @@
                                 <li type="none">                                   
                                     <a href="javascript:PF('sidebar1').show()" target="_self">
                                         <i class="icono fas fa-user"></i>
-                                        Usuario
+                                        Sesión
                                     </a>
                                 </li>
                             </ul>
@@ -91,7 +100,6 @@
         <div id="center" class="container-center">
             <div id="bread">
                 <ui:insert name="breadCrumb"/>
-
             </div>
             <div class="content">
                 <div id="left-gestion">

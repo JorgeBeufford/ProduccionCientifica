@@ -15,7 +15,7 @@ import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.inject.Named;
-import javax.enterprise.context.SessionScoped;
+import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
@@ -24,7 +24,7 @@ import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
 @Named("cPatenteController")
-@SessionScoped
+@ViewScoped
 public class CPatenteController implements Serializable {
 
     @EJB

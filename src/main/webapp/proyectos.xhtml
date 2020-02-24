@@ -107,14 +107,22 @@
                                          class="table table-striped" rendered="#{cControladoraPerfil.renderizarReporte()}"
                                          paginator="true" draggableColumns="true"
                                          rowsPerPageTemplate="10,50,70,90,200">
-                                <f:facet name="header">
+                                <f:facet name="header">    
                                     <p:outputPanel>
-                                        <p:outputLabel value="Buscar:"/>
-                                        <p:inputText onkeyup="PF('Proyectos').filter()" placeholder="Introdusca un palabra"/>
-                                        <p:commandButton id="toggler" type="button" value="Columnas"/>
-                                        <p:columnToggler datasource="Proyectos" trigger="toggler" />
+                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                        <p:columnToggler datasource="Proyectos" trigger="toggler" /> 
+                                        <h:commandLink value="Generar reporte" title="Proyectos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
+                                            <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                            <p:dataExporter type="xls" target="Proyectos" fileName="Proyectos - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                        </h:commandLink>
                                     </p:outputPanel>
                                 </f:facet>
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{item.idProyectoUPr.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
                                 <p:column sortBy="#{item.idProyectoUPr.titulo}">
                                     <f:facet name="header">
                                         <h:outputText value="#{bundle.ListCProyectoTitle_titulo}"/>

@@ -7,13 +7,13 @@ package co.edu.unicartagena.directorio.controlador.sesion;
 
 import co.edu.unicartagena.directorio.modelo.logica.CInvestigacionAnimal;
 import javax.faces.bean.ManagedBean;
-import javax.faces.bean.SessionScoped;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.bean.ViewScoped;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
@@ -22,7 +22,7 @@ import org.primefaces.model.Visibility;
  * @author JORGE HERNANDEZ
  */
 @ManagedBean(name = "cControladoraInformeInvestigacionAnimal")
-@SessionScoped
+@ViewScoped
 public class CControladoraInformeInvestigacionAnimal implements Serializable {
 
     @EJB

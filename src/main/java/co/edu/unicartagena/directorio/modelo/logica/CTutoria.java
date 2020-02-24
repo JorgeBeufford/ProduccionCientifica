@@ -42,6 +42,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CTutoria.findByNumpag", query = "SELECT c FROM CTutoria c WHERE c.numpag = :numpag"),
     @NamedQuery(name = "CTutoria.findByEstado", query = "SELECT c FROM CTutoria c WHERE c.estado = :estado")})
 public class CTutoria implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTutoriaTG")
+    private List<CuTutoriaGrupo> cuTutoriaGrupoList;
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -125,6 +127,22 @@ public class CTutoria implements Serializable {
         this.idTutoria = idTutoria;
     }
 
+    public CTutoria(Integer idTutoria, CTutoria tutoria) {
+        this.idTutoria = idTutoria;
+        this.tipoProducto = tutoria.tipoProducto;
+        this.nombre = tutoria.nombre;
+        this.fechaInicio = tutoria.fechaInicio;
+        this.fechaFinalizacion = tutoria.fechaFinalizacion;
+        this.nombreEstudiante = tutoria.nombreEstudiante;
+        this.tipoOrientacion = tutoria.tipoOrientacion;
+        this.institucion = tutoria.institucion;
+        this.programa = tutoria.programa;
+        this.estado = tutoria.estado;
+        this.palabrasClave = tutoria.palabrasClave;
+        this.coautores = tutoria.coautores;
+        this.resumen = tutoria.resumen;
+    }
+    
     public CTutoria(Integer idTutoria, String tipoProducto, String nombre, Date fechaInicio, Date fechaFinalizacion, String nombreEstudiante, String tipoOrientacion, String institucion, String programa, String estado, String palabrasClave) {
         this.idTutoria = idTutoria;
         this.tipoProducto = tipoProducto;
@@ -139,6 +157,25 @@ public class CTutoria implements Serializable {
         this.palabrasClave = palabrasClave;
     }
 
+    public String informacionReporte() {
+        String informacion = "";
+        if (!this.resumen.equals("")) {
+            informacion += "<b>Resumen: </b>" + this.resumen + "<br/>";
+        }
+
+        informacion += "<b>Palabras clave: </b>" + this.palabrasClave + "<br/>";
+
+        if (!this.cuTutoriaEspecialidadList.isEmpty()) {
+            informacion += "<b>Áreas de conocimiento: </b></br>";
+            for (CuTutoriaEspecialidad cuPublicacionEspecialidadList1 : this.cuTutoriaEspecialidadList) {
+                informacion += "<li>" + cuPublicacionEspecialidadList1.getIdEspecialidadTE().getIdArea().getIdGranArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadTE().getIdArea().getNombre() + " - ";
+                informacion += cuPublicacionEspecialidadList1.getIdEspecialidadTE().getNombre() + "</li>";
+            }
+        }
+        return informacion;
+    }
+    
     public Integer getIdTutoria() {
         return idTutoria;
     }
@@ -292,6 +329,15 @@ public class CTutoria implements Serializable {
     @Override
     public String toString() {
         return "co.edu.unicartagena.directorio.modelo.logica.CTutoria[ idTutoria=" + idTutoria + " ]";
+    }
+
+    @XmlTransient
+    public List<CuTutoriaGrupo> getCuTutoriaGrupoList() {
+        return cuTutoriaGrupoList;
+    }
+
+    public void setCuTutoriaGrupoList(List<CuTutoriaGrupo> cuTutoriaGrupoList) {
+        this.cuTutoriaGrupoList = cuTutoriaGrupoList;
     }
     
 }

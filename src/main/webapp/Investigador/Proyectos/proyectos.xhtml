@@ -82,8 +82,8 @@
                                 A continuación ingrese los datos del proyecto. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
-                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear proyecto".
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar proyecto".
                             </p>                            
                         </p:outputPanel>
                         <br/>
@@ -142,17 +142,18 @@
                             <p:outputLabel for="palabrasClave">
                                 Palabras clave:                                
                             </p:outputLabel>
-                            <p:inputTextarea rows="6" cols="33" id="palabrasClave" value="#{cControladoraProyecto.proyecto.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:inputTextarea rows="3" cols="50" id="palabrasClave" value="#{cControladoraProyecto.proyecto.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCProyectoLabel_resumen}" for="resumen" />
-                            <p:inputTextarea rows="10" cols="33" id="resumen" value="#{cControladoraProyecto.proyecto.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores:"/>
+                            <p:inputTextarea rows="10" cols="50" id="resumen" value="#{cControladoraProyecto.proyecto.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
+                            <p:outputLabel for="txtCoautores">
+                                Coautores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{cControladoraProyecto.coautores}" completeMethod="#{cControladoraDirigidos.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{cControladoraProyecto.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{cControladoraProyecto.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -183,7 +184,7 @@
                     </h:panelGroup>
                     <hr/>
                     <br/>
-                    <p:commandButton id="btnGuardar" value="Crear proyecto" actionListener="#{cControladoraProyecto.crear()}" update="CProyectoCreateForm,:tabla:datalist,:growl" />
+                    <p:commandButton id="btnGuardar" value="Registrar proyecto" actionListener="#{cControladoraProyecto.crear()}" update="CProyectoCreateForm,:tabla:datalist,:growl" />
                     <p:commandButton id="btnCancelar" type="reset" value="Cancelar"/>
                 </h:form>
                 <h:form id="CProyectoEditForm" rendered="#{cControladoraProyecto.renderEdit}">

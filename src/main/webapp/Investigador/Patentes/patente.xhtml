@@ -67,7 +67,7 @@
                                 A continuación ingrese los datos de la patente a registrar. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
+                                al mostrarse en el campo.<br/>
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Patente".
                             </p>                            
                         </p:outputPanel>
@@ -112,17 +112,18 @@
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorPatente.patente.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorPatente.patente.palabrasClave}" class="inputFormtext"/>
                             <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
                             <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorPatente.patente.descripcion}" class="inputFormtext"/>
-                            <p:outputLabel for="txtCoautores" value="Coinventores"/>
+                            <p:outputLabel for="txtCoautores">
+                                Coinventores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorPatente.inventores}" completeMethod="#{controladorPatente.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{controladorPatente.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorPatente.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >

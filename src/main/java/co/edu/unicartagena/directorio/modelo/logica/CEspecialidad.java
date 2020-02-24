@@ -35,6 +35,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CEspecialidad.findByNombre", query = "SELECT c FROM CEspecialidad c WHERE c.nombre = :nombre"),
     @NamedQuery(name = "CEspecialidad.findByIdEspecialidad", query = "SELECT c FROM CEspecialidad c WHERE c.idEspecialidad = :idEspecialidad")})
 public class CEspecialidad implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEspecialidadECES")
+    private List<CuEcEspecialidad> cuEcEspecialidadList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEspecialidadIAE")
     private List<CuIaEspecialidad> cuIaEspecialidadList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEspecialidadEP")
@@ -186,6 +188,15 @@ public class CEspecialidad implements Serializable {
 
     public void setCuIaEspecialidadList(List<CuIaEspecialidad> cuIaEspecialidadList) {
         this.cuIaEspecialidadList = cuIaEspecialidadList;
+    }
+
+    @XmlTransient
+    public List<CuEcEspecialidad> getCuEcEspecialidadList() {
+        return cuEcEspecialidadList;
+    }
+
+    public void setCuEcEspecialidadList(List<CuEcEspecialidad> cuEcEspecialidadList) {
+        this.cuEcEspecialidadList = cuEcEspecialidadList;
     }
     
 }

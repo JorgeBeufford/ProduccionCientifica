@@ -61,4 +61,18 @@ public class CuGrupoIaFacade extends AbstractFacade<CuGrupoIa> {
         }
         return resultados;
     }
+
+    public List<CuGrupoIa> IAsGrupo(String Codigo) {
+        List<CuGrupoIa> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuGrupoIa c JOIN c.idGrupoGIA u WHERE u.codigo = :codigo";
+            Query query = em.createQuery(consulta, CuGrupoIa.class);
+            query.setParameter("codigo", Codigo);
+            resultados = query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }
 }

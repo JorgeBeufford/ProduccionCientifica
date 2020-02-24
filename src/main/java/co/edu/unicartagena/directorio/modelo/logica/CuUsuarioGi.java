@@ -56,6 +56,13 @@ public class CuUsuarioGi implements Serializable {
         this.codigoUsuario = codigoUsuario;
         this.cargo = cargo;
     }    
+
+    public CuUsuarioGi(Integer idUGI, CuUsuarioGi cuUsuarioGi) {        
+        this.idUGI = idUGI;
+        this.codigoGI = cuUsuarioGi.codigoGI;
+        this.codigoUsuario = cuUsuarioGi.codigoUsuario;
+        this.cargo = cuUsuarioGi.cargo;
+    }
     
     public CuUsuarioGi(Integer idUGI) {
         this.idUGI = idUGI;

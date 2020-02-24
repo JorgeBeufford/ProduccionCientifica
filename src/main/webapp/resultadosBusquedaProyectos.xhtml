@@ -74,7 +74,7 @@
                             <p:inputText value="#{cControladoraBusquedaProyectos.anioFinProyecto}" class="inputForm_busqueda"/>
                             <br/><br/>
                             <center>
-                                <p:commandButton icon="ui-icon-search" value="Buscar" actionListener="#{cControladoraBusquedaProyectos.busquedaAvanzada()}"/>
+                                <h:commandButton value="Buscar" actionListener="#{cControladoraBusquedaProyectos.busquedaAvanzada()}"/>
                             </center>
                         </h:form>
                     </div>
@@ -118,7 +118,7 @@
                                             <i class="icono fas fa-key"></i>
                                             Palabras clave
                                         </p:commandLink>
-                                        <p:commandLink oncomplete="mostrarAmagarGrupos(#{proyecto.idProyecto})" class="linkInfo" target="_self">
+                                        <p:commandLink oncomplete="mostrarAmagarGrupos(#{proyecto.idProyecto})" class="linkInfo" rendered="#{!empty cControladoraBusquedaProyectos.gruposResultadoProyecto(proyecto)}" target="_self">
                                             <i class="icono fas fa-users"></i>
                                             Grupo(s)
                                         </p:commandLink>
@@ -126,7 +126,7 @@
                                             <i class="icono far fa-file-alt"></i>
                                             Resumen
                                         </p:commandLink>
-                                        <p:commandLink oncomplete="mostrarAmagarAreas(#{proyecto.idProyecto})"  class="linkInfo" rendered="#{!empty proyecto.cuProyectoEspecialidadList}" target="_self">
+                                        <p:commandLink oncomplete="mostrarAmagarAreas(#{proyecto.idProyecto})"  class="linkInfo" rendered="#{!empty cControladoraBusquedaProyectos.especialidadesResultadoProyecto(proyecto)}" target="_self">
                                             <i class="icono fas fa-code-branch"></i>
                                             Áreas
                                         </p:commandLink>
@@ -150,9 +150,9 @@
                                     </div>
                                     <div id="areas-#{proyecto.idProyecto}" class="infoClave hidden">
                                         <ul>
-                                            <ui:repeat value="#{proyecto.cuProyectoEspecialidadList}" var="especialidad">
+                                            <ui:repeat value="#{cControladoraBusquedaProyectos.especialidadesResultadoProyecto(proyecto)}" var="especialidad">
                                                 <li type="disc">                                                
-                                                    #{especialidad.idEspecialidadPE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadPE.idArea.nombre} - #{especialidad.idEspecialidadPE.nombre}                                                
+                                                    #{especialidad.idArea.idGranArea.nombre} - #{especialidad.idArea.nombre} - #{especialidad.nombre}                                                
                                                 </li>
                                             </ui:repeat>
                                         </ul>

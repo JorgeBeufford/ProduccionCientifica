@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionGrupo.xhtml">
+            <ui:define name="pageTitle">Proyectos - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="../../" class="presentacion"/>
+                        <p:menuitem value="Gestión grupo" url="../inicio.xhtml" class="presentacion"/>
+                        <p:menuitem value="Proyectos" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="tabla">
+                    <h2>Proyectos</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <p align="justify">A continuación se presentan los proyectos vinculados al grupo de
+                            investigación. Para eliminar un proyecto, seleccione el que desee y luego pulse el 
+                            boton eliminar<br/>#{controladorGrupoProyecto.usuario.displayName()}<br/>
+                            <b>Advertencia: </b>Al eliminar un producto, este solo se desligará del grupo de investigación,
+                            el producto seguirá vinculado al autor que lo registró.
+                        </p>                            
+                    </p:outputPanel>
+                    <p:dataTable id="datalist" value="#{controladorGrupoProyecto.items}" var="proyecto" style="font-size: 14px"
+                                 selectionMode="single" selection="#{controladorGrupoProyecto.selected}"
+                                 paginator="true"
+                                 rowKey="#{proyecto.idGPr}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50">
+                        <p:ajax event="rowSelect"   update="deleteButton"/>
+                        <p:ajax event="rowUnselect" update="deleteButton"/>
+
+                        <f:facet name="header">
+                            Proyectos: #{controladorGrupoProyecto.items.size()}
+                        </f:facet>
+                        <p:column>
+                            <a>
+                                <f:facet name="header">
+                                    <h:outputText value="Proyectos"/>
+                                </f:facet>                                
+                                <h:outputText value="#{proyecto.idProyectoGPr.titulo}" style="font-weight : bold;"/><br/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.coautores}"/><br/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.fechaInicio}">
+                                    <a>
+                                        <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                    </a>
+                                </h:outputText>
+                                - 
+                                <h:outputText value="#{proyecto.idProyectoGPr.fechaFinal}">
+                                    <a>
+                                        <f:convertDateTime parent="MM/dd/yyyy"/>
+                                    </a>
+                                </h:outputText> <br/>
+                                <h:outputLabel value="Tipo de proyecto: "/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.tipo}"/><br/>
+                                <h:outputLabel value="Instución participante: "/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.institucion}, "/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.participacionInstitucion}"/><br/>
+                                <h:outputLabel value="Otras instituciones participantes : "/>
+                                <h:outputText value="#{proyecto.idProyectoGPr.otraInstitucion}"/><br/>
+                            </a>
+                        </p:column>
+                        <f:facet name="footer">
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorGrupoProyecto.eliminar()}" update=":growl,datalist" disabled="#{empty controladorGrupoProyecto.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{controladorGrupoProyecto.selected.idProyectoGPr.titulo}'?" icon="ui-icon-trash" />
+                            </p:commandButton>                                
+                        </f:facet>                        
+                    </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

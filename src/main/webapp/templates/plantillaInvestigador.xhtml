@@ -4,7 +4,8 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
 
     <h:head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -58,13 +59,21 @@
                                     <i class="icono fas fa-tasks"></i>
                                 </h:link> 
                             </li>
+                            <c:if test="#{controladorInicial.renderizarGestionGupo()}">
+                                <li id="gestion">
+                                    <h:link outcome="Grupo/inicio.xhtml" >
+                                        <i class="icono fas fa-users"></i>
+                                        Gestión grupo
+                                    </h:link>
+                                </li>
+                            </c:if>
                         </ul>
                     </div>
                     <div>
                         <div style="display: inline-flex">
                             <p:inputText value="#{controladorInicial.textoBusqueda}" placeholder="Buscar en directorio" class="inputForm_busqueda" style="float: left"/>
                             <p:selectOneMenu id="txtBuscarPor" value="#{controladorInicial.buscarPor}" style="border-radius: 0; min-width: min-content; float: left" >                                    
-                                <f:selectItem itemLabel="Productos" itemValue="PB"/>
+                                <f:selectItem itemLabel="Publicaciones" itemValue="PB"/>
                                 <f:selectItem itemLabel="Investigadores" itemValue="IN"/>
                                 <f:selectItem itemLabel="Grupos" itemValue="GI"/>                                
                                 <f:selectItem itemLabel="Proyectos" itemValue="PY"/>                                    

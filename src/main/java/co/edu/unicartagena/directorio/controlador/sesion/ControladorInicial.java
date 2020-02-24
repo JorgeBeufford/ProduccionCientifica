@@ -1,5 +1,6 @@
 package co.edu.unicartagena.directorio.controlador.sesion;
 
+import co.edu.unicartagena.directorio.controlador.grupo.ControladoraGestionGrupo;
 import co.edu.unicartagena.directorio.modelo.logica.CArea;
 import co.edu.unicartagena.directorio.modelo.logica.CEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CFacultad;
@@ -11,6 +12,8 @@ import co.edu.unicartagena.directorio.modelo.logica.CPublicacionBibliografica;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoPublicacion;
+import co.edu.unicartagena.directorio.modelo.logica.CuProyectoEspecialidad;
+import co.edu.unicartagena.directorio.modelo.logica.CuPublicacionEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioGi;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioProyecto;
 import co.edu.unicartagena.directorio.modelo.logica.CuUsuarioPublicacion;
@@ -46,6 +49,20 @@ public class ControladorInicial implements Serializable {
     private co.edu.unicartagena.directorio.modelo.persistencia.CUsuarioFacade ejbFacadeUsuario;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CFacultadFacade ejbFacadeFacultad;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioGiFacade ejbFacadeUsuarioGrupo;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioPublicacionFacade ejbFacadeUsuarioPublicacion;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioProyectoFacade ejbFacadeUsuarioProyecto;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoPublicacionFacade ejbFacadeGrupoPublicacion;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuGrupoProyectoFacade ejbFacadeGrupoProyecto;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuProyectoEspecialidadFacade ejbFacadeEspecialidadProyecto;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CuPublicacionEspecialidadFacade ejbFacadeEspecialidadPublicacion;
 
     protected CUsuario usuario;
     private List<CFacultad> facultades = null;
@@ -64,10 +81,10 @@ public class ControladorInicial implements Serializable {
     @PostConstruct
     public void init() {
         this.usuario = null;
-        images = new ArrayList<>();
-        for (int i = 1; i <= 4; i++) {
-            images.add("" + i + ".png");
-        }
+//        images = new ArrayList<>();
+//        for (int i = 1; i <= 4; i++) {
+//            images.add("" + i + ".png");
+//        }
     }
 
     public List<String> getImages() {
@@ -95,6 +112,13 @@ public class ControladorInicial implements Serializable {
     }
 
     public CUsuario getUsuario() {
+        try {
+            if (this.usuario.getCuUsuarioGiList().isEmpty()) {
+                this.usuario.setCuUsuarioGiList(this.ejbFacadeUsuarioGrupo.gruposUsuario(this.usuario.getCodigo()));
+            }
+        } catch (NullPointerException e) {
+
+        }
         return usuario;
     }
 
@@ -258,6 +282,9 @@ public class ControladorInicial implements Serializable {
     public void cerrarSesion() {
         try {
             this.usuario.getCSesion().setUltimaSesion(new Date());
+            if (this.usuario.getCSesion().getPrimeraSesion()) {
+                this.usuario.getCSesion().setPrimeraSesion(false);
+            }
         } catch (NullPointerException e) {
 
         }
@@ -283,7 +310,7 @@ public class ControladorInicial implements Serializable {
 
     public List<CUsuario> investigadoresResultadoGrupo(CGrupoDeInvestigacion grupo) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioGi union : grupo.getCuUsuarioGiList()) {
+        for (CuUsuarioGi union : this.ejbFacadeUsuarioGrupo.usuariosGrupo(grupo.getCodigo())) {
             resultadosUsuarios.add(union.getCodigoUsuario());
         }
         return resultadosUsuarios;
@@ -291,7 +318,7 @@ public class ControladorInicial implements Serializable {
 
     public List<CUsuario> investigadoresResultadoProyecto(CProyecto proyecto) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioProyecto union : proyecto.getCuUsuarioProyectoList()) {
+        for (CuUsuarioProyecto union : this.ejbFacadeUsuarioProyecto.usuariosProyecto(proyecto.getIdProyecto())) {
             resultadosUsuarios.add(union.getIdUsuarioUPr());
         }
         return resultadosUsuarios;
@@ -299,7 +326,7 @@ public class ControladorInicial implements Serializable {
 
     public List<CGrupoDeInvestigacion> gruposResultadoPublicacion(CPublicacionBibliografica resultados) {
         List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
-        for (CuGrupoPublicacion union : resultados.getCuGrupoPublicacionList()) {
+        for (CuGrupoPublicacion union : this.ejbFacadeGrupoPublicacion.gruposPublicacion(resultados.getIdPublicacion())) {
             gruposResultados.add(union.getIdGrupoGP());
         }
         return gruposResultados;
@@ -307,7 +334,7 @@ public class ControladorInicial implements Serializable {
 
     public List<CGrupoDeInvestigacion> gruposResultadoProyecto(CProyecto resultados) {
         List<CGrupoDeInvestigacion> gruposResultados = new ArrayList<>();
-        for (CuGrupoProyecto union : resultados.getCuGrupoProyectoList()) {
+        for (CuGrupoProyecto union : this.ejbFacadeGrupoProyecto.gruposProyecto(resultados.getIdProyecto())) {
             gruposResultados.add(union.getIdGrupoGPr());
         }
         return gruposResultados;
@@ -315,10 +342,26 @@ public class ControladorInicial implements Serializable {
 
     public List<CUsuario> investigadoresResultadoPublicacion(CPublicacionBibliografica publicacion) {
         List<CUsuario> resultadosUsuarios = new ArrayList<>();
-        for (CuUsuarioPublicacion union : publicacion.getCuUsuarioPublicacionList()) {
+        for (CuUsuarioPublicacion union : this.ejbFacadeUsuarioPublicacion.usuariosPublicacion(publicacion.getIdPublicacion())) {
             resultadosUsuarios.add(union.getIdUsuarioTU());
         }
         return resultadosUsuarios;
+    }
+
+    public List<CEspecialidad> especialidadesResultadoPublicacion(CPublicacionBibliografica resultado) {
+        List<CEspecialidad> especialidadesResultados = new ArrayList<>();
+        for (CuPublicacionEspecialidad union : this.ejbFacadeEspecialidadPublicacion.especialidadesPublicacion(resultado.getIdPublicacion())) {
+            especialidadesResultados.add(union.getIdEspecialidadPE());
+        }
+        return especialidadesResultados;
+    }
+
+    public List<CEspecialidad> especialidadesResultadoProyecto(CProyecto resultado) {
+        List<CEspecialidad> especialidadesResultados = new ArrayList<>();
+        for (CuProyectoEspecialidad union : this.ejbFacadeEspecialidadProyecto.especialidadesProyecto(resultado.getIdProyecto())) {
+            especialidadesResultados.add(union.getIdEspecialidadPrE());
+        }
+        return especialidadesResultados;
     }
 
     public List<String> palabrasClaveResultadoPublicacion(CPublicacionBibliografica resultado) {
@@ -422,5 +465,12 @@ public class ControladorInicial implements Serializable {
         } catch (NullPointerException e) {
             return false;
         }
+    }
+
+    public boolean renderizarGestionGupo() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ControladoraGestionGrupo cgg = context.getApplication().evaluateExpressionGet(context, "#{controladoraGestionGrupo}", ControladoraGestionGrupo.class);
+
+        return cgg.getGrupo() != null;
     }
 }

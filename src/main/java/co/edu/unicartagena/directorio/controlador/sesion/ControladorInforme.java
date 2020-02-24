@@ -8,7 +8,7 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.faces.bean.ManagedBean;
-import javax.faces.bean.SessionScoped;
+import javax.faces.bean.ViewScoped;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
@@ -17,7 +17,7 @@ import org.primefaces.model.Visibility;
  * @author JORGE HERNANDEZ
  */
 @ManagedBean(name = "controladorInforme")
-@SessionScoped
+@ViewScoped
 public class ControladorInforme implements Serializable {
 
     @EJB

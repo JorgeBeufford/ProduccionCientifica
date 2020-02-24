@@ -119,6 +119,9 @@
                                 <p:column style="width:16px" exportable="false">
                                     <p:rowToggler />
                                 </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{resultado.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
                                 <p:column sortBy="#{resultado.titulo}">
                                     <f:facet name="header">
                                         <h:outputText value="Título"/>
@@ -163,10 +166,7 @@
                                         <h:outputText value="Facultad"/>
                                     </f:facet>
                                     <h:outputText value="#{resultado.facultad}" style="font-size: 14px"/>
-                                </p:column>
-                                <p:rowExpansion>                                                                            
-                                    <h:outputText value="#{resultado.informacionReporte()}" escape="false"/>
-                                </p:rowExpansion>
+                                </p:column>                                
                                 <f:facet name="footer" >
                                     <p:outputPanel>
                                         <h:commandLink value="Generar reporte" title="Artículos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                

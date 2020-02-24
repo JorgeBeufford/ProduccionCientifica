@@ -38,6 +38,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CGrupoDeInvestigacion.findByFoto", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.foto = :foto"),
     @NamedQuery(name = "CGrupoDeInvestigacion.findByGrupLAC", query = "SELECT c FROM CGrupoDeInvestigacion c WHERE c.grupLAC = :grupLAC")})
 public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeInvestigacion> {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoEG")
+    private List<CuEcGi> cuEcGiList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoTG")
+    private List<CuTutoriaGrupo> cuTutoriaGrupoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGPr")
     private List<CuGrupoProyecto> cuGrupoProyectoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idGrupoGC")
@@ -259,6 +263,24 @@ public class CGrupoDeInvestigacion implements Serializable, Comparable<CGrupoDeI
 
     public void setCuGrupoContenidoList(List<CuGrupoContenido> cuGrupoContenidoList) {
         this.cuGrupoContenidoList = cuGrupoContenidoList;
+    }
+
+    @XmlTransient
+    public List<CuTutoriaGrupo> getCuTutoriaGrupoList() {
+        return cuTutoriaGrupoList;
+    }
+
+    public void setCuTutoriaGrupoList(List<CuTutoriaGrupo> cuTutoriaGrupoList) {
+        this.cuTutoriaGrupoList = cuTutoriaGrupoList;
+    }
+
+    @XmlTransient
+    public List<CuEcGi> getCuEcGiList() {
+        return cuEcGiList;
+    }
+
+    public void setCuEcGiList(List<CuEcGi> cuEcGiList) {
+        this.cuEcGiList = cuEcGiList;
     }
     
 }

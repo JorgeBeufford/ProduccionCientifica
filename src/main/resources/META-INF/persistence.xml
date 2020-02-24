@@ -46,6 +46,10 @@
     <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoContenido</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuGrupoProyecto</class>
     <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioContenido</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuEcEspecialidad</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuEcGi</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuTutoriaGrupo</class>
+    <class>co.edu.unicartagena.directorio.modelo.logica.CuUsuarioEc</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.schema-generation.database.action" value="create"/>

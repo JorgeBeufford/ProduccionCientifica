@@ -32,6 +32,7 @@ public class CControladoraForgot extends ControladorInicial implements Serializa
 
     private FacesContext context = FacesContext.getCurrentInstance();
     private CSesion sesion;
+    private String contra;
 
     public CControladoraForgot() {
     }
@@ -66,6 +67,14 @@ public class CControladoraForgot extends ControladorInicial implements Serializa
         } catch (IOException ex) {
             Logger.getLogger(CControladoraForgot.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+
+    public String getContra() {
+        return contra;
+    }
+
+    public void setContra(String contra) {
+        this.contra = contra;
     }
 
 }

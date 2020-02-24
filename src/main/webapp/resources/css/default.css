@@ -375,3 +375,7 @@ h4{
     max-width: 100%;
     height: 70%;
 }
+
+.growl{
+    z-index: 1003;
+}

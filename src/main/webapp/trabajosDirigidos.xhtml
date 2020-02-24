@@ -23,40 +23,58 @@
                         <br/>
                         <h:graphicImage value="#{cControladoraPerfil.investigador.foto}" class="foto-perfil"/>
                     </div>
-                    <div style="width: 76%">                       
-                        <h:dataTable id="TrabajosDirigidosList" value="#{cControladoraPerfil.unionesUT}" var="item"
-                                     class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
-                            <h:column>
-                                <f:facet name="header">
-                                    <h:outputText value="N°"/>
-                                </f:facet>
-                                <li type="1" style="margin-left: 20px; font-weight: bold"/>
-                            </h:column>
-                            <p:column>
-                                <f:facet name="header">
-                                    <h:outputText value="Trabajos dirigidos/Tutorías"/>
-                                </f:facet>
-                                <b><i><h:outputText value="#{item.idTutoriaUT.nombre}"/></i></b><br/>
-                                <h:outputText value="Tipo de producto; #{item.idTutoriaUT.tipoProducto}"/><br/>
-                                <h:outputText value="Tipo de orientación: #{item.idTutoriaUT.tipoOrientacion}"/><br/>
-                                <h:outputText value="Estudiante: #{item.idTutoriaUT.nombreEstudiante}"/><br/>
-                                <h:outputText value="Paginas: #{item.idTutoriaUT.numpag}"/><br/>
-                                <h:outputText value="#{item.idTutoriaUT.fechaInicio}">
-                                    <f:convertDateTime pattern="MM/dd/yyyy" />
-                                </h:outputText>
-                                <a> - </a>
-                                <h:outputText value="#{item.idTutoriaUT.fechaFinalizacion}">
-                                    <f:convertDateTime pattern="MM/dd/yyyy" />
-                                </h:outputText><br/> 
-                                <h:outputText value="#{item.idTutoriaUT.institucion}"/>
-                                <h:outputText value=", programa de #{item.idTutoriaUT.programa}"/><br/>
-                                <h:outputText value="Estado: #{item.idTutoriaUT.estado}"/><br/>
-                                <h:outputText value="Palabras clave: #{item.idTutoriaUT.palabrasClave}"/>
-                            </p:column>                            
-                        </h:dataTable>
+                    <div style="width: 76%">
+                        <p:outputPanel>
+                            <h:dataTable id="TrabajosDirigidosList" value="#{cControladoraPerfil.unionesUT}" var="item"
+                                         class="table table-striped" rendered="#{!cControladoraPerfil.renderizarReporte()}">
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="N°"/>
+                                    </f:facet>
+                                    <li type="1" style="margin-left: 20px; font-weight: bold"/>
+                                </h:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Trabajos dirigidos/Tutorías"/>
+                                    </f:facet>
+                                    <b><i><h:outputText value="#{item.idTutoriaUT.nombre}"/></i></b><br/>
+                                    <h:outputText value="Tipo de producto; #{item.idTutoriaUT.tipoProducto}"/><br/>
+                                    <h:outputText value="Tipo de orientación: #{item.idTutoriaUT.tipoOrientacion}"/><br/>
+                                    <h:outputText value="Estudiante: #{item.idTutoriaUT.nombreEstudiante}"/><br/>
+                                    <h:outputText value="Paginas: #{item.idTutoriaUT.numpag}"/><br/>
+                                    <h:outputText value="#{item.idTutoriaUT.fechaInicio}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                    <a> - </a>
+                                    <h:outputText value="#{item.idTutoriaUT.fechaFinalizacion}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText><br/> 
+                                    <h:outputText value="#{item.idTutoriaUT.institucion}"/>
+                                    <h:outputText value=", programa de #{item.idTutoriaUT.programa}"/><br/>
+                                    <h:outputText value="Estado: #{item.idTutoriaUT.estado}"/><br/>
+                                    <h:outputText value="Palabras clave: #{item.idTutoriaUT.palabrasClave}"/>
+                                </p:column>                            
+                            </h:dataTable>
+                        </p:outputPanel>
                         <h:form>
                             <p:dataTable id="TrabaajosDirigidos" value="#{cControladoraPerfil.unionesUT}" var="item"
                                          class="table table-striped" rendered="#{cControladoraPerfil.renderizarReporte()}">
+                                <f:facet name="header">
+                                    <p:outputPanel>
+                                        <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                        <p:columnToggler datasource="TrabaajosDirigidos" trigger="toggler" />
+                                        <h:commandLink value="Generar reporte" title="Trabajos Dirigidos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
+                                            <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                            <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos Dirigidos - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                        </h:commandLink>
+                                    </p:outputPanel>
+                                </f:facet>
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{item.idTutoriaUT.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
                                 <p:column>
                                     <f:facet name="header">
                                         <h:outputText value="#{bundle.ListCTutoriaTitle_tipoProducto}"/>
@@ -128,10 +146,9 @@
                                     <h:outputText value="#{item.idTutoriaUT.coautores}"/>
                                 </p:column>
                                 <f:facet name="footer">
-                                    <h:commandLink title="Generar Excel" style="float: right" rendered="#{cControladoraPerfil.renderizarReporte()}">
-                                        <h:outputText value="Excel"/>
-                                        <h:graphicImage value="/resources/images/excel.png" width="30"/>
-                                        <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos dirigidos" />
+                                    <h:commandLink value="Generar reporte" title="Trabajos Dirigidos - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="TrabaajosDirigidos" fileName="Trabajos Dirigidos - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
                                     </h:commandLink>
                                 </f:facet>
                             </p:dataTable>

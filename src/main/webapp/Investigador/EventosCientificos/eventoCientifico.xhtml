@@ -24,7 +24,7 @@
                     <p:dataTable id="datalist" value="#{cControladoraEventoCientifico.eventosCientificos}" var="item"
                                  selectionMode="single" selection="#{cControladoraEventoCientifico.selected}"
                                  paginator="true"
-                                 rowKey="#{item.idEC}"
+                                 rowKey="#{item.idUEC}"
                                  rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50"
                                  >
@@ -39,31 +39,31 @@
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_nombre}"/>
                             </f:facet>
-                            <h:outputText value="#{item.nombre}"/>
+                            <h:outputText value="#{item.idEventoEC.nombre}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_tipo}"/>
                             </f:facet>
-                            <h:outputText value="#{item.tipo}"/>
+                            <h:outputText value="#{item.idEventoEC.tipo}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_ambito}"/>
                             </f:facet>
-                            <h:outputText value="#{item.ambito}"/>
+                            <h:outputText value="#{item.idEventoEC.ambito}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_cuidad}"/>
                             </f:facet>
-                            <h:outputText value="#{item.cuidad}"/>
+                            <h:outputText value="#{item.idEventoEC.cuidad}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaInicio}"/>
                             </f:facet>
-                            <h:outputText value="#{item.fechaInicio}">
+                            <h:outputText value="#{item.idEventoEC.fechaInicio}">
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
@@ -71,7 +71,7 @@
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_fechaFin}"/>
                             </f:facet>
-                            <h:outputText value="#{item.fechaFin}">
+                            <h:outputText value="#{item.idEventoEC.fechaFin}">
                                 <f:convertDateTime pattern="MM/dd/yyyy" />
                             </h:outputText>
                         </p:column>
@@ -79,30 +79,30 @@
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_lugar}"/>
                             </f:facet>
-                            <h:outputText value="#{item.lugar}"/>
+                            <h:outputText value="#{item.idEventoEC.lugar}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_rol}"/>
                             </f:facet>
-                            <h:outputText value="#{item.rol}"/>
+                            <h:outputText value="#{item.idEventoEC.rol}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_participaciónInstitucion}"/>
                             </f:facet>
-                            <h:outputText value="#{item.participacionInstitucion}"/>
+                            <h:outputText value="#{item.idEventoEC.participacionInstitucion}"/>
                         </p:column>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListCEventoCientificoTitle_institucion}"/>
                             </f:facet>
-                            <h:outputText value="#{item.institucion}"/>
+                            <h:outputText value="#{item.idEventoEC.institucion}"/>
                         </p:column>                        
                         <f:facet name="footer">
                             <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":CEventoCientificoEditForm" disabled="#{empty cControladoraEventoCientifico.selected}" actionListener="#{cControladoraEventoCientifico.setRenderEdit(true)}" oncomplete="location.reload();"/>
                             <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{cControladoraEventoCientifico.eliminar()}" update=":growl,datalist" disabled="#{empty cControladoraEventoCientifico.selected}">
-                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{cControladoraEventoCientifico.selected.nombre}'?" icon="ui-icon-trash" />
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{cControladoraEventoCientifico.selected.idEventoEC.nombre}'?" icon="ui-icon-trash" />
                             </p:commandButton>
                         </f:facet>
                     </p:dataTable>
@@ -120,9 +120,10 @@
                         <hr/>
                         <p:outputPanel>
                             <p align="justify">
-                                A continuación ingrese los datos del evento cientifico. 
-                                Recuerde que los campos marcados con asterisco (*) son obligatorios.<br/>
-                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear evento científico".
+                                A continuación ingrese los datos del evento científico. Recuerde que los campos marcados con asterisco (*) son obligatorios.
+                                Para registrar co-asistentes ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar evento científico".
                             </p>                            
                         </p:outputPanel>
                         <br/>
@@ -172,13 +173,51 @@
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
+                            <p:outputLabel for="palabrasClave" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea rows="3" cols="30" id="palabrasClave" value="#{cControladoraEventoCientifico.eventoCientifico.palabrasClave}" title="#{bundle.CreateCEventoCientificoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCEventoCientificoRequiredMessage_palabrasClave}" class="inputForm"/>
                             <p:outputLabel value="Resumen del evento:" for="descripcion" />
-                            <p:inputTextarea rows="6" cols="30" id="descripcion" value="#{cControladoraEventoCientifico.eventoCientifico.descripcion}" title="#{bundle.CreateCEventoCientificoTitle_descripcion}" class="inputForm"/>
-                            <p:outputLabel value="#{bundle.CreateCEventoCientificoLabel_palabrasClave}" for="palabrasClave" />
-                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraEventoCientifico.eventoCientifico.palabrasClave}" title="#{bundle.CreateCEventoCientificoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCEventoCientificoRequiredMessage_palabrasClave}" class="inputForm"/>                            
+                            <p:inputTextarea rows="10" cols="30" id="descripcion" value="#{cControladoraEventoCientifico.eventoCientifico.descripcion}" title="#{bundle.CreateCEventoCientificoTitle_descripcion}" class="inputForm"/>                            
+                            <p:outputLabel for="txtCoautores" >
+                                Co-asistentes<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
+                            <p:autoComplete id="txtCoautores" value="#{cControladoraEventoCientifico.coautores}" completeMethod="#{cControladoraEventoCientifico.completeCoautor}" multiple="true"
+                                            var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
+                                            minQueryLength="3">
+                                <h:outputText value="#{coautor.displayName}"/>
+                            </p:autoComplete>                            
+                            <h:panelGrid cellspacing="5">
+                                <p:outputLabel value="Registar áreas de conocimiento"/>
+                                <p:selectOneMenu id="txtGranArea" value="#{cControladoraEventoCientifico.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                    <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
+                                    <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
+                                    <p:ajax update="txtArea txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtArea" value="#{cControladoraEventoCientifico.area}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
+                                    <f:selectItems value="#{cControladoraEventoCientifico.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <p:ajax update="txtEspecialidad"/>
+                                </p:selectOneMenu>
+                                <p:selectOneMenu id="txtEspecialidad" value="#{cControladoraEventoCientifico.especilidad}" class="inputForm" autoWidth="false">
+                                    <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
+                                    <f:selectItems value="#{cControladoraEventoCientifico.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{cControladoraEventoCientifico.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:autoComplete id="txtEspecialidades" value="#{cControladoraEventoCientifico.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                                            itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
+                            </p:autoComplete>
+                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{cControladoraEventoCientifico.grupos}" style="max-width: 400px; width: 400px" 
+                                              converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
+                                <f:selectItems value="#{cControladoraEventoCientifico.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                            </p:selectManyMenu>
                         </h:panelGrid>
                         <hr/>
-                        <p:commandButton actionListener="#{cControladoraEventoCientifico.crear()}" value="Crear evento científico" update="CEventoCientificoCreateForm,:CEventoCientificoListForm:datalist,:growl"/>
+                        <p:commandButton actionListener="#{cControladoraEventoCientifico.crear()}" value="Registrar evento científico" update="CEventoCientificoCreateForm,:CEventoCientificoListForm:datalist,:growl"/>
                         <p:commandButton value="Cancelar" type="reset"/>
                     </h:panelGroup>
                 </h:form>
@@ -232,10 +271,13 @@
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" width="100%">
+                            <p:outputLabel for="palabrasClave" >
+                                Palabras claves<br/>
+                                Separe cada palabra con comas (,)
+                            </p:outputLabel>
+                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraEventoCientifico.selected.palabrasClave}" title="#{bundle.CreateCEventoCientificoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCEventoCientificoRequiredMessage_palabrasClave}" class="inputForm"/>
                             <p:outputLabel value="Resumen del evento:" for="descripcion" />
-                            <p:inputTextarea rows="6" cols="30" id="descripcion" value="#{cControladoraEventoCientifico.selected.descripcion}" title="#{bundle.CreateCEventoCientificoTitle_descripcion}" class="inputForm"/>
-                            <p:outputLabel value="#{bundle.CreateCEventoCientificoLabel_palabrasClave}" for="palabrasClave" />
-                            <p:inputTextarea rows="6" cols="30" id="palabrasClave" value="#{cControladoraEventoCientifico.selected.palabrasClave}" title="#{bundle.CreateCEventoCientificoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCEventoCientificoRequiredMessage_palabrasClave}" class="inputForm"/>                            
+                            <p:inputTextarea rows="6" cols="30" id="descripcion" value="#{cControladoraEventoCientifico.selected.descripcion}" title="#{bundle.CreateCEventoCientificoTitle_descripcion}" class="inputForm"/>                            
                         </h:panelGrid>
                         <p:commandButton actionListener="#{cControladoraEventoCientifico.editar()}" value="Guardar" update="CEventoCientificoEditForm,:CEventoCientificoListForm:datalist,:growl" oncomplete="location.reload();"/>
                         <p:commandButton value="Cancelar" type="reset" actionListener="#{cControladoraEventoCientifico.setRenderEdit(false)}" onclick="location.reload();"/>

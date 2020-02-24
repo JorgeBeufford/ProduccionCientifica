@@ -55,6 +55,105 @@
                                 </h:dataTable>
                             </ul>
                         </p:outputPanel>
+                        <h:form>
+                            <p:dataTable id="impresos" value="#{cControladoraPerfil.contenidosImpresos}" var="item"
+                                         draggableColumns="true" rendered="#{cControladoraPerfil.renderizarReporte()}"
+                                         paginator="true"                                 
+                                         rows="10"
+                                         rowsPerPageTemplate="10,50,100,200"
+                                         class="table table-striped"
+                                         >
+                                <f:facet name="header">
+                                    <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                    <p:columnToggler datasource="impresos" trigger="toggler" />
+                                    <h:commandLink value="Generar reporte" title="Contenidos impresos" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="impresos" fileName="Contenido impreso - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-10"/>
+                                    </h:commandLink>
+
+                                </f:facet> 
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{item.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
+                                <p:column sortBy="#{item.tipoProducto}" filterMatchMode="contains" filterBy="#{item.tipoProducto}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_tipoProducto}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.tipoProducto}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.nombre}" filterMatchMode="contains" filterBy="#{item.nombre}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_nombre}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.nombre}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.ambito}" filterMatchMode="contains" filterBy="#{item.ambito}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_ambito}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.ambito}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.fecha}" filterMatchMode="contains" filterBy="#{item.fecha}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_fecha}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.fecha}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column sortBy="#{item.medio}" filterMatchMode="contains" filterBy="#{item.medio}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_medio}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.medio}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.institucion}" filterMatchMode="contains" filterBy="#{item.institucion}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_institucion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.institucion}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.lugar}" filterMatchMode="contains" filterBy="#{item.lugar}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_lugar}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.lugar}"/>
+                                </p:column>                        
+                                <p:column sortBy="#{item.duracion}" filterMatchMode="contains" filterBy="#{item.duracion}">
+                                    <f:facet name="header">
+                                        <h:outputText value="#{bundle.ListCContenidoTitle_duracion}"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.duracion}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.entidadEmisora}" filterMatchMode="contains" filterBy="#{item.entidadEmisora}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Entidad emisora"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.entidadEmisora}"/>
+                                </p:column>                        
+                                <p:column sortBy="#{item.doiId}" filterMatchMode="contains" filterBy="#{item.doiId}"> 
+                                    <f:facet name="header">
+                                        <h:outputText value="DOI"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.doiId}"/>
+                                </p:column>
+                                <p:column sortBy="#{item.coautores}" filterMatchMode="contains" filterBy="#{item.coautores}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Coautores"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.coautores}"/>
+                                </p:column>                                               
+                                <f:facet name="footer">
+                                    <h:commandLink value="Generar reporte" title="Contenidos impresos" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="impresos" fileName="Contenido impreso - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-10"/>
+                                    </h:commandLink>
+                                </f:facet>
+                            </p:dataTable>
+                        </h:form>
                     </div>
                 </div>
             </ui:define>

@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
@@ -22,7 +23,7 @@ import org.primefaces.model.Visibility;
  * @author JORGE HERNANDEZ
  */
 @Named(value = "cControladoraInformeContenidoImpreso")
-@SessionScoped
+@ViewScoped
 public class CControladoraInformeContenidoImpreso extends ControladorInicial implements Serializable  {
 
     @EJB

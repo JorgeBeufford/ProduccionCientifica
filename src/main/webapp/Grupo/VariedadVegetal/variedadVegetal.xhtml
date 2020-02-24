@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="./../../templates/plantillaGestionGrupo.xhtml">
+            <ui:define name="pageTitle">
+                Variedad Vegetal - Directorio Investigativo Institucional de la Universidad de Cartagena
+            </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="../../" class="presentacion"/>
+                        <p:menuitem value="Gestión grupo" url="../inicio.xhtml" class="presentacion"/>
+                        <p:menuitem value="Variedad Vegetal" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+            <ui:define name="content">
+                <h:form id="VariedadVegetalListForm">
+                    <h2>Nuevas Variedades Vegetales</h2>
+                    <hr/>
+                    <p:outputPanel>
+                        <p align="justify">A continuación se presentan las nuevas variedades vegetales vinculadas al grupo de
+                            investigación. Para eliminar una variedad vegetal, seleccione el que desee y luego pulse el 
+                            boton eliminar<br/>
+                            <b>Advertencia: </b>Al eliminar un producto, este solo se desligará del grupo de investigación,
+                            el producto seguirá vinculado al autor que lo registró.
+                        </p>                            
+                    </p:outputPanel>
+                    <p:dataTable id="datalist" value="#{controladorGrupoVariedadVegetal.items}" var="item"
+                                 selectionMode="single" selection="#{controladorGrupoVariedadVegetal.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.idGIA}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+                        <f:facet name="header">
+                            Nuevas Variedades Vegetales: #{controladorGrupoVariedadVegetal.items.size()}
+                        </f:facet>
+                        <p:ajax event="rowSelect"   update="deleteButton"/>
+                        <p:ajax event="rowUnselect" update="deleteButton"/>
+                        <p:column headerText="Nueva Variedad Vegetal">
+                            <a>                                
+                                <h:outputText value="#{item.idInvestigacionGIA.nombre}" style="font-weight : bold;"/><br/>
+                                <h:outputLabel value="Fecha: "/>
+                                <h:outputText value="#{item.idInvestigacionGIA.anio}">
+                                    <a>
+                                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                                    </a>
+                                </h:outputText><br/>
+                                <h:outputLabel value="Tipo de ciclo:"/>
+                                <h:outputText value="#{item.idInvestigacionGIA.tipoCiclo}"/>
+                                <h:outputLabel value="Ciudad: "/>                            
+                                <h:outputText value="#{item.idInvestigacionGIA.ciudad}"/><br/>
+                                <h:outputLabel value="Estado de Solicitud: "/>
+                                <h:outputText value="#{item.idInvestigacionGIA.estadoSolicitud}"/><br/>
+                                <h:outputLabel value="Institución Patrocinadora: "/>
+                                <h:outputText value="#{item.idInvestigacionGIA.institucion}"/><br/>     
+                            </a>
+                        </p:column>
+                        <f:facet name="footer">                            
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorGrupoVariedadVegetal.eliminar()}" update=":growl,datalist" disabled="#{empty controladorGrupoVariedadVegetal.selected}">
+                                <p:confirm header="Eliminar Artículo" message="¿Desea Eliminar '#{controladorGrupoVariedadVegetal.selected.idInvestigacionGIA.nombre}'?" icon="ui-icon-trash" />
+                            </p:commandButton>
+                        </f:facet>
+                    </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                        <center>
+                            <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                            <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                        </center>
+                    </p:confirmDialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

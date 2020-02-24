@@ -60,4 +60,18 @@ public class CuGrupoPatenteFacade extends AbstractFacade<CuGrupoPatente> {
         }
         return resultados;
     }
+    
+    public List<CuGrupoPatente> patentesGrupo(String Codigo){
+        List<CuGrupoPatente> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuGrupoPatente c JOIN c.idGrupoGPA u WHERE u.codigo = :codigo";
+            Query query = em.createQuery(consulta, CuGrupoPatente.class);
+            query.setParameter("codigo", Codigo);
+            resultados= query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
+    }
 }

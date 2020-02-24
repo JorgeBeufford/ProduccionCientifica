@@ -114,14 +114,16 @@ public class ControladorFormularioRegistro extends ControladorInicial implements
         this.sesion.setCodigo(this.selected.getCodigo());
         try {
             nuevoImagen();
+            this.sesion.setUltimaSesion(new Date());
+            this.sesion.setContrasenia(DigestUtils.md5Hex(this.sesion.getContrasenia()));
+            this.sesion.setPrimeraSesion(true);
             this.selected.setAdministra(0);
             this.selected.setFechaNacimiento(DigestUtils.md5Hex(this.FechaNacimiento.toString()));
+            this.selected.setCSesion(this.sesion);
             this.ejbFacadeUsuario.create(selected);
-            this.sesion.setUltimaSesion(new Date());
-            this.sesion.setContrasenia(DigestUtils.md5Hex(this.sesion.getContrasenia()));            
-            this.ejbFacadeSesion.create(sesion);
+//            this.ejbFacadeSesion.create(sesion);
             for (CGrupoDeInvestigacion grupo : gruposUsuario) {
-                this.ejbFacadeUsuarioGI.create(new CuUsuarioGi(ejbFacadeUsuarioGI.maximoValor()+1, grupo, selected, "Integrante"));
+                this.ejbFacadeUsuarioGI.create(new CuUsuarioGi(ejbFacadeUsuarioGI.maximoValor() + 1, grupo, selected, "Integrante"));
             }
             ControladorInicial ci = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class);
             ci.setUsuario(selected);

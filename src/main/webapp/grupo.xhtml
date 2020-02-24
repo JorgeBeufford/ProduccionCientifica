@@ -56,7 +56,7 @@
                     <h:panelGroup rendered="#{!cControladoraGrupo.renderizarReporte()}">
                         <h:outputLabel id="Articulos" value="Articulos:" class="presentacionLabel"/>
                         <ul>
-                            <h:outputText value="No hay artículos disponibles" rendered="#{empty cControladoraGrupo.articulos}"/>
+                            <h:outputText value="No hay artículos disponibles" rendered="#{empty cControladoraGrupo.libros}"/>
                             <h:dataTable id="ArticulosList" value="#{cControladoraGrupo.articulos}" var="item" class="table table-striped" rendered="#{!empty cControladoraGrupo.articulos}">                            
                                 <h:column>
                                     <f:facet name="header">
@@ -160,12 +160,11 @@
                                 </h:column>
                                 <h:column>
                                     <f:facet name="header">
-                                        <h:outputText value="Artículos de revista: #{cControladoraGrupo.articulos.size()}"/>
+                                        <h:outputText value="Libros: #{cControladoraGrupo.libros.size()}"/>
                                     </f:facet>
                                     <b><h:outputText value="#{item.titulo}" /></b><br/>
                                     <h:outputText value="#{item.informacionCualitativa()}" escape="false"/><br/>
-                                    <h:outputText value="#{item.informacionCuantitativa()}" escape="false" rendered="#{item.informacionCuantitativa() != ''}"/>
-                                    <h:outputText value="DOI: #{item.doi}" rendered="#{item.doi != ''}" style="display: block"/>
+                                    <h:outputText value="#{item.informacionCuantitativa()}" escape="false" rendered="#{item.informacionCuantitativa() != ''}"/>                                    
                                     <i><h:outputText value="#{item.publicacionTipo}" style="display: block"/></i>
                                     <h:form style="margin-top: 7px">
                                         <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">
@@ -252,8 +251,7 @@
                                     </f:facet>
                                     <b><h:outputText value="#{item.titulo}" /></b><br/>
                                     <h:outputText value="#{item.informacionCualitativa()}" escape="false"/><br/>
-                                    <h:outputText value="#{item.informacionCuantitativa()}" escape="false" rendered="#{item.informacionCuantitativa() != ''}"/>
-                                    <h:outputText value="DOI: #{item.doi}" rendered="#{item.doi != ''}" style="display: block"/>
+                                    <h:outputText value="#{item.informacionCuantitativa()}" escape="false" rendered="#{item.informacionCuantitativa() != ''}"/>                                    
                                     <i><h:outputText value="#{item.publicacionTipo}" style="display: block"/></i>
                                     <h:form style="margin-top: 7px">
                                         <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">

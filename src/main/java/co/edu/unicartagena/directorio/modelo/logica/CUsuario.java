@@ -52,6 +52,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CUsuario.findByAdministra", query = "SELECT c FROM CUsuario c WHERE c.administra = :administra"),
     @NamedQuery(name = "CUsuario.findByPrograma", query = "SELECT c FROM CUsuario c WHERE c.programa = :programa")})
 public class CUsuario implements Serializable {
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUEC")
+    private List<CuUsuarioEc> cuUsuarioEcList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUC")
     private List<CuUsuarioContenido> cuUsuarioContenidoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUIA")
@@ -139,9 +141,7 @@ public class CUsuario implements Serializable {
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "cUsuario")
     private CSesion cSesion;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioEx")
-    private List<CExperienciaProfesional> cExperienciaProfesionalList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioEC")
-    private List<CEventoCientifico> cEventoCientificoList;
+    private List<CExperienciaProfesional> cExperienciaProfesionalList;    
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUI")
     private List<CuUsuarioIdioma> cuUsuarioIdiomaList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUE")
@@ -377,15 +377,6 @@ public class CUsuario implements Serializable {
     }
 
     @XmlTransient
-    public List<CEventoCientifico> getCEventoCientificoList() {
-        return cEventoCientificoList;
-    }
-
-    public void setCEventoCientificoList(List<CEventoCientifico> cEventoCientificoList) {
-        this.cEventoCientificoList = cEventoCientificoList;
-    }
-
-    @XmlTransient
     public List<CuUsuarioIdioma> getCuUsuarioIdiomaList() {
         return cuUsuarioIdiomaList;
     }
@@ -497,6 +488,15 @@ public class CUsuario implements Serializable {
 
     public void setCuUsuarioContenidoList(List<CuUsuarioContenido> cuUsuarioContenidoList) {
         this.cuUsuarioContenidoList = cuUsuarioContenidoList;
+    }
+
+    @XmlTransient
+    public List<CuUsuarioEc> getCuUsuarioEcList() {
+        return cuUsuarioEcList;
+    }
+
+    public void setCuUsuarioEcList(List<CuUsuarioEc> cuUsuarioEcList) {
+        this.cuUsuarioEcList = cuUsuarioEcList;
     }
     
 }

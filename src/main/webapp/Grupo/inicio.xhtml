@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:body>
+        <ui:composition template="./../templates/plantillaGestionGrupo.xhtml">
+            <ui:define name="pageTitle">
+                Gestión de grupo - Directorio Investigativo Institucional de la Universidad de Cartagena
+            </ui:define>
+            <ui:define name="breadCrumb">
+                <h:form id="inicioForm">
+                    <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
+                        <p:menuitem value="Inicio" url="../" class="presentacion"/>
+                        <p:menuitem value="Gestión de grupo" class="presentacion"/>                       
+                    </p:breadCrumb>
+                </h:form>
+            </ui:define>
+
+            <ui:define name="content">
+                <h3>#{controladoraGestionGrupo.grupo.nombre}</h3>
+                <hr/>
+                <p:outputPanel>
+                    <h:form id="CGrupoDeInvestigacionEditForm">
+                        <h:panelGroup id="display">
+                            <h:panelGrid columns="2" cellspacing="5">
+                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_nombre}" for="nombre" />
+                                <p:inputText id="nombre" value="#{controladoraGestionGrupo.grupo.nombre}" title="#{bundle.CreateCGrupoDeInvestigacionTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCGrupoDeInvestigacionRequiredMessage_nombre}" class="inputForm"/>
+                                <h:outputLabel for="txtClasificacion" value="Clasificación Colciencias *"/>
+                                <p:selectOneMenu id="txtClasificacion" value="#{controladoraGestionGrupo.grupo.clasificacion}" required="true" requiredMessage="Clasificación requerida" class="inputForm" style="width: 20%">
+                                    <f:selectItem itemLabel="A" itemValue="A"/>
+                                    <f:selectItem itemLabel="A1" itemValue="A1"/>
+                                    <f:selectItem itemLabel="B" itemValue="B"/>
+                                    <f:selectItem itemLabel="C" itemValue="C"/>
+                                    <f:selectItem itemLabel="Reconocido" itemValue="Reconocido"/>
+                                    <f:selectItem itemLabel="Sin reconocimiento" itemValue="Sin reconocimiento"/>
+                                    <f:selectItem itemLabel="N/A" itemValue="N/A"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel for="grupLAC" value="Link GrupLAC"/>
+                                <p:inputText id="grupLAC" value="#{controladoraGestionGrupo.grupo.grupLAC}" title="GrupLAC" class="inputForm"/>
+                                <p:outputLabel for="presentacion" value="Presentación"/>
+                                <p:textEditor id="presentacion" value="#{controladoraGestionGrupo.grupo.presentacion}" widgetVar="presentacionWidget" height="300"/>
+                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_descripcion}" for="descripcion" />
+                                <p:textEditor id="descripcion" value="#{controladoraGestionGrupo.grupo.descripcion}"  widgetVar="descripcionWidget" height="300"/>                                
+                            </h:panelGrid>
+                            <br/>
+                            <p:commandButton actionListener="#{controladoraGestionGrupo.editar()}" icon="ui-icon-pencil" value="Actualizar" update="display,:CGrupoDeInvestigacionEditForm,:growl"/>                            
+                        </h:panelGroup>
+                    </h:form>
+                    <h:form id="IntegrantesForm">
+                        <h2 style="text-align: center">Integrantes</h2>
+                        <hr/>
+                        Introduzca o elimine integrantes al grupo de investigación.<br/><br/>
+                        <p:dataTable id="dataMiembros" value="#{controladoraGestionGrupo.miembros}" var="item" widgetVar="tablaMiembros"
+                                     selectionMode="single" selection="#{controladoraGestionGrupo.miembro}"
+                                     paginator="true" draggableColumns="true"
+                                     rowKey="#{item.idUGI}"
+                                     rows="10" rowsPerPageTemplate="10,20,30,40,50" 
+                                     editable="true" editMode="cell">
+                            <p:ajax event="rowSelect"   update="eliminarMiembro"/>
+                            <p:ajax event="rowUnselect" update="eliminarMiembro"/>                                
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Miembro"/>
+                                </f:facet>
+                                <h:outputText value="#{item.codigoUsuario.displayName()}"/>
+                            </p:column>
+                            <p:column headerText="Cargo">                                 
+                                <h:outputText value="#{item.cargo}"/>                                        
+                            </p:column>                                
+                            <f:facet name="footer">                                        
+                                <p:commandButton id="eliminarMiembro" icon="ui-icon-trash"  value="Eliminar miembro" actionListener="#{controladoraGestionGrupo.eliminarMiembro()}" update=":growl,dataMiembros" disabled="#{empty controladoraGestionGrupo.miembro}">
+                                    <p:confirm header="Eliminar Miembro" message="¿Desea Eliminar a #{controladoraGestionGrupo.miembro.codigoUsuario.displayName()} del grupo?" icon="ui-icon-trash" />
+                                </p:commandButton>
+                            </f:facet>
+                        </p:dataTable>
+                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                            <center>
+                                <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                                <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                            </center>
+                        </p:confirmDialog>
+                        <br/>
+                        <h:panelGroup>
+                            <h:panelGrid columns="2" cellspacing="5">                        
+                                <p:outputLabel value="Nuevo investigador: " for="codigoUsuario" />
+                                <p:selectOneMenu id="codigoUsuario" value="#{controladoraGestionGrupo.salvador}"                                                 
+                                                 filter="true" filterMatchMode="contains">
+                                    <f:selectItem noSelectionOption="true" itemLabel="Seleccione investigador"/>
+                                    <f:selectItems value="#{controladoraGestionGrupo.usuariosDisponibles}"
+                                                   var="codigoUsuarioItem"
+                                                   itemValue="#{codigoUsuarioItem}"
+                                                   itemLabel="#{codigoUsuarioItem.displayName()}"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="Cargo" for="cargo" />
+                                <p:selectOneMenu id="cargo" value="#{controladoraGestionGrupo.cargoSalvador}"  >
+                                    <f:selectItem noSelectionOption="true" itemLabel="Seleccione Cargo"/>
+                                    <f:selectItems value="#{controladoraGestionGrupo.cargos}" var="item"
+                                                   itemValue="#{item}" 
+                                                   itemLabel="#{item}"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            <p:commandButton icon="ui-icon-plus" actionListener="#{controladoraGestionGrupo.nuevoMiembro()}" value="Agregar Integrante" update="IntegrantesForm:dataMiembros codigoUsuario cargo,:growl"/>
+                        </h:panelGroup>
+                    </h:form>
+                    <h:form id="LineasForm">
+                        <br/>
+                        <h2 style="text-align: center">Líneas de investigación</h2>
+                        <hr/>
+                        Introduzca o elimine líneas de investigación.<br/><br/>
+                        <p:dataTable id="dataLineas" value="#{controladoraGestionGrupo.unionesGL}" var="item" widgetVar="tablaLineas"
+                                     selectionMode="single" selection="#{controladoraGestionGrupo.linea}"
+                                     paginator="true"
+                                     rowKey="#{item.idGL}"
+                                     rows="10" rowsPerPageTemplate="10,20,30,40,50">
+                            <p:ajax event="rowSelect"   update="eliminarLinea"/>
+                            <p:ajax event="rowUnselect" update="eliminarLinea"/>                                
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Línea"/>
+                                </f:facet>
+                                <h:outputText value="#{item.idLineaGL.nombre}"/>
+                            </p:column>
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Estado"/>
+                                </f:facet>
+                                <h:outputText value="#{item.idLineaGL.estado()}"/>
+                            </p:column>
+                            <f:facet name="footer">
+                                <p:commandButton id="eliminarLinea" icon="ui-icon-trash" value="Eliminar Línea"  actionListener="#{controladoraGestionGrupo.eliminarLinea()}" update=":growl,dataLineas" disabled="#{empty controladoraGestionGrupo.linea}">
+                                    <p:confirm header="Eliminar Línea" message="¿Desea Eliminar la línea de investigación #{controladoraGestionGrupo.linea.idLineaGL.nombre} del grupo?" icon="ui-icon-trash" />
+                                </p:commandButton>
+                            </f:facet>
+                        </p:dataTable>
+                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
+                            <center>
+                                <p:commandButton value="Si" type="submit" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                                <p:commandButton value="No" type="reset" styleClass="ui-confirmdialog-no" icon="ui-icon-cancel" />
+                            </center>
+                        </p:confirmDialog>
+                        <br/>
+                        <h:panelGroup >
+                            <h:panelGrid columns="2" cellspacing="5">                                
+                                <p:outputLabel value="Línea de investigación:" for="idLinea" />
+                                <p:inputText id="idLinea" value="#{controladoraGestionGrupo.lineaDeInvestigacion.nombre}" required="true" requiredMessage="#{bundle.EditCuGrupoLineaRequiredMessage_idLinea}" class="inputForm"/>
+                                <p:outputLabel value="Estado Activo:"/>
+                                <p:selectBooleanCheckbox id="activo" value="#{controladoraGestionGrupo.lineaDeInvestigacion.activo}" required="true" requiredMessage="#{bundle.EditCLineaRequiredMessage_activo}"/>
+                            </h:panelGrid>
+                            <p:commandButton icon="ui-icon-plus" actionListener="#{controladoraGestionGrupo.insertarLinea()}" value="Agregar línea" update=":LineasForm:dataLineas,:growl"/>
+                        </h:panelGroup>
+                    </h:form>
+                </p:outputPanel>              
+
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

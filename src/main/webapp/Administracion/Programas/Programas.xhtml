@@ -16,13 +16,13 @@
                     <p:breadCrumb  homeDisplay="text" style="border: none; background: none; padding: 0 0 5px 0;">
                         <p:menuitem value="Inicio" url="#{controladorInicial.contexto}" class="presentacion"/>
                         <p:menuitem value="Gestion vicerrectoría" url="#{controladorInicial.contexto}/Administracion/inicio.xhtml" class="presentacion"/>
-                        <p:menuitem value="ProducciÃ³n por Programas" class="presentacion"/>   
+                        <p:menuitem value="Producción por Programas" class="presentacion"/>   
                     </p:breadCrumb>
                 </h:form>
             </ui:define>
             <ui:define name="content">
                 <h:form>
-                    <h2>ProducciÃ³n por programas</h2>
+                    <h2>Producción por programas</h2>
                     <hr/>
                     <h:panelGrid columns="2" cellspacing="5">
                         <p:outputLabel value="Seleccione programa"/>
@@ -42,7 +42,7 @@
                                  paginator="true" rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <f:facet name="header">
-                            ArtÃ­culos - #{cProgramaController.programa.nombre}: #{cProgramaController.articulos().size()}
+                            Artículos - #{cProgramaController.programa.nombre}: #{cProgramaController.articulos().size()}
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
@@ -58,7 +58,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="AÃ±o"/>
+                                <h:outputText value="Año"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -121,7 +121,7 @@
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
-                                <h:outputText value="TÃ­tulo"/>
+                                <h:outputText value="Título"/>
                             </f:facet>
                             <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
                         </p:column>
@@ -133,7 +133,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="AÃ±o"/>
+                                <h:outputText value="Año"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -186,11 +186,11 @@
                                  paginator="true" rows="10"
                                  rowsPerPageTemplate="10,20,30,40,50">
                         <f:facet name="header">
-                            CapÃ­tulos de libros - #{cProgramaController.programa.nombre}: #{cProgramaController.capitulosLibros().size()}
+                            Capítulos de libros - #{cProgramaController.programa.nombre}: #{cProgramaController.capitulosLibros().size()}
                         </f:facet>
                         <p:column sortBy="#{resultado.titulo}">
                             <f:facet name="header">
-                                <h:outputText value="TÃ­tulo"/>
+                                <h:outputText value="Título"/>
                             </f:facet>
                             <h:outputText value="#{resultado.titulo}" style="font-size: 14px"/>
                         </p:column>
@@ -202,7 +202,7 @@
                         </p:column>
                         <p:column sortBy="#{resultado.anio}">
                             <f:facet name="header">
-                                <h:outputText value="AÃ±o"/>
+                                <h:outputText value="Año"/>
                             </f:facet>
                             <h:outputText value="#{resultado.anio}" style="font-size: 14px"/>
                         </p:column>
@@ -300,7 +300,7 @@
                         </p:column>
                         <p:column sortBy="#{item.participacionInstitucion}" filterMatchMode="contains" filterBy="#{item.participacionInstitucion}">
                             <f:facet name="header">
-                                <h:outputText value="Participacion de la instituciÃ³n"/>
+                                <h:outputText value="Participacion de la institución"/>
                             </f:facet>
                             <h:outputText value="#{item.participacionInstitucion}"/>
                         </p:column>

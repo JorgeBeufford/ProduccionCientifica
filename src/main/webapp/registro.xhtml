@@ -34,7 +34,7 @@
                             <h:inputSecret id="txtClave" requiredMessage="Campo requerido" required="true" value="#{controladorRegistro.selected.contrasenia}"/>
 
                             <p:spacer height="5px"/>
-                            <h:commandButton id="loginbtn" class="loginbtn" value="Registrarse" actionListener="#{controladorRegistro.prepareCreate()}" action="#{controladorRegistro.registro()}" />
+                            <h:commandButton id="loginbtn" class="loginbtn" value="Registrarse" action="#{controladorRegistro.registro()}" />
                             <p class="small">Al hacer click en "Registrarse" declaras estar de acuerdo con nuestros 
                                 <h:link outcome="politicas-terminos-y-condiciones" target="_blank">Terminos de uso y Politicas de privacidad</h:link>.
                             </p>

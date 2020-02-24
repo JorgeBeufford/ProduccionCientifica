@@ -57,7 +57,7 @@
                             </p:selectOneMenu>
                             <br/><br/>
                             <center>
-                                <p:commandButton icon="ui-icon-search" value="Buscar" actionListener="#{cControladoraBusquedaGrupo.busquedaAvanzada()}"/>
+                                <h:commandButton value="Buscar" actionListener="#{cControladoraBusquedaGrupo.busquedaAvanzada()}"/>
                             </center>
                         </h:form>
                     </div>
@@ -140,6 +140,14 @@
                                         <h:outputText value="Programa"/>
                                     </f:facet>
                                     <h:outputText value="#{item.idGrupoPrograma.nombre}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Producción"/>
+                                    </f:facet>
+                                    <h:outputLink value="#{cControladoraBusquedaGrupo.direccionarGrupos(item)}">
+                                        Ver
+                                    </h:outputLink>
                                 </p:column>
                                 <f:facet name="footer" >
                                     <h:commandLink value="Generar reporte" title="Generar reporte" class="reporte">                                

@@ -61,8 +61,8 @@
                                 A continuación ingrese los datos del artículo publicado en revista especializada. 
                                 Recuerde que los campos marcados con asterisco (*) son obligatorios.
                                 Para registrar coautores ingrese por lo menos tres (3) letras correspondientes a su nombre y luego escoja
-                                al mostrarse en el campo. Para coautores externos al sistema, siga el formato APA: ApellidoDelCoautor, PrimeraInicial.<br/>
-                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Crear artículo".
+                                al mostrarse en el campo.<br/>
+                                <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar artículo".
                             </p>                            
                         </p:outputPanel>
                         <br/>
@@ -121,14 +121,15 @@
                             <p:inputTextarea id="txtPCs" rows="3" cols="30" required="true" value="#{controladorArticulo.articulo.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
                             <p:inputTextarea id="txtResumen" rows="10" cols="30" value="#{controladorArticulo.articulo.resumen}" class="inputForm"/>
-                            <p:outputLabel for="txtCoautores" value="Coautores internos"/>
+                            <p:outputLabel for="txtCoautores">
+                                Coautores<br/>
+                                Ingrese por lo menos tres letras del nombre y luego seleccione
+                            </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorArticulo.coautores}" completeMethod="#{controladorArticulo.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>
-                            <p:outputLabel for="txtCoautoresExt" value="Coautores externos"/>
-                            <p:inputText id="txtCoautoresExt" value="#{controladorArticulo.coautoresExternos}" class="inputForm" />
+                            </p:autoComplete>                            
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorArticulo.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -159,12 +160,13 @@
                     </h:panelGroup>
                     <hr/>
                     <br/>
-                    <p:commandButton id="btnGuardar" value="Crear artículo" actionListener="#{controladorArticulo.crearArticulo()}" update="CPublicacionBibliograficaCreateForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl"/>
+                    <p:commandButton id="btnGuardar" value="Registrar artículo" actionListener="#{controladorArticulo.crearArticulo()}" update="CPublicacionBibliograficaCreateForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl"/>
                     <p:commandButton id="btnCancelar" value="Cancelar" type="reset" />
                 </h:form>
 
                 <h:form id="CPublicacionBibliograficaEditForm" rendered="#{controladorArticulo.renderEdit}">                   
                     <h:panelGroup>
+                        <br/>
                         <h2 style="text-align: center">Edición de artículo</h2>
                         <hr/>
                         <p:outputPanel>

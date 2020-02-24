@@ -57,13 +57,19 @@
                                          paginator="true" draggableColumns="true"
                                          rowsPerPageTemplate="10,50,70,90,200">
                                 <f:facet name="header">
-                                    <p:outputPanel>
-                                        <p:outputLabel value="Buscar:"/>
-                                        <p:inputText onkeyup="PF('Libros').filter()" placeholder="Introdusca un palabra"/>
-                                        <p:commandButton id="toggler" type="button" value="Columnas"/>
-                                        <p:columnToggler datasource="Libros" trigger="toggler" />
-                                    </p:outputPanel>
+                                    <p:commandButton id="toggler" type="button" value="Columnas" style="float: left"/>
+                                    <p:columnToggler datasource="Libros" trigger="toggler" />
+                                    <h:commandLink value="Generar reporte" title="Libros - #{cControladoraPerfil.investigador.displayName()}" class="reporte">                                
+                                        <h:graphicImage value="/resources/images/excel.png" width="24" style="float: left"/>
+                                        <p:dataExporter type="xls" target="Libros" fileName="Libros - #{cControladoraPerfil.investigador.displayName()}" encoding="ISO-8859-14"/>
+                                    </h:commandLink>
                                 </f:facet>
+                                <p:column style="width:16px" exportable="false">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:rowExpansion>                                                                            
+                                    <h:outputText value="#{resultado.informacionReporte()}" escape="false"/>
+                                </p:rowExpansion>
                                 <p:column sortBy="#{resultado.titulo}">
                                     <f:facet name="header">
                                         <h:outputText value="Libro"/>
