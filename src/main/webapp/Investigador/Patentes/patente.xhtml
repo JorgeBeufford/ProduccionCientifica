@@ -71,7 +71,6 @@
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Patente".
                             </p>                            
                         </p:outputPanel>
-                        <br/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel value="Número de la patente" for="numPatente" />
                             <p:inputText id="numPatente" value="#{controladorPatente.patente.numPatente}" required="true" requiredMessage="#{bundle.CreateCPatenteRequiredMessage_numPatente}" class="inputForm"/>
@@ -107,23 +106,28 @@
                         <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorPatente.patente.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" required="true" value="#{controladorPatente.patente.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorPatente.patente.descripcion}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" value="#{controladorPatente.patente.descripcion}" class="inputForm"/>
                             <p:outputLabel for="txtCoautores">
-                                Coinventores<br/>
+                                Coinventores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorPatente.inventores}" completeMethod="#{controladorPatente.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coinventores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{controladorPatente.patente.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorPatente.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -145,7 +149,7 @@
                             <p:autoComplete id="txtEspecialidades" value="#{controladorPatente.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
                             <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorPatente.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
                                 <f:selectItems value="#{controladorPatente.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
@@ -215,7 +219,7 @@
                         </h:panelGrid>
                     </h:panelGroup>
                     <p:commandButton id="btnGuardar" value="Actualizar Patente" actionListener="#{controladorPatente.editar()}" update="CPatenteEditForm,:CPatenteListForm:datalist,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladorArticulo.setRenderEdit(false)}" update="CPatenteCreateForm" onclick="location.reload();"/>
+                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladorPatente.setRenderEdit(false)}" update=":CPatenteEditForm,:CPatenteCreateForm" onclick="location.reload();"/>
                 </h:form>
             </ui:define>
 

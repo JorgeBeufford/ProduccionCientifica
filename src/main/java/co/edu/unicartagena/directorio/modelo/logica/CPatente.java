@@ -43,6 +43,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CPatente.findByFechaExamen", query = "SELECT c FROM CPatente c WHERE c.fechaExamen = :fechaExamen"),
     @NamedQuery(name = "CPatente.findByFechaObtencion", query = "SELECT c FROM CPatente c WHERE c.fechaObtencion = :fechaObtencion")})
 public class CPatente implements Serializable {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPatenteGPA")
     private List<CuGrupoPatente> cuGrupoPatenteList;
     private static final long serialVersionUID = 1L;
@@ -121,7 +124,7 @@ public class CPatente implements Serializable {
         this.numPatente = numPatente;
     }
 
-    public CPatente(String numPatente, String titulo, String tipoPatente, String pais, String viaSolicitud, Date fechaSolicitud, Date fechaExamen, Date fechaObtencion, String institucion, String gaceta) {
+    public CPatente(String numPatente, String titulo, String tipoPatente, String pais, String viaSolicitud, Date fechaSolicitud, Date fechaExamen, Date fechaObtencion, String institucion, String gaceta, String coautorExt) {
         this.numPatente = numPatente;
         this.titulo = titulo;
         this.tipoPatente = tipoPatente;
@@ -132,6 +135,7 @@ public class CPatente implements Serializable {
         this.fechaObtencion = fechaObtencion;
         this.institucion = institucion;
         this.gaceta = gaceta;
+        this.coautoresExt = coautorExt;
     }
 
     public String getNumPatente() {
@@ -288,6 +292,14 @@ public class CPatente implements Serializable {
 
     public void setCuGrupoPatenteList(List<CuGrupoPatente> cuGrupoPatenteList) {
         this.cuGrupoPatenteList = cuGrupoPatenteList;
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
     
 }

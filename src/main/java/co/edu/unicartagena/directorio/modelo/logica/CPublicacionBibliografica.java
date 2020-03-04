@@ -77,7 +77,7 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
     @Basic(optional = false)
     @NotNull
     @Column(name = "Anio")
-    private int anio;
+    private Integer anio;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 30)
@@ -134,6 +134,9 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
     @Size(max = 500)
     @Column(name = "Libro_Perteneciente")
     private String libroPerteneciente;
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPublicacionPE")
     private List<CuPublicacionEspecialidad> cuPublicacionEspecialidadList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPublicacionGP")
@@ -148,7 +151,7 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
         this.idPublicacion = idPublicacion;
     }
 
-    public CPublicacionBibliografica(Integer idPublicacion, String titulo, String publicacionTipo, int anio, String medioDivulgacion, String palabrasClave) {
+    public CPublicacionBibliografica(Integer idPublicacion, String titulo, String publicacionTipo, Integer anio, String medioDivulgacion, String palabrasClave) {
         this.idPublicacion = idPublicacion;
         this.titulo = titulo;
         this.publicacionTipo = publicacionTipo;
@@ -181,6 +184,7 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
         this.coautores = publicacion.coautores;
         this.facultad = publicacion.facultad;
         this.libroPerteneciente = publicacion.libroPerteneciente;
+        this.coautoresExt = publicacion.coautoresExt;
     }
 
     public String informeArticulos() {
@@ -188,15 +192,67 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
     }
 
     public String APAArticulo() {
-        return this.coautores + "(" + this.anio + "). " + this.titulo + "." + this.nombreDivulgador + ", " + this.volumen + "(" + this.serie + "), " + this.paginaInicial + " - " + this.paginalFinal + ".";
+        String apa = this.coautores + " (" + this.anio + "). " + this.titulo + ". " + this.nombreDivulgador;
+        if (this.volumen != null) {
+            apa += ", " + this.volumen;
+        }
+        if ((this.serie != null) && (!this.serie.equals(""))) {
+            apa += "(" + this.serie + ")";
+        }
+        apa += ", " + this.paginaInicial + "-" + this.paginalFinal;
+
+        return apa + ".";
+    }
+
+    public String APAArticulo2() {
+        String apa = this.coautores + " (" + this.anio + "). " + "<b><i>" + this.titulo + ".</i></b> " + this.nombreDivulgador;
+        if (this.volumen != null) {
+            apa += ", " + this.volumen;
+        }
+        if ((this.serie != null) && (!this.serie.equals(""))) {
+            apa += "(" + this.serie + ")";
+        }
+        apa += ", " + this.paginaInicial + "-" + this.paginalFinal;
+
+        return apa + ".";
     }
 
     public String APALibros() {
-        return this.coautores + "(" + this.anio + "). " + this.titulo + ", " + this.pais + ", " + this.nombreDivulgador + ".";
+        String apa = this.coautores + " (" + this.anio + "). " + this.titulo;
+        if (this.volumen != null) {
+            apa += " (Vol. " + this.volumen + ")";
+        }
+        apa += ". " + this.pais + ": " + this.nombreDivulgador;
+
+        return apa + ".";
+    }
+
+    public String APALibros2() {
+        String apa = this.coautores + " (" + this.anio + "). <b><i>" + this.titulo + "</i></b>";
+        if (this.volumen != null) {
+            apa += " (Vol. " + this.volumen + ")";
+        }
+        apa += ". " + this.pais + ": " + this.nombreDivulgador;
+
+        return apa + ".";
     }
 
     public String APACapitulosLibros() {
-        return this.coautores + "(" + this.anio + "). " + this.titulo + "." + this.libroPerteneciente + ". " + this.serie + "ed, pags " + this.paginaInicial + " - " + this.paginalFinal + ". " + this.pais + ".";
+        String apa = this.coautores + " (" + this.anio + "). " + this.titulo + ". " + this.libroPerteneciente + " (";
+        if (this.volumen != null) {
+            apa += "Vol. " + this.volumen + ", ";
+        }
+        apa += "págs. " + this.paginaInicial + "-" + this.paginalFinal + "). " + this.pais + ": " + this.edicion;
+        return apa + ".";
+    }
+
+    public String APACapitulosLibros2() {
+        String apa = this.coautores + " (" + this.anio + "). " + "<b>" + this.titulo + ".</b> <i>" + this.libroPerteneciente + "</i> (";
+        if (this.volumen != null) {
+            apa += "Vol. " + this.volumen + ", ";
+        }
+        apa += "págs. " + this.paginaInicial + "-" + this.paginalFinal + "). " + this.pais + ": " + this.edicion;
+        return apa + ".";
     }
 
     public String APA() {
@@ -215,7 +271,7 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
         switch (this.publicacionTipo) {
             case "Articulo":
                 informacion = "Revista: " + this.nombreDivulgador + ". <i>ISSN: </i>" + this.codigoDivulgador + ". ";
-                if (this.edicion != null) {
+                if (!this.edicion.equals("")) {
                     informacion += "Ed: " + this.edicion + ". ";
                 }
                 informacion += this.pais + ".";
@@ -330,11 +386,11 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
         this.idioma = idioma;
     }
 
-    public int getAnio() {
+    public Integer getAnio() {
         return anio;
     }
 
-    public void setAnio(int anio) {
+    public void setAnio(Integer anio) {
         this.anio = anio;
     }
 
@@ -464,6 +520,14 @@ public class CPublicacionBibliografica implements Serializable, Comparable<CPubl
 
     public void setLibroPerteneciente(String libroPerteneciente) {
         this.libroPerteneciente = libroPerteneciente;
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
 
     @XmlTransient

@@ -81,8 +81,8 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.impreso.getCoautoresExt() != null) && (!this.impreso.getCoautoresExt().equals(""))) {
+            Coautores += ", " + impreso.getCoautoresExt();
         }
         
         impreso.setCoautores(Coautores);
@@ -132,8 +132,8 @@ public class ControladoraContenido extends ControladorInicial implements Seriali
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.multimedia.getCoautoresExt() != null) && (!this.multimedia.getCoautoresExt().equals(""))) {
+            Coautores += ", " + multimedia.getCoautoresExt();
         }
         
         multimedia.setCoautores(Coautores);

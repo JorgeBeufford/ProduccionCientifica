@@ -10,8 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
-import javax.inject.Named;
-import javax.enterprise.context.SessionScoped;
+import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
@@ -20,7 +19,7 @@ import javax.faces.convert.FacesConverter;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
-@Named("cEventoCientificoController")
+@ManagedBean(name ="cEventoCientificoController")
 @ViewScoped
 public class CEventoCientificoController implements Serializable {
 
@@ -32,12 +31,6 @@ public class CEventoCientificoController implements Serializable {
     @PostConstruct
     public void init() {
         list = Arrays.asList(true, true, true, true, true, true, true, true, true, true);
-    }
-
-    protected void setEmbeddableKeys() {
-    }
-
-    protected void initializeEmbeddableKey() {
     }
 
     public void onToggle(ToggleEvent e) {
@@ -106,7 +99,6 @@ public class CEventoCientificoController implements Serializable {
                 return null;
             }
         }
-
     }
 
 }

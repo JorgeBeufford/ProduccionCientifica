@@ -108,7 +108,7 @@
                             <p:inputText id="lugar" value="#{controladoraContenido.multimedia.lugar}" title="#{bundle.CreateCContenidoTitle_lugar}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCContenidoLabel_link}" for="link" />
                             <p:inputText id="link" value="#{controladoraContenido.multimedia.link}" title="#{bundle.CreateCContenidoTitle_link}" class="inputForm"/>
-                            <p:outputLabel for="duracion" value="Duración(min)"/>
+                            <p:outputLabel for="duracion" value="Duración (min)"/>
                             <p:inputText id="duracion" value="#{controladoraContenido.multimedia.duracion}" style="width: 50px" class="inputForm" />
                             <p:outputLabel value="DOI" for="DOI"/>
                             <p:inputText id="DOI" value="#{controladoraContenido.multimedia.doiId}" class="inputForm" />
@@ -116,23 +116,28 @@
                         <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladoraContenido.multimedia.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" required="true" value="#{controladoraContenido.multimedia.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladoraContenido.multimedia.resumen}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" value="#{controladoraContenido.multimedia.resumen}" class="inputForm"/>
                             <p:outputLabel for="txtCoautores">
-                                Coautores<br/>
+                                Coautores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladoraContenido.coautores}" completeMethod="#{controladoraContenido.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coautores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{controladoraContenido.multimedia.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladoraContenido.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -154,14 +159,14 @@
                             <p:autoComplete id="txtEspecialidades" value="#{controladoraContenido.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
                             <p:selectManyMenu id="txtGrupoPertinente" value="#{controladoraContenido.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
                                 <f:selectItems value="#{controladoraContenido.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
                             </p:selectManyMenu>
                         </h:panelGrid>                    
                     </h:panelGroup>
-                    <br/>
+                    <hr/>
                     <br/>
                     <p:commandButton actionListener="#{controladoraContenido.crearMultimedia()}" value="Registrar Contenido Multimedia" update="CContenidoCreateForm,:CContenidoListForm:datalist,:growl" oncomplete="handleSubmit(args,'CContenidoCreateDialog');"/>
                     <p:commandButton value="Cancelar" onclick="CContenidoCreateDialog.hide()"/>
@@ -230,7 +235,7 @@
                     <br/>
                     <br/>
                     <p:commandButton id="btnGuardar" value="Actualizar Contenido Multimedia" actionListener="#{controladoraContenido.editar()}" update="CContenidoEditForm,:CContenidoListForm:datalist,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladoraContenido.setRenderEdit(false)}" update="CPublicacionBibliograficaCreateForm" onclick="location.reload();"/>
+                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladoraContenido.setRenderEdit(false)}" update=":CContenidoEditForm,:CContenidoCreateForm" onclick="location.reload();"/>
                 </h:form>
             </ui:define>
         </ui:composition>

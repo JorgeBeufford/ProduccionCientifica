@@ -40,9 +40,13 @@
                                 </p:selectOneMenu>
                                 <p:outputLabel for="grupLAC" value="Link GrupLAC"/>
                                 <p:inputText id="grupLAC" value="#{controladoraGestionGrupo.grupo.grupLAC}" title="GrupLAC" class="inputForm"/>
-                                <p:outputLabel for="presentacion" value="Presentación"/>
+                                <p:outputLabel for="presentacion">
+                                    Descripción y/o objetivo                                    
+                                </p:outputLabel>
                                 <p:textEditor id="presentacion" value="#{controladoraGestionGrupo.grupo.presentacion}" widgetVar="presentacionWidget" height="300"/>
-                                <p:outputLabel value="#{bundle.CreateCGrupoDeInvestigacionLabel_descripcion}" for="descripcion" />
+                                <p:outputLabel for="descripcion">
+                                    Misión y visión
+                                </p:outputLabel>
                                 <p:textEditor id="descripcion" value="#{controladoraGestionGrupo.grupo.descripcion}"  widgetVar="descripcionWidget" height="300"/>                                
                             </h:panelGrid>
                             <br/>
@@ -67,7 +71,7 @@
                                 </f:facet>
                                 <h:outputText value="#{item.codigoUsuario.displayName()}"/>
                             </p:column>
-                            <p:column headerText="Cargo">                                 
+                            <p:column headerText="Rol">                                 
                                 <h:outputText value="#{item.cargo}"/>                                        
                             </p:column>                                
                             <f:facet name="footer">                                        
@@ -94,7 +98,7 @@
                                                    itemValue="#{codigoUsuarioItem}"
                                                    itemLabel="#{codigoUsuarioItem.displayName()}"/>
                                 </p:selectOneMenu>
-                                <p:outputLabel value="Cargo" for="cargo" />
+                                <p:outputLabel value="Rol" for="cargo" />
                                 <p:selectOneMenu id="cargo" value="#{controladoraGestionGrupo.cargoSalvador}"  >
                                     <f:selectItem noSelectionOption="true" itemLabel="Seleccione Cargo"/>
                                     <f:selectItems value="#{controladoraGestionGrupo.cargos}" var="item"
@@ -149,7 +153,7 @@
                                 <p:outputLabel value="Estado Activo:"/>
                                 <p:selectBooleanCheckbox id="activo" value="#{controladoraGestionGrupo.lineaDeInvestigacion.activo}" required="true" requiredMessage="#{bundle.EditCLineaRequiredMessage_activo}"/>
                             </h:panelGrid>
-                            <p:commandButton icon="ui-icon-plus" actionListener="#{controladoraGestionGrupo.insertarLinea()}" value="Agregar línea" update=":LineasForm:dataLineas,:growl"/>
+                            <p:commandButton icon="ui-icon-plus" actionListener="#{controladoraGestionGrupo.insertarLinea()}" value="Agregar línea" update=":LineasForm,:growl"/>
                         </h:panelGroup>
                     </h:form>
                 </p:outputPanel>              

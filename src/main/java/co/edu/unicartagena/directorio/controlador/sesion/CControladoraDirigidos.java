@@ -145,7 +145,7 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         if (coautores == null) {
             coautores = new ArrayList<>();
         }
-        coautores.add(this.usuario);        
+        coautores.add(this.usuario);
 
         String Coautores = "";
         for (int i = 0; i < coautores.size(); i++) {
@@ -155,15 +155,15 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
             }
         }
 
-//        if (this.coautoresExternos != null) {
-//            Coautores += this.coautoresExternos;
-//        }
-        
+        if ((this.tutoria.getCoautoresExt() != null) && (!this.tutoria.getCoautoresExt().equals(""))) {
+            Coautores += ", " + tutoria.getCoautoresExt();
+        }
+
         tutoria.setCoautores(Coautores);
 
         this.ejbFacadeTutorias.create(new CTutoria(idTutoria = ejbFacadeTutorias.maximoValor() + 1, tutoria));
         this.tutoria.setIdTutoria(idTutoria);
-               
+
         for (CUsuario coautore : coautores) {
             this.ejbFacadeUsuarioTutoria.create(new CuUsuarioTutoria(ejbFacadeUsuarioTutoria.maximoValor() + 1, true, tutoria, coautore));
         }
@@ -171,7 +171,7 @@ public class CControladoraDirigidos extends ControladorInicial implements Serial
         for (CEspecialidad especiales : especialidades) {
             this.ejbFacadeTutoriaEspecialidad.create(new CuTutoriaEspecialidad(ejbFacadeTutoriaEspecialidad.maximoValor() + 1, especiales, tutoria));
         }
-        
+
         for (CGrupoDeInvestigacion grupo : grupos) {
             this.ejbFacadeGrupoTutoria.create(new CuTutoriaGrupo(this.ejbFacadeGrupoTutoria.maximoValor() + 1, grupo, tutoria));
         }

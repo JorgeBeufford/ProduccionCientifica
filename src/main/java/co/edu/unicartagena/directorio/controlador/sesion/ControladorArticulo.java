@@ -70,12 +70,6 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
         this.selected = selected;
     }
 
-    protected void setEmbeddableKeys() {
-    }
-
-    protected void initializeEmbeddableKey() {
-    }
-
     public List<CuUsuarioPublicacion> getItems() {
         if (items == null) {
             items = ejbFacadeUsuarioPublicacion.publicacionesUsuario(this.usuario.getCodigo());
@@ -106,8 +100,8 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
             }
         }
 
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.articulo.getCoautoresExt() != null) && (!this.articulo.getCoautoresExt().equals(""))) {
+            Coautores += ", " + articulo.getCoautoresExt();
         }
         articulo.setCoautores(Coautores);
 
@@ -155,11 +149,11 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 Coautores = Coautores.concat(", ");
             }
         }
-        
+
         if (this.coautoresExternos != null) {
             Coautores += this.coautoresExternos;
         }
-        
+
         libro.setCoautores(Coautores);
 
         this.ejbFacadePublicacion.create(new CPublicacionBibliografica(idLibro = ejbFacadePublicacion.maximoValor() + 1, libro));
@@ -206,11 +200,11 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
                 Coautores = Coautores.concat(", ");
             }
         }
-        
+
         if (this.coautoresExternos != null) {
             Coautores += this.coautoresExternos;
         }
-        
+
         capituloLibro.setCoautores(Coautores);
 
         this.ejbFacadePublicacion.create(new CPublicacionBibliografica(idCapituloDeLibro = ejbFacadePublicacion.maximoValor() + 1, capituloLibro));
@@ -240,10 +234,15 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
     }
 
     public void editar() throws ELException {
-        this.ejbFacadePublicacion.edit(this.selected.getIdPublicacionTU());
-        this.setRenderEdit(false);
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Producto actualizado", "Producto actualizado");
-        FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        try {
+            this.ejbFacadePublicacion.edit(this.selected.getIdPublicacionTU());
+            this.setRenderEdit(false);
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Producto actualizado", "Producto actualizado");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        } catch (Exception e) {
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Lo sentimos", "No es posible editar artículo");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        }
     }
 
     public void eliminar() throws ELException {
@@ -312,6 +311,38 @@ public class ControladorArticulo extends ControladorInicial implements Serializa
             }
         }
         return capitulosLibros;
+    }
+
+    @Override
+    public boolean isRenderCreate() {
+        return renderCreate;
+    }
+
+    @Override
+    public void setRenderCreate(boolean renderCreate) {
+        this.renderCreate = renderCreate;
+    }
+
+    @Override
+    public boolean isRenderEdit() {
+        try {
+            if ((this.renderEdit) && (this.selected == null)) {
+                this.setRenderEdit(false);
+            }
+        } catch (NullPointerException e) {
+            this.setRenderEdit(false);
+        }
+        return renderEdit;
+    }
+
+    @Override
+    public void setRenderEdit(boolean renderEdit) {
+        this.renderEdit = renderEdit;
+        if (this.renderEdit) {
+            setRenderCreate(false);
+        } else {
+            setRenderCreate(true);
+        }
     }
 
     public CPublicacionBibliografica getArticulo() {

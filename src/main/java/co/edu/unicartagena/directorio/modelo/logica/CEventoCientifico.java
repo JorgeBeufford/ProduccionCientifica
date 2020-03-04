@@ -46,6 +46,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CEventoCientifico.findByInstitucion", query = "SELECT c FROM CEventoCientifico c WHERE c.institucion = :institucion"),
     @NamedQuery(name = "CEventoCientifico.findByIdEC", query = "SELECT c FROM CEventoCientifico c WHERE c.idEC = :idEC")})
 public class CEventoCientifico implements Serializable, Comparable<CEventoCientifico> {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEventoECES")
     private List<CuEcEspecialidad> cuEcEspecialidadList;
@@ -149,6 +152,8 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
         this.palabrasClave = eventoCientifico.palabrasClave;
         this.descripcion = eventoCientifico.descripcion;
         this.facultad = eventoCientifico.facultad;
+        this.tipo = eventoCientifico.tipo;
+        this.coautoresExt = eventoCientifico.coautoresExt;
     }
     
     public CEventoCientifico(Integer idEC, String nombre, String ambito, String cuidad, Date fechaInicio, Date fechaFin, String lugar, String rol, String participacionInstitucion, String institucion, String palabrasClave) {
@@ -368,6 +373,14 @@ public class CEventoCientifico implements Serializable, Comparable<CEventoCienti
 
     public void setCuEcGiList(List<CuEcGi> cuEcGiList) {
         this.cuEcGiList = cuEcGiList;
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
 
 }

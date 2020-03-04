@@ -50,6 +50,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CContenido.findByDoiId", query = "SELECT c FROM CContenido c WHERE c.doiId = :doiId"),
     @NamedQuery(name = "CContenido.findByIdContenido", query = "SELECT c FROM CContenido c WHERE c.idContenido = :idContenido")})
 public class CContenido implements Serializable, Comparable<CContenido> {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idContenidoEC")
     private List<CuUsuarioContenido> cuUsuarioContenidoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idContenidoGC")
@@ -143,6 +146,7 @@ public class CContenido implements Serializable, Comparable<CContenido> {
         this.doiId = contenido.getDoiId();
         this.palabrasClave = contenido.getPalabrasClave();
         this.resumen = contenido.getResumen();
+        this.coautoresExt = contenido.coautoresExt;
     }
     
     public CContenido(Integer idContenido) {
@@ -369,6 +373,14 @@ public class CContenido implements Serializable, Comparable<CContenido> {
 
     public void setCuGrupoContenidoList(List<CuGrupoContenido> cuGrupoContenidoList) {
         this.cuGrupoContenidoList = cuGrupoContenidoList;
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
 
 }

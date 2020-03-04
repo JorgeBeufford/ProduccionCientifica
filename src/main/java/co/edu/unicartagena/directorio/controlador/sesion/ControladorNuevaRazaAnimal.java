@@ -74,8 +74,8 @@ public class ControladorNuevaRazaAnimal extends ControladorInicial implements Se
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.nuevaRazaAnimal.getCoautoresExt() != null) && (!this.nuevaRazaAnimal.getCoautoresExt().equals(""))) {
+            Coautores += ", " + nuevaRazaAnimal.getCoautoresExt();
         }
         
         nuevaRazaAnimal.setCoautores(Coautores);

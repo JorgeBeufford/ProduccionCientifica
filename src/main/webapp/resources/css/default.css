@@ -376,6 +376,7 @@ h4{
     height: 70%;
 }
 
-.growl{
-    z-index: 1003;
+.anuncioTabla{
+    color: #000000;
+    font-family: Lato, sans-serif;
 }

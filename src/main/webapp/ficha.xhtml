@@ -6,7 +6,7 @@
       xmlns:p="http://primefaces.org/ui"
       xmlns:f="http://xmlns.jcp.org/jsf/core">
     <h:body>
-        <ui:composition template="#{controladorInicial.templateInicial()}">
+        <ui:composition template="#{cControladoraPerfil.templateInicial()}">
             <ui:define name="pageTitle">#{cControladoraPerfil.investigador.displayName()} - Directorio Investigativo Institucional Universidad de Cartagena</ui:define>
             <ui:define name="content">
                 <h:form>
@@ -35,13 +35,13 @@
                                             <a href="mailto:#{cControladoraPerfil.investigador.correoInstitucional}" class="perfil">#{cControladoraPerfil.investigador.correoInstitucional}</a>
                                         </li>
                                         <li style="display: list-item; padding-bottom: 5px">
-                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.cvLAC != null}" value="#{cControladoraPerfil.investigador.cvLAC}" class="perfil" target="_blank">CvLAC</h:outputLink>
+                                            <h:outputLink rendered="#{cControladoraPerfil.renderizarLink(cControladoraPerfil.investigador.cvLAC)}" value="#{cControladoraPerfil.investigador.cvLAC}" class="perfil" target="_blank">CvLAC</h:outputLink>
                                         </li>
                                         <li style="display: list-item; padding-bottom: 5px">
-                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.codigoORCID != null}" value="#{cControladoraPerfil.investigador.codigoORCID}" class="perfil" target="_blank">ORCID</h:outputLink>
+                                            <h:outputLink rendered="#{cControladoraPerfil.renderizarLink(cControladoraPerfil.investigador.codigoORCID)}" value="#{cControladoraPerfil.investigador.codigoORCID}" class="perfil" target="_blank">ORCID</h:outputLink>
                                         </li>
                                         <li style="display: list-item; padding-bottom: 5px">
-                                            <h:outputLink rendered="#{cControladoraPerfil.investigador.authorIDSCOPUS != null}" value="#{cControladoraPerfil.investigador.authorIDSCOPUS}" class="perfil" target="_blank">ID SCOPUS</h:outputLink>
+                                            <h:outputLink rendered="#{cControladoraPerfil.renderizarLink(cControladoraPerfil.investigador.authorIDSCOPUS)}" value="#{cControladoraPerfil.investigador.authorIDSCOPUS}" class="perfil" target="_blank">ID SCOPUS</h:outputLink>
                                         </li>                                                                                
                                     </h:column>
                                     <h:column >                                        

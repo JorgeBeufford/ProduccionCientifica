@@ -79,8 +79,8 @@ public class ControladorPoblacionMejorada extends ControladorInicial implements 
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.poblacionMejorada.getCoautoresExt() != null) && (!this.poblacionMejorada.getCoautoresExt().equals(""))) {
+            Coautores += ", " + poblacionMejorada.getCoautoresExt();
         }
         
         poblacionMejorada.setCoautores(Coautores);

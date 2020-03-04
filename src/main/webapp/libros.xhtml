@@ -36,17 +36,58 @@
                                         <li type="1" style="margin-left: 20px; font-weight: bold"/>
                                     </h:column>
                                     <h:column>
-                                        <f:facet name="header">
-                                            <h:outputText value="Libros"/>
-                                        </f:facet>
-                                        <h:outputText value="#{item.coautores}"/>
-                                        <h:outputText value="(#{item.anio})."/>
-                                        <b><i><h:outputText value="#{item.titulo}"/></i></b>
-                                        <h:outputText rendered="#{item.pais!=null}" value=". #{item.pais}, "/>
-                                        <h:outputText value="#{item.nombreDivulgador}."/>
-                                        <br/>
-                                        <h:outputLabel value="Link: " rendered="#{item.link!=null}"/>
-                                        <p:link href="#{item.link}" value="#{item.link}" target="_blank"/>
+                                        <h:outputText value="#{item.APALibros2()}" escape="false"/>
+                                        <br/>                              
+                                        <h:form style="margin-top: 7px">
+                                            <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">
+                                                <i class="icono fas fa-key"></i>
+                                                Palabras clave
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarGrupos(#{item.idPublicacion})" class="linkInfo" target="_self">
+                                                <i class="icono fas fa-users"></i>
+                                                Grupo(s)
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarResum(#{item.idPublicacion})" class="linkInfo" rendered="#{item.resumen !=''}" target="_self">
+                                                <i class="icono far fa-file-alt"></i>
+                                                Resumen
+                                            </p:commandLink>
+                                            <p:commandLink oncomplete="mostrarAmagarAreas(#{item.idPublicacion})"  class="linkInfo" rendered="#{!empty item.cuPublicacionEspecialidadList}" target="_self">
+                                                <i class="icono fas fa-code-branch"></i>
+                                                Áreas
+                                            </p:commandLink>
+                                            <h:outputLink value="#{item.link}" rendered="#{item.link != ''}" class="linkInfo">
+                                                <i class="icono fas fa-link"></i>
+                                                Link                                        
+                                            </h:outputLink>                                        
+                                        </h:form>
+                                        <div id="palabrasClave-#{item.idPublicacion}" class="infoClave hidden">                                            
+                                            <ui:repeat value="#{cControladoraPerfil.palabrasClaveResultadoPublicacion(item)}" var="palabraClave">                                            
+                                                <h:link value="#{palabraClave}, "  outcome="#{cControladoraPerfil.buscarPorPalabraClavePublicaciones(palabraClave)}" class="busqueda"/>
+                                            </ui:repeat>                                            
+                                        </div>
+                                        <div id="grupos-#{item.idPublicacion}" class="infoClave hidden">
+                                            <ui:repeat value="#{cControladoraPerfil.gruposResultadoPublicacion(item)}" var="grupo">
+                                                <ul>
+                                                    <li type="disc">
+                                                        <a href="#{cControladoraPerfil.direccionarGrupos(grupo)}" class="busqueda">
+                                                            #{grupo.nombre} 
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </ui:repeat>
+                                        </div>
+                                        <div id="resumen-#{item.idPublicacion}" class="infoClave hidden">
+                                            #{item.resumen}
+                                        </div>
+                                        <div id="areas-#{item.idPublicacion}" class="infoClave hidden">
+                                            <ul>
+                                                <ui:repeat value="#{item.cuPublicacionEspecialidadList}" var="especialidad">
+                                                    <li type="disc">                                                
+                                                        #{especialidad.idEspecialidadPE.idArea.idGranArea.nombre} - #{especialidad.idEspecialidadPE.idArea.nombre} - #{especialidad.idEspecialidadPE.nombre}                                                
+                                                    </li>
+                                                </ui:repeat>
+                                            </ul>
+                                        </div>
                                     </h:column>
                                 </h:dataTable>
                             </ul>

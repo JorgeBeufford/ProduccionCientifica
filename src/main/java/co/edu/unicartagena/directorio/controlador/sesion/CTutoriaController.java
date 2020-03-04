@@ -14,6 +14,7 @@ import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
 import javax.ejb.EJBException;
+import javax.faces.bean.ManagedBean;
 import javax.inject.Named;
 import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
@@ -23,7 +24,7 @@ import javax.faces.convert.FacesConverter;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.Visibility;
 
-@Named("cTutoriaController")
+@ManagedBean(name ="cTutoriaController")
 @ViewScoped
 public class CTutoriaController implements Serializable {
 

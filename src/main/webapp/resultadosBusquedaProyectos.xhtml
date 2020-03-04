@@ -164,7 +164,7 @@
                                     </f:facet>
                                     <ui:repeat value="#{cControladoraBusquedaProyectos.investigadoresResultadoProyecto(proyecto)}" var="autores">                                
                                         <a href="#{cControladoraBusquedaProyectos.direccionarPerfil(autores)}" class="busqueda">
-                                            #{autores.displayName()}, 
+                                            #{autores.nombreCitaciones}, 
                                         </a>                                                         
                                     </ui:repeat>
                                 </h:column>

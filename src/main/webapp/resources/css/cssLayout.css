@@ -90,7 +90,18 @@ header a:link:hover, header a:visited:hover  {
 }
 
 .active{
+    border-top: 3px solid #ffcc00;
     background-color: #222;
+}
+
+.active a:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: #ffcc00;
 }
 
 .botonBusqueda{

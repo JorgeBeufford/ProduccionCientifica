@@ -39,12 +39,7 @@
                                         <f:facet name="header">
                                             <h:outputText value="Artículos de revistas: #{cControladoraPerfil.articulosOrdenados().size()}"/>
                                         </f:facet>
-                                        <h:outputText value="#{item.coautores}"/>
-                                        <h:outputText value="(#{item.anio})."/>
-                                        <b><i><h:outputText value="#{item.titulo}"/></i></b>
-                                        <h:outputText value=". #{item.nombreDivulgador}, #{item.volumen}"/>
-                                        <h:outputText rendered="#{item.serie != null}" value="(#{item.serie})"/>
-                                        <h:outputText value=", #{item.paginaInicial} - #{item.paginalFinal}."/>
+                                        <h:outputText value="#{item.APAArticulo2()}" escape="false"/>
                                         <br/>                              
                                         <h:form style="margin-top: 7px">
                                             <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">

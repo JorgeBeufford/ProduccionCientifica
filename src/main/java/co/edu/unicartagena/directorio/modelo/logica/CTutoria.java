@@ -42,6 +42,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CTutoria.findByNumpag", query = "SELECT c FROM CTutoria c WHERE c.numpag = :numpag"),
     @NamedQuery(name = "CTutoria.findByEstado", query = "SELECT c FROM CTutoria c WHERE c.estado = :estado")})
 public class CTutoria implements Serializable {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTutoriaTG")
     private List<CuTutoriaGrupo> cuTutoriaGrupoList;
     private static final long serialVersionUID = 1L;
@@ -141,6 +144,7 @@ public class CTutoria implements Serializable {
         this.palabrasClave = tutoria.palabrasClave;
         this.coautores = tutoria.coautores;
         this.resumen = tutoria.resumen;
+        this.coautoresExt = tutoria.coautoresExt;
     }
     
     public CTutoria(Integer idTutoria, String tipoProducto, String nombre, Date fechaInicio, Date fechaFinalizacion, String nombreEstudiante, String tipoOrientacion, String institucion, String programa, String estado, String palabrasClave) {
@@ -338,6 +342,14 @@ public class CTutoria implements Serializable {
 
     public void setCuTutoriaGrupoList(List<CuTutoriaGrupo> cuTutoriaGrupoList) {
         this.cuTutoriaGrupoList = cuTutoriaGrupoList;
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
     
 }

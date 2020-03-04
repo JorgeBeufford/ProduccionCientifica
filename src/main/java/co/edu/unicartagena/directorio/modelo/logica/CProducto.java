@@ -45,14 +45,12 @@ public class CProducto implements Serializable {
     @NotNull
     @Size(min = 1, max = 30)
     @Column(name = "Producto")
-    private String producto;
+    private String producto;     
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 200)
     @Column(name = "Titulo")
-    private String titulo;
-    @Basic(optional = false)
-    @NotNull
+    private String titulo;    
     @Size(min = 1, max = 100)
     @Column(name = "Tipo")
     private String tipo;
@@ -86,6 +84,17 @@ public class CProducto implements Serializable {
         this.idProducto = idProducto;
     }
 
+    public CProducto(Integer idProducto, CEventoCientifico idECP, CProducto producto) {
+        this.idProducto = idProducto;
+        this.producto = producto.producto;
+        this.titulo = producto.titulo;
+        this.tipo = producto.tipo;
+        this.fecha = producto.fecha;
+        this.libro = producto.libro;
+        this.idECP = idECP;
+        this.idioma = producto.idioma;
+    }
+    
     public CProducto(Integer idProducto, String producto, String titulo, String tipo, Date fecha) {
         this.idProducto = idProducto;
         this.producto = producto;

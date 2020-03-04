@@ -33,24 +33,28 @@ public class ControladorInicialInvestigador extends ControladorInicial implement
     private List<CuUsuarioGi> gruposUsuario = null;
     private List<String> cargos;
     private String nuevoCargo;
-    
+
     @PostConstruct
     @Override
     public void init() {
         FacesContext context = FacesContext.getCurrentInstance();
-        this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();        
-        if (this.usuario.getCSesion().getPrimeraSesion()) {
-            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario registrado", "Bienvenido " + this.usuario.getNombres()));
-            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario registrado", "Bienvenido " + this.usuario.getNombres()));
+        this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
+        try {
+            if (this.usuario.getCSesion().getPrimeraSesion()) {
+                context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario registrado", "Bienvenido " + this.usuario.getNombres()));
+                context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario registrado", "Bienvenido " + this.usuario.getNombres()));
+            }
+        } catch (NullPointerException e) {
+
         }
     }
 
-    public List<String> getCargos() {       
+    public List<String> getCargos() {
         this.cargos = new ArrayList<>();
         this.cargos.add("Integrante");
         this.cargos.add("Estudiante");
         this.cargos.add("Lider");
-        
+
         return this.cargos;
     }
 

@@ -6,6 +6,7 @@
 package co.edu.unicartagena.directorio.modelo.persistencia;
 
 import co.edu.unicartagena.directorio.modelo.logica.CuGrupoLinea;
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
@@ -44,6 +45,20 @@ public class CuGrupoLineaFacade extends AbstractFacade<CuGrupoLinea> {
         } else {
             return 0;
         }
+    }
+    
+    public List<CuGrupoLinea> lineasGrupo(String Codigo) {
+        List<CuGrupoLinea> resultados = null;
+        String consulta;
+        try {
+            consulta = "SELECT c FROM CuGrupoLinea c JOIN c.codigoGL u WHERE u.codigo = :codigo";
+            Query query = em.createQuery(consulta, CuGrupoLinea.class);
+            query.setParameter("codigo", Codigo);
+            resultados = query.getResultList();
+        } catch (Exception e) {
+            throw e;
+        }
+        return resultados;
     }
     
 }

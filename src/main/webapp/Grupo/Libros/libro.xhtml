@@ -45,7 +45,7 @@
                             <f:facet name="header">
                                 <h:outputText value="Libro"/>
                             </f:facet>
-                            <h:outputText value="#{item.idPublicacionGP.APALibros()}"/>
+                            <h:outputText value="#{item.idPublicacionGP.APALibros()}" class="anuncioTabla"/>
                         </p:column>
                         <f:facet name="footer">
                             <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorGrupoLibro.eliminar()}" update=":growl,ArticulosList" disabled="#{empty controladorGrupoLibro.selected}">

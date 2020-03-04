@@ -19,8 +19,8 @@
             </ui:define>
             <ui:define name="content">
                 <h:form id="CPublicacionBibliograficaListForm">
-                    <p:dataTable id="ArticulosList" value="#{controladorArticulo.capitulosLibros}" var="item"
-                                 selectionMode="single" selection="#{controladorArticulo.selected}"
+                    <p:dataTable id="ArticulosList" value="#{controladorCapituloLibro.capitulosLibros}" var="item"
+                                 selectionMode="single" selection="#{controladorCapituloLibro.selected}"
                                  paginator="true"
                                  rowKey="#{item.idUP}"
                                  rows="10"
@@ -29,18 +29,18 @@
                         <p:ajax event="rowSelect"   update="editButton deleteButton"/>
                         <p:ajax event="rowUnselect" update="editButton deleteButton"/>
                         <f:facet name="header">
-                            Capítulos de libro: #{controladorArticulo.capitulosLibros.size()}
+                            Capítulos de libro: #{controladorCapituloLibro.capitulosLibros.size()}
                         </f:facet>
                         <p:column>
                             <f:facet name="header">
                                 <h:outputText value="Capítulo de libro"/>
                             </f:facet>
-                            <h:outputText value="#{item.idPublicacionTU.APACapitulosLibros()}"/>
+                            <h:outputText value="#{item.idPublicacionTU.APACapitulosLibros()}" class="anuncioTabla"/>
                         </p:column>
                         <f:facet name="footer">
-                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":CPublicacionBibliograficaEditForm" disabled="#{empty controladorArticulo.selected}" actionListener="#{controladorArticulo.setRenderEdit(true)}" oncomplete="location.reload();"/>
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{controladorArticulo.eliminar()}" update=":growl,ArticulosList" disabled="#{empty controladorArticulo.selected}">
-                                <p:confirm header="Eliminar Capítulo de libro" message="¿Desea Eliminar '#{controladorArticulo.selected.idPublicacionTU.titulo}'?" icon="ui-icon-trash" />
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":CPublicacionBibliograficaEditForm" disabled="#{empty controladorCapituloLibro.selected}" actionListener="#{controladorCapituloLibro.setRenderEdit(true)}" oncomplete="location.reload();"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{controladorCapituloLibro.eliminar()}" update=":growl,ArticulosList" disabled="#{empty controladorCapituloLibro.selected}">
+                                <p:confirm header="Eliminar Capítulo de libro" message="¿Desea Eliminar '#{controladorCapituloLibro.selected.idPublicacionTU.titulo}'?" icon="ui-icon-trash" />
                             </p:commandButton>
                         </f:facet>
                     </p:dataTable>
@@ -51,7 +51,7 @@
                         </center>
                     </p:confirmDialog>
                 </h:form> 
-                <h:form id="CPublicacionBibliograficaCreateForm" rendered="#{controladorArticulo.renderCreate}">                    
+                <h:form id="CPublicacionBibliograficaCreateForm" rendered="#{controladorCapituloLibro.renderCreate}">                    
                     <h:panelGroup>
                         <br/>
                         <h2 style="text-align: center">Nuevo capítulo de libro</h2>
@@ -68,91 +68,98 @@
                         <br/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel for="txtTitulo" >Título del capítulo</p:outputLabel>
-                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" required="true" class="inputForm" value="#{controladorArticulo.capituloLibro.titulo}"/>
+                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" required="true" class="inputForm" value="#{controladorCapituloLibro.capituloLibro.titulo}"/>
                             <p:outputLabel for="txtPagIni">Página inicial</p:outputLabel> 
-                            <p:inputText id="txtPagIni" class="inputForm" style="width: 50px" value="#{controladorArticulo.capituloLibro.paginaInicial}"/>
+                            <p:inputText id="txtPagIni" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.capituloLibro.paginaInicial}" required="true" requiredMessage="Introdusca página inicial"/>
                             <p:outputLabel for="txtPagFin">Página final</p:outputLabel>
-                            <p:inputText id="txtPagFin" class="inputForm" style="width: 50px" value="#{controladorArticulo.capituloLibro.paginalFinal}"/>
+                            <p:inputText id="txtPagFin" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.capituloLibro.paginalFinal}" required="true" requiredMessage="Introdusca página final"/>
                             <p:outputLabel for="txtAño" >Año de publicación</p:outputLabel>
-                            <p:inputText id="txtAño" required="true" class="inputForm" style="width: 50px" value="#{controladorArticulo.capituloLibro.anio}"/>
-                            <p:outputLabel for="txtLibroPertinente" value="Libro"/>
-                            <p:inputText id="txtLibroPertinente" value="#{controladorArticulo.capituloLibro.libroPerteneciente}" class="inputForm" required="true" requiredMessage="Intrusca libro pertinente"/>
-                            <p:outputLabel for="txtISBN" value="ISBN del libro"/>
-                            <p:inputText id="txtISBN" value="#{controladorArticulo.capituloLibro.codigoDivulgador}" class="inputForm" required="true" requiredMessage="Intrusca ISBN del libro pertinente"/>
-                            <p:outputLabel for="txtSerie" value="Serie"/>
-                            <p:inputText id="txtSerie" value="#{controladorArticulo.capituloLibro.serie}" class="inputForm"/>
-                            <p:outputLabel for="txtEdicion" value="Edición"/>
-                            <p:inputText id="txtEdicion" value="#{controladorArticulo.capituloLibro.edicion}" class="inputForm"/>
+                            <p:inputText id="txtAño" required="true" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.capituloLibro.anio}"/>
+                            <p:outputLabel for="txtLibroPertinente" value="Líbro"/>
+                            <p:inputText id="txtLibroPertinente" value="#{controladorCapituloLibro.capituloLibro.libroPerteneciente}" class="inputForm" required="true" requiredMessage="Intrusca líbro pertinente"/>
+                            <p:outputLabel for="txtISBN" value="ISBN del líbro"/>
+                            <p:inputText id="txtISBN" value="#{controladorCapituloLibro.capituloLibro.codigoDivulgador}" class="inputForm" required="true" requiredMessage="Intrusca ISBN del líbro pertinente"/>
+                            <p:outputLabel for="txtSerie" value="Número páginas"/>
+                            <p:inputText id="txtSerie" value="#{controladorCapituloLibro.capituloLibro.serie}" style="width: 50px" class="inputForm"/>
+                            <p:outputLabel for="txtPais">País de publicación</p:outputLabel>
+                            <p:inputText id="txtPais" class="inputForm" value="#{controladorCapituloLibro.capituloLibro.pais}" required="true" requiredMessage="Introdusca país de publicación"/>
+                            <p:outputLabel for="txtEdicion" value="Editorial"/>
+                            <p:inputText id="txtEdicion" value="#{controladorCapituloLibro.capituloLibro.edicion}" class="inputForm" required="true" requiredMessage="Introdusca editorial"/>
+                            <p:outputLabel for="txtVolumen" >Volumen</p:outputLabel>
+                            <p:inputText id="txtVolumen" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.capituloLibro.volumen}"/>
                             <p:outputLabel for="txtIdioma">Idioma</p:outputLabel>
-                            <p:selectOneMenu id="txtIdioma" class="inputForm" value="#{controladorArticulo.capituloLibro.idioma}">
+                            <p:selectOneMenu id="txtIdioma" class="inputForm" value="#{controladorCapituloLibro.capituloLibro.idioma}">
                                 <f:selectItems value="#{cIdiomaController.itemsAvailableSelectOne}" var="idioma" 
                                                itemLabel="#{idioma.lengua}"
                                                itemValue="#{idioma.lengua}"/>
-                            </p:selectOneMenu> 
-                            <p:outputLabel for="txtPais">Lugar de publicación</p:outputLabel>
-                            <p:inputText id="txtPais" class="inputForm" value="#{controladorArticulo.capituloLibro.pais}"/>
+                            </p:selectOneMenu>                             
                             <p:outputLabel for="txtMedioDivulgacion">Medio de divulgación</p:outputLabel>
-                            <p:selectOneMenu id="txtMedioDivulgacion" class="inputForm" value="#{controladorArticulo.capituloLibro.medioDivulgacion}">
+                            <p:selectOneMenu id="txtMedioDivulgacion" class="inputForm" value="#{controladorCapituloLibro.capituloLibro.medioDivulgacion}">
                                 <f:selectItem itemValue="Papel" itemLabel="Papel"/>
                                 <f:selectItem itemValue="Electrónico" itemLabel="Electrónico"/>
                             </p:selectOneMenu> 
-                            <p:outputLabel for="txtURL">Sitio web URL:</p:outputLabel>
-                            <p:inputText id="txtURL" class="inputForm" value="#{controladorArticulo.capituloLibro.link}"/>
+                            <p:outputLabel for="txtURL">Sitio web URL</p:outputLabel>
+                            <p:inputText id="txtURL" class="inputForm" value="#{controladorCapituloLibro.capituloLibro.link}"/>
                         </h:panelGrid>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves<br/>
                                 Ingrese cada palabra clave seguida de comas(,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorArticulo.capituloLibro.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" required="true" value="#{controladorCapituloLibro.capituloLibro.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorArticulo.capituloLibro.resumen}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" value="#{controladorCapituloLibro.capituloLibro.resumen}" class="inputForm"/>
                             <p:outputLabel for="txtCoautores">
-                                Coautores<br/>
+                                Coautores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
-                            <p:autoComplete id="txtCoautores" value="#{controladorArticulo.coautores}" completeMethod="#{controladorArticulo.completeCoautor}" multiple="true"
+                            <p:autoComplete id="txtCoautores" value="#{controladorCapituloLibro.coautores}" completeMethod="#{controladorCapituloLibro.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coautores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{controladorCapituloLibro.capituloLibro.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
-                                <p:selectOneMenu id="txtGranArea" value="#{controladorArticulo.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
+                                <p:selectOneMenu id="txtGranArea" value="#{controladorCapituloLibro.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
                                     <f:selectItem itemLabel="Seleccione gran área de conocimiento" noSelectionOption="true"/>                                    
                                     <f:selectItems value="#{cGranAreaController.itemsAvailableSelectOne}" var="GranArea" itemLabel="#{GranArea.nombre}" itemValue="#{GranArea}"/>
                                     <p:ajax update="txtArea txtEspecialidad"/>
                                 </p:selectOneMenu>
-                                <p:selectOneMenu id="txtArea" value="#{controladorArticulo.area}" class="inputForm" autoWidth="false">
+                                <p:selectOneMenu id="txtArea" value="#{controladorCapituloLibro.area}" class="inputForm" autoWidth="false">
                                     <f:selectItem itemLabel="Seleccione área de conocimiento" noSelectionOption="true"/>
-                                    <f:selectItems value="#{controladorArticulo.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
+                                    <f:selectItems value="#{controladorCapituloLibro.granArea.CAreaList}" var="Area" itemLabel="#{Area.nombre}" itemValue="#{Area}"/>
                                     <p:ajax update="txtEspecialidad"/>
                                 </p:selectOneMenu>
-                                <p:selectOneMenu id="txtEspecialidad" value="#{controladorArticulo.especilidad}" class="inputForm" autoWidth="false">
+                                <p:selectOneMenu id="txtEspecialidad" value="#{controladorCapituloLibro.especilidad}" class="inputForm" autoWidth="false">
                                     <f:selectItem itemLabel="Seleccione especialidad" noSelectionOption="true"/>
-                                    <f:selectItems value="#{controladorArticulo.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
-                                    <p:ajax listener="#{controladorArticulo.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
+                                    <f:selectItems value="#{controladorCapituloLibro.area.CEspecialidadList}" var="Especialidad" itemLabel="#{Especialidad.nombre}" itemValue="#{Especialidad}"/>
+                                    <p:ajax listener="#{controladorCapituloLibro.aniadirEspecialidad()}" update="txtGranArea txtArea txtEspecialidad txtEspecialidades"/>
                                 </p:selectOneMenu>
                             </h:panelGrid>
-                            <p:autoComplete id="txtEspecialidades" value="#{controladorArticulo.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
+                            <p:autoComplete id="txtEspecialidades" value="#{controladorCapituloLibro.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
-                            <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorArticulo.grupos}" style="max-width: 400px; width: 400px" 
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
+                            <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorCapituloLibro.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
-                                <f:selectItems value="#{controladorArticulo.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
+                                <f:selectItems value="#{controladorCapituloLibro.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
                             </p:selectManyMenu>
                         </h:panelGrid>
                     </h:panelGroup>
                     <hr/>
                     <br/>
-                    <p:commandButton id="btnGuardar" value="Registrar capítulo de libro" actionListener="#{controladorArticulo.crearCapituloLibro()}" update="CPublicacionBibliograficaCreateForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl" />
+                    <p:commandButton id="btnGuardar" value="Registrar capítulo de libro" actionListener="#{controladorCapituloLibro.crearCapituloLibro()}" update="CPublicacionBibliograficaCreateForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl" />
                     <p:commandButton id="btnCancelar" value="Cancelar" type="reset"/>
                 </h:form>
 
-                <h:form id="CPublicacionBibliograficaEditForm" rendered="#{controladorArticulo.renderEdit}">                    
+                <h:form id="CPublicacionBibliograficaEditForm" rendered="#{controladorCapituloLibro.renderEdit}">                    
                     <h:panelGroup>
                         <br/>
                         <h2 style="text-align: center">Edición de capítulo de libro</h2>
@@ -169,34 +176,38 @@
                         <br/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel for="txtTitulo" >Título del capítulo</p:outputLabel>
-                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" required="true" class="inputForm" value="#{controladorArticulo.selected.idPublicacionTU.titulo}"/>
+                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" required="true" class="inputForm" value="#{controladorCapituloLibro.selected.idPublicacionTU.titulo}"/>
                             <p:outputLabel for="txtPagIni">Página inicial</p:outputLabel> 
-                            <p:inputText id="txtPagIni" class="inputForm" style="width: 50px" value="#{controladorArticulo.selected.idPublicacionTU.paginaInicial}"/>
+                            <p:inputText id="txtPagIni" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.selected.idPublicacionTU.paginaInicial}"/>
                             <p:outputLabel for="txtPagFin">Página final</p:outputLabel>
-                            <p:inputText id="txtPagFin" class="inputForm" style="width: 50px" value="#{controladorArticulo.selected.idPublicacionTU.paginalFinal}"/>
+                            <p:inputText id="txtPagFin" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.selected.idPublicacionTU.paginalFinal}"/>
                             <p:outputLabel for="txtAño" >Año de publicación</p:outputLabel>
-                            <p:inputText id="txtAño" required="true" class="inputForm" style="width: 50px" value="#{controladorArticulo.selected.idPublicacionTU.anio}"/>
-                            <p:outputLabel for="txtLibroPertinente" value="Libro"/>
-                            <p:inputText id="txtLibroPertinente" value="#{controladorArticulo.selected.idPublicacionTU.libroPerteneciente}" required="true" requiredMessage="Intrusca libro pertinente"/>
-                            <p:outputLabel for="txtSerie" value="Serie"/>
-                            <p:inputText id="txtSerie" value="#{controladorArticulo.selected.idPublicacionTU.serie}"/>
-                            <p:outputLabel for="txtEdicion" value="Edición"/>
-                            <p:inputText id="txtEdicion" value="#{controladorArticulo.selected.idPublicacionTU.edicion}"/>
+                            <p:inputText id="txtAño" required="true" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.selected.idPublicacionTU.anio}"/>
+                            <p:outputLabel for="txtLibroPertinente" value="Líbro"/>
+                            <p:inputText id="txtLibroPertinente" value="#{controladorCapituloLibro.selected.idPublicacionTU.libroPerteneciente}" required="true" requiredMessage="Intrusca libro pertinente"/>
+                            <p:outputLabel for="txtISBN" value="ISBN del líbro"/>
+                            <p:inputText id="txtISBN" value="#{controladorCapituloLibro.selected.idPublicacionTU.codigoDivulgador}" class="inputForm" required="true" requiredMessage="Intrusca ISBN del líbro pertinente"/>
+                            <p:outputLabel for="txtSerie" value="Número de páginas"/>
+                            <p:inputText id="txtSerie" value="#{controladorCapituloLibro.selected.idPublicacionTU.serie}" style="width: 50px" class="inputForm"/>
+                            <p:outputLabel for="txtEdicion" value="Editorial"/>
+                            <p:inputText id="txtEdicion" value="#{controladorCapituloLibro.selected.idPublicacionTU.edicion}"/>
+                            <p:outputLabel for="txtVolumen" >Volumen</p:outputLabel>
+                            <p:inputText id="txtVolumen" class="inputForm" style="width: 50px" value="#{controladorCapituloLibro.selected.idPublicacionTU.volumen}"/>
                             <p:outputLabel for="txtIdioma">Idioma</p:outputLabel>
-                            <p:selectOneMenu id="txtIdioma" class="inputForm" value="#{controladorArticulo.selected.idPublicacionTU.idioma}">
+                            <p:selectOneMenu id="txtIdioma" class="inputForm" value="#{controladorCapituloLibro.selected.idPublicacionTU.idioma}">
                                 <f:selectItems value="#{cIdiomaController.itemsAvailableSelectOne}" var="idioma" 
                                                itemLabel="#{idioma.lengua}"
                                                itemValue="#{idioma.lengua}"/>
                             </p:selectOneMenu> 
                             <p:outputLabel for="txtPais">Lugar de publicación</p:outputLabel>
-                            <p:inputText id="txtPais" class="inputForm" value="#{controladorArticulo.selected.idPublicacionTU.pais}"/>
+                            <p:inputText id="txtPais" class="inputForm" value="#{controladorCapituloLibro.selected.idPublicacionTU.pais}"/>
                             <p:outputLabel for="txtMedioDivulgacion">Medio de divulgación</p:outputLabel>
-                            <p:selectOneMenu id="txtMedioDivulgacion" class="inputForm" value="#{controladorArticulo.selected.idPublicacionTU.medioDivulgacion}">
+                            <p:selectOneMenu id="txtMedioDivulgacion" class="inputForm" value="#{controladorCapituloLibro.selected.idPublicacionTU.medioDivulgacion}">
                                 <f:selectItem itemValue="Papel" itemLabel="Papel"/>
                                 <f:selectItem itemValue="Electrónico" itemLabel="Electrónico"/>
                             </p:selectOneMenu> 
                             <p:outputLabel for="txtURL">Sitio web URL:</p:outputLabel>
-                            <p:inputText id="txtURL" class="inputForm" value="#{controladorArticulo.selected.idPublicacionTU.link}"/>
+                            <p:inputText id="txtURL" class="inputForm" value="#{controladorCapituloLibro.selected.idPublicacionTU.link}"/>
                         </h:panelGrid>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
@@ -204,13 +215,13 @@
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorArticulo.selected.idPublicacionTU.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="6" cols="33" required="true" value="#{controladorCapituloLibro.selected.idPublicacionTU.palabrasClave}" class="inputFormtext"/>
                             <p:outputLabel for="txtResumen">Resumen</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorArticulo.selected.idPublicacionTU.resumen}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorCapituloLibro.selected.idPublicacionTU.resumen}" class="inputFormtext"/>
                         </h:panelGrid>
                     </h:panelGroup>
-                    <p:commandButton id="btnGuardar" value="Actualizar Libro" actionListener="#{controladorArticulo.editar()}" update="CPublicacionBibliograficaEditForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladorArticulo.setRenderEdit(false)}" update=":CPublicacionBibliograficaCreateForm" onclick="location.reload();"/>
+                    <p:commandButton id="btnGuardar" value="Actualizar Libro" actionListener="#{controladorCapituloLibro.editar()}" update="CPublicacionBibliograficaEditForm,:CPublicacionBibliograficaListForm:ArticulosList,:growl" oncomplete="location.reload();"/>
+                    <p:commandButton id="btnCancelar" value="Cancelar" actionListener="#{controladorCapituloLibro.setRenderEdit(false)}" update=":CPublicacionBibliograficaEditForm,:CPublicacionBibliograficaCreateForm" onclick="location.reload();"/>
                 </h:form>
             </ui:define>
         </ui:composition>

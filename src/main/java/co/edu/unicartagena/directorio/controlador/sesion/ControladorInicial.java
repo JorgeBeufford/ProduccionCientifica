@@ -74,8 +74,8 @@ public class ControladorInicial implements Serializable {
     protected List<CGrupoDeInvestigacion> grupos;
     protected String textoBusqueda;
     protected String buscarPor;
-    private boolean renderCreate = true;
-    private boolean renderEdit = false;
+    protected boolean renderCreate = true;
+    protected boolean renderEdit = false;
     protected String contexto;
 
     @PostConstruct

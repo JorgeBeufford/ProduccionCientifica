@@ -4,7 +4,8 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
     <h:body>
         <ui:composition template="./../../templates/plantillaGestionInformacion.xhtml">
             <ui:define name="pageTitle">Proyectos - Directorio Investigativo Institucional de la Universidad de Cartagena</ui:define>
@@ -19,7 +20,7 @@
             </ui:define>
             <ui:define name="content">
                 <h:form id="tabla">
-                    <p:dataTable id="datalist" value="#{cControladoraProyecto.items}" var="proyecto" style="font-size: 14px"
+                    <p:dataTable id="datalist" value="#{cControladoraProyecto.items}" var="proyecto"
                                  selectionMode="single" selection="#{cControladoraProyecto.selected}"
                                  paginator="true"
                                  rowKey="#{proyecto.idUP}"
@@ -72,8 +73,8 @@
                         </center>
                     </p:confirmDialog>
                 </h:form>
-                <h:form id="CProyectoCreateForm" rendered="#{cControladoraProyecto.renderCreate}">
-                    <h:panelGroup>
+                <h:form id="CProyectoCreateForm" rendered="#{cControladoraProyecto.renderCreate}" >                    
+                    <h:panelGroup>                        
                         <br/>
                         <h2 style="text-align: center">Nuevo proyecto</h2>
                         <hr/>
@@ -94,13 +95,20 @@
                                 <f:selectItem itemValue="Investigación, desarrollo e innovación" itemLabel="Investigación, desarrollo e innovación"/>
                                 <f:selectItem itemValue="Extensión y responsabilidad social en CTel" itemLabel="Extensión y responsabilidad social en CTel"/>
                                 <f:selectItem itemValue="Investigación-Creación" itemLabel="Investigación-Creación"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel for="txtTitulo">Titulo del proyecto:</p:outputLabel>
-                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" value="#{cControladoraProyecto.proyecto.titulo}" required="true" class="inputForm"/>
+                            <p:inputTextarea rows="4" id="txtTitulo" value="#{cControladoraProyecto.proyecto.titulo}" required="true" class="inputForm">
+                                <p:ajax  process="@this"/>
+                            </p:inputTextarea>
                             <p:outputLabel for="txtFechaIni">Fecha de inicialización:</p:outputLabel>
-                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.proyecto.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0" showOn="button"/>
+                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.proyecto.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0" showOn="button" required="true" requiredMessage="Fecha de inicio requerida">
+                                <p:ajax event="dateSelect" process="@this"/>
+                            </p:calendar>
                             <p:outputLabel for="txtFechaFin">Fecha de finalización:</p:outputLabel>
-                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.proyecto.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0" showOn="button"/>
+                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.proyecto.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0" showOn="button">
+                                <p:ajax event="dateSelect" process="@this" />
+                            </p:calendar>
                             <p:outputLabel for="txtPart" >Participación en el proyecto:</p:outputLabel>
                             <p:selectOneMenu id="txtPart" value="#{cControladoraProyecto.proyecto.participacion}" required="true" requiredMessage="Campo Requerido">
                                 <f:selectItem itemValue="Investigador principal" itemLabel="Investigador principal"/>
@@ -110,16 +118,21 @@
                                 <f:selectItem itemValue="Estudiante de maestría" itemLabel="Estudiante de maestría"/>
                                 <f:selectItem itemValue="Estudiante de doctorado" itemLabel="Estudiante de doctorado"/>
                                 <f:selectItem itemValue="Profesional" itemLabel="Profesional"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="¿El proyecto es financiado?" for="financiado" />
-                            <p:selectBooleanCheckbox id="financiado" value="#{cControladoraProyecto.proyecto.financiado}" required="true" requiredMessage="Campo Requerido" />
-                            <p:outputLabel id="fuenteFinanciacionLabel" value="Fuente de financiación:" for="fuenteFinanciacion" />
-                            <p:selectOneRadio id="fuenteFinanciacion" value="#{cControladoraProyecto.proyecto.fuenteFinanciacion}" required="true" requiredMessage="Campo Requerido">
-                                <f:selectItem itemValue="1" itemLabel="Interna"/>
-                                <f:selectItem itemValue="2" itemLabel="Externa"/>
-                                <f:selectItem itemValue="0" itemLabel="Propia (Autofinanciado)"/>
-                            </p:selectOneRadio>
+                            <p:selectBooleanButton  id="financiado" value="#{cControladoraProyecto.proyecto.financiado}" required="true" requiredMessage="Campo Requerido" onLabel="Si" offLabel="No">
+                                <p:ajax update="CProyectoCreateForm"/>
+                            </p:selectBooleanButton>
+                            <p:outputLabel  rendered="#{cControladoraProyecto.proyecto.financiado}" id="fuenteFinanciacionLabel" value="Fuente de financiación:" for="fuenteFinanciacion" />
+                            <p:selectOneMenu rendered="#{cControladoraProyecto.proyecto.financiado}" id="fuenteFinanciacion" value="#{cControladoraProyecto.proyecto.fuenteFinanciacion}">
+                                <f:selectItem itemValue="Interna" itemLabel="Interna"/>
+                                <f:selectItem itemValue="Externa" itemLabel="Externa"/>
+                                <f:selectItem itemValue="Propia (Autofinanciado)" itemLabel="Propia (Autofinanciado)"/>
+                                <p:ajax process="@this"/>
+                            </p:selectOneMenu>
                         </h:panelGrid>
+                        <br/>
                         <h2 style="text-align: center">Institución principal del proyecto</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
@@ -128,32 +141,49 @@
                                 <f:selectItem itemValue="Financiadora" itemLabel="Financiadora"/>
                                 <f:selectItem itemValue="Ejecutora" itemLabel="Ejecutora"/>
                                 <f:selectItem itemValue="Coejecutora" itemLabel="Coejecutora"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="Nombre de la institución:" for="institucion" />
-                            <p:inputText id="institucion" value="#{cControladoraProyecto.proyecto.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm" />
+                            <p:inputText id="institucion" value="#{cControladoraProyecto.proyecto.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputText>
                             <p:outputLabel value="Número de contrato:" for="numeroCC" />
-                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.proyecto.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm"/>
+                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.proyecto.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputText>
                             <p:outputLabel value="Otras instituciones participantes:" for="otraInstitucion" />
-                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.proyecto.otraInstitucion}" rows="6" cols="33" class="inputForm"/>
+                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.proyecto.otraInstitucion}" rows="6" cols="33" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                         </h:panelGrid>
+                        <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">                            
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">                            
                             <p:outputLabel for="palabrasClave">
                                 Palabras clave:                                
                             </p:outputLabel>
-                            <p:inputTextarea rows="3" cols="50" id="palabrasClave" value="#{cControladoraProyecto.proyecto.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>
+                            <p:inputTextarea rows="3" cols="50" id="palabrasClave" value="#{cControladoraProyecto.proyecto.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                             <p:outputLabel value="#{bundle.CreateCProyectoLabel_resumen}" for="resumen" />
-                            <p:inputTextarea rows="10" cols="50" id="resumen" value="#{cControladoraProyecto.proyecto.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
+                            <p:inputTextarea rows="10" cols="50" id="resumen" value="#{cControladoraProyecto.proyecto.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                             <p:outputLabel for="txtCoautores">
-                                Coautores<br/>
+                                Coautores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{cControladoraProyecto.coautores}" completeMethod="#{cControladoraDirigidos.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coautores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{cControladoraProyecto.proyecto.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{cControladoraProyecto.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -175,7 +205,7 @@
                             <p:autoComplete id="txtEspecialidades" value="#{cControladoraProyecto.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
                             <p:selectManyMenu id="txtGrupoPertinente" value="#{cControladoraProyecto.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
                                 <f:selectItems value="#{cControladoraProyecto.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
@@ -189,6 +219,7 @@
                 </h:form>
                 <h:form id="CProyectoEditForm" rendered="#{cControladoraProyecto.renderEdit}">
                     <h:panelGroup>
+                        <br/>
                         <h2 style="text-align: center">Edición de proyecto</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
@@ -198,13 +229,20 @@
                                 <f:selectItem itemValue="Investigación, desarrollo e innovación" itemLabel="Investigación, desarrollo e innovación"/>
                                 <f:selectItem itemValue="Extensión y responsabilidad social en CTel" itemLabel="Extensión y responsabilidad social en CTel"/>
                                 <f:selectItem itemValue="Investigación-Creación" itemLabel="Investigación-Creación"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel for="txtTitulo">Titulo del proyecto:</p:outputLabel>
-                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" value="#{cControladoraProyecto.selected.idProyectoUPr.titulo}" required="true" class="inputForm"/>
+                            <p:inputTextarea rows="4" cols="30" id="txtTitulo" value="#{cControladoraProyecto.selected.idProyectoUPr.titulo}" required="true" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                             <p:outputLabel for="txtFechaIni">Fecha de inicialización:</p:outputLabel>
-                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
+                            <p:calendar id="txtFechaIni" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaInicio}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0" required="true" requiredMessage="Fecha de inicio requerida">
+                                <p:ajax event="dateSelect" process="@this"/>
+                            </p:calendar>
                             <p:outputLabel for="txtFechaFin">Fecha de finalización:</p:outputLabel>
-                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0"/>
+                            <p:calendar id="txtFechaFin" value="#{cControladoraProyecto.selected.idProyectoUPr.fechaFinal}" navigator="true" pattern="MM/dd/yyyy" class="inputForm" yearRange="1900:c+0">
+                                <p:ajax event="dateSelect" process="@this"/>
+                            </p:calendar>
                             <p:outputLabel for="txtPart" >Participación en el proyecto:</p:outputLabel>
                             <p:selectOneMenu id="txtPart" value="#{cControladoraProyecto.selected.idProyectoUPr.participacion}" required="true" requiredMessage="Campo Requerido">
                                 <f:selectItem itemValue="Investigador principal" itemLabel="Investigador principal"/>
@@ -214,16 +252,21 @@
                                 <f:selectItem itemValue="Estudiante de maestría" itemLabel="Estudiante de maestría"/>
                                 <f:selectItem itemValue="Estudiante de doctorado" itemLabel="Estudiante de doctorado"/>
                                 <f:selectItem itemValue="Profesional" itemLabel="Profesional"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="¿El proyecto es financiado?" for="financiado" />
-                            <p:selectBooleanCheckbox id="financiado" value="#{cControladoraProyecto.selected.idProyectoUPr.financiado}" required="true" requiredMessage="Campo Requerido" />
-                            <p:outputLabel id="fuenteFinanciacionLabel" value="Fuente de financiación:" for="fuenteFinanciacion" />
-                            <p:selectOneRadio id="fuenteFinanciacion" value="#{cControladoraProyecto.selected.idProyectoUPr.fuenteFinanciacion}" required="true" requiredMessage="Campo Requerido">
-                                <f:selectItem itemValue="1" itemLabel="Interna"/>
-                                <f:selectItem itemValue="2" itemLabel="Externa"/>
-                                <f:selectItem itemValue="0" itemLabel="Propia (Autofinanciado)"/>
-                            </p:selectOneRadio>
+                            <p:selectBooleanButton id="financiado" value="#{cControladoraProyecto.selected.idProyectoUPr.financiado}" required="true" requiredMessage="Campo Requerido" onLabel="Si" offLabel="No">
+                                <p:ajax update="CProyectoEditForm"/>
+                            </p:selectBooleanButton>
+                            <p:outputLabel rendered="#{cControladoraProyecto.selected.idProyectoUPr.financiado}" id="fuenteFinanciacionLabel" value="Fuente de financiación:" for="fuenteFinanciacion" />
+                            <p:selectOneMenu rendered="#{cControladoraProyecto.selected.idProyectoUPr.financiado}" id="fuenteFinanciacion" value="#{cControladoraProyecto.selected.idProyectoUPr.fuenteFinanciacion}" required="true" requiredMessage="Campo Requerido">
+                                <f:selectItem itemValue="Interna" itemLabel="Interna"/>
+                                <f:selectItem itemValue="Externa" itemLabel="Externa"/>
+                                <f:selectItem itemValue="Propia (Autofinanciado)" itemLabel="Propia (Autofinanciado)"/>
+                                <p:ajax process="@this"/>
+                            </p:selectOneMenu>                            
                         </h:panelGrid>
+                        <br/>
                         <h2 style="text-align: center">Institución principal del proyecto</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
@@ -232,29 +275,43 @@
                                 <f:selectItem itemValue="Financiadora" itemLabel="Financiadora"/>
                                 <f:selectItem itemValue="Ejecutora" itemLabel="Ejecutora"/>
                                 <f:selectItem itemValue="Coejecutora" itemLabel="Coejecutora"/>
+                                <p:ajax process="@this"/>
                             </p:selectOneMenu>
                             <p:outputLabel value="Nombre de la institución:" for="institucion" />
-                            <p:inputText id="institucion" value="#{cControladoraProyecto.selected.idProyectoUPr.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm" />
+                            <p:inputText id="institucion" value="#{cControladoraProyecto.selected.idProyectoUPr.institucion}" title="#{bundle.CreateCProyectoTitle_institucion}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputText>
                             <p:outputLabel value="Número de contrato:" for="numeroCC" />
-                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.selected.idProyectoUPr.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm"/>
+                            <p:inputText id="numeroCC" value="#{cControladoraProyecto.selected.idProyectoUPr.numeroCC}" title="#{bundle.CreateCProyectoTitle_numeroCC}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputText>
                             <p:outputLabel value="Otras instituciones participantes:" for="otraInstitucion" />
-                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.selected.idProyectoUPr.otraInstitucion}" rows="6" cols="33" class="inputForm"/>
+                            <p:inputTextarea id="otraInstitucion" value="#{cControladoraProyecto.selected.idProyectoUPr.otraInstitucion}" rows="6" cols="33" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                         </h:panelGrid>
+                        <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">
                             <p:outputLabel value="#{bundle.CreateCProyectoLabel_resumen}" for="resumen" />
-                            <p:inputTextarea rows="6" cols="33" id="resumen" value="#{cControladoraProyecto.selected.idProyectoUPr.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm"/>
+                            <p:inputTextarea rows="6" cols="33" id="resumen" value="#{cControladoraProyecto.selected.idProyectoUPr.resumen}" title="#{bundle.CreateCProyectoTitle_resumen}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                             <p:outputLabel for="palabrasClave">
                                 Palabras claves<br/>
                                 Ingrese cada palabra clave seguida de comas(,)
                             </p:outputLabel>
-                            <p:inputTextarea rows="6" cols="33" id="palabrasClave" value="#{cControladoraProyecto.selected.idProyectoUPr.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm"/>                            
+                            <p:inputTextarea rows="6" cols="33" id="palabrasClave" value="#{cControladoraProyecto.selected.idProyectoUPr.palabrasClave}" title="#{bundle.CreateCProyectoTitle_palabrasClave}" required="true" requiredMessage="#{bundle.CreateCProyectoRequiredMessage_palabrasClave}" class="inputForm">
+                                <p:ajax process="@this"/>
+                            </p:inputTextarea>
                         </h:panelGrid>
                     </h:panelGroup>
                     <br/>
                     <p:commandButton id="btnGuardar" value="Actualizar" actionListener="#{cControladoraProyecto.editar()}" update="CProyectoCreateForm,:tabla:datalist,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton id="btnCancelar" type="reset" value="Cancelar" actionListener="#{cControladoraProyecto.setRenderEdit(true)}" onclick="location.reload();"/>
+                    <p:commandButton id="btnCancelar" type="button" value="Cancelar" onclick="location.reload();">
+                        <p:ajax update=":CProyectoEditForm,:CProyectoCreateForm" listener="#{cControladoraProyecto.setRenderEdit(false)}"/>
+                    </p:commandButton>
                 </h:form>
                 <br/>
             </ui:define>

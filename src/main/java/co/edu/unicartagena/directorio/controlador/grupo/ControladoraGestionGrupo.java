@@ -167,7 +167,9 @@ public class ControladoraGestionGrupo extends ControladorInicial implements Seri
             this.linea.setIdGL(ejbFacadeGrupoLinea.maximoValor() + 1);
             this.linea.setIdLineaGL(lineaDeInvestigacion);
             this.linea.setCodigoGL(grupo);
-            this.ejbFacadeGrupoLinea.create(linea);
+            this.ejbFacadeGrupoLinea.create(linea);            
+            this.linea = new CuGrupoLinea();
+            this.lineaDeInvestigacion = new CLinea();
             this.unionesGL = null;
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Línea agregada", "Línea agregada al grupo");
             FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
@@ -179,7 +181,7 @@ public class ControladoraGestionGrupo extends ControladorInicial implements Seri
 
     public void eliminarLinea() {
         try {
-            this.ejbFacadeGrupoLinea.remove(linea);
+            this.ejbFacadeGrupoLinea.remove(this.linea);
             this.unionesGL = null;
             FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Línea Eliminada", "Línea eliminada del grupo");
             FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);

@@ -33,7 +33,10 @@
                                            itemLabel="#{programa.nombre}"
                                            itemValue="#{programa.nombre}"/>
                         </p:selectOneMenu>
-                        <p:outputLabel for="txtNombreCita" >Nombre en citaciones</p:outputLabel>
+                        <p:outputLabel for="txtNombreCita" >
+                            Nombre en citaciones<br/>
+                            (Formato APA)
+                        </p:outputLabel>
                         <p:inputText id="txtNombreCita" class="inputForm" requiredMessage="Campo requerido" required="true" value="#{controladorFormularioRegistro.selected.nombreCitaciones}"/>
                         <p:outputLabel for="fileFoto" >Foto de perfil (Opcional)</p:outputLabel>
                         <p:fileUpload id="fileFoto" style="height: 25px; font-size: 17.6px;" 
@@ -56,20 +59,20 @@
                         </p:selectOneMenu>
                         <p:outputLabel class="h2" for="linkCVLaC">CVLaC</p:outputLabel>
                         <p:inputText id="linkCVLaC" class="inputForm" value="#{controladorFormularioRegistro.selected.cvLAC}"/>
-                        <p:outputLabel class="h2" for="linkORCID">Código ORCID</p:outputLabel>
+                        <p:outputLabel class="h2" for="linkORCID">Link Código ORCID</p:outputLabel>
                         <p:inputText id="linkORCID" class="inputForm" value="#{controladorFormularioRegistro.selected.codigoORCID}"/>
-                        <p:outputLabel class="h2" for="linkSCOPUS">Author ID SCOPUS</p:outputLabel>
+                        <p:outputLabel class="h2" for="linkSCOPUS">Link Author ID SCOPUS</p:outputLabel>
                         <p:inputText id="linkSCOPUS" class="inputForm" value="#{controladorFormularioRegistro.selected.authorIDSCOPUS}"/>
-                        <p:outputLabel for="txtMunicipio" >Municipio</p:outputLabel>
-                        <p:inputText id="txtMunicipio" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.provinciaNacimiento}"/>
-                        <p:outputLabel for="txtDepartamento" >Departamento</p:outputLabel>
-                        <p:inputText id="txtDepartamento" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.ciudadNacimiento}"/>
                         <p:outputLabel for="txtFechaNac" >Fecha de nacimiento</p:outputLabel>
                         <p:calendar  id="txtFechaNac" pattern="MM/dd/yyyy" navigator="true" showOn="button" required="true" requiredMessage="Campo requerido" yearRange="1900:c+0" value="#{controladorFormularioRegistro.fechaNacimiento}"/>
-                        <p:outputLabel for="txtGrupo" value="Grupo(s) de investigación"/>
+                        <p:outputLabel for="txtMunicipio" >Municipio de nacimiento</p:outputLabel>
+                        <p:inputText id="txtMunicipio" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.provinciaNacimiento}"/>
+                        <p:outputLabel for="txtDepartamento" >Departamento de nacimiento</p:outputLabel>
+                        <p:inputText id="txtDepartamento" requiredMessage="Campo requerido" required="true" class="inputForm" value="#{controladorFormularioRegistro.selected.ciudadNacimiento}"/>                        
+                        <p:outputLabel for="txtGrupo" value="Seleccione grupo(s) de investigación"/>
                         <p:selectManyMenu id="txtGrupo" value="#{controladorFormularioRegistro.gruposUsuario}" required="true" requiredMessage="Por favor introdusca el grupo al que pertenece" style=" width: 100%" 
                                           converter="cGrupoDeInvestigacionConverter" showCheckbox="true"
-                                          filter="true" filterMatchMode="startsWith">
+                                          filter="true" filterMatchMode="contains">
                             <f:selectItems value="#{cGrupoDeInvestigacionController.itemsAvailableSelectMany}" var="item" itemLabel="#{item.nombre}" itemValue="#{item}"/>
                         </p:selectManyMenu>
                     </h:panelGrid>

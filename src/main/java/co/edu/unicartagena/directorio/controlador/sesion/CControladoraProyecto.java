@@ -131,12 +131,16 @@ public class CControladoraProyecto extends ControladorInicial implements Seriali
                     Coautores = Coautores.concat(", ");
                 }
             }
+
+            if ((this.proyecto.getCoautoresExt() != null) && (!this.proyecto.getCoautoresExt().equals(""))) {
+                Coautores += ", " + proyecto.getCoautoresExt();
+            }
+
+            this.proyecto.setCoautores(Coautores);
             
-            if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
-        }
-            
-            proyecto.setCoautores(Coautores);
+            if (!proyecto.getFinanciado()) {
+                proyecto.setFuenteFinanciacion(null);
+            }
 
             this.ejbFacadeProyecto.create(new CProyecto(idProyecto = this.ejbFacadeProyecto.maximoValor() + 1, proyecto));
             this.proyecto.setIdProyecto(idProyecto);
@@ -169,10 +173,18 @@ public class CControladoraProyecto extends ControladorInicial implements Seriali
     }
 
     public void editar() throws ELException {
-        this.ejbFacadeProyecto.edit(this.selected.getIdProyectoUPr());
-        this.setRenderEdit(false);
-        FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Proyecto actualizado", "Proyecto actualizado");
-        FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        try {
+            if (!this.selected.getIdProyectoUPr().getFinanciado()) {
+                this.selected.getIdProyectoUPr().setFuenteFinanciacion(null);
+            }
+            this.ejbFacadeProyecto.edit(this.selected.getIdProyectoUPr());
+            this.setRenderEdit(false);
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Proyecto actualizado", "Proyecto actualizado");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        } catch (Exception e) {
+            FacesMessage facesMsg = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Lo sentimos", "No es posible editar proyecto");
+            FacesContext.getCurrentInstance().addMessage("successInfo", facesMsg);
+        }
     }
 
     public void eliminar() throws ELException {

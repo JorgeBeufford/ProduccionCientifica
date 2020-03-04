@@ -8,6 +8,7 @@ package co.edu.unicartagena.directorio.controlador.sesion;
 import co.edu.unicartagena.directorio.modelo.logica.CEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CEventoCientifico;
 import co.edu.unicartagena.directorio.modelo.logica.CGrupoDeInvestigacion;
+import co.edu.unicartagena.directorio.modelo.logica.CProducto;
 import co.edu.unicartagena.directorio.modelo.logica.CUsuario;
 import co.edu.unicartagena.directorio.modelo.logica.CuEcEspecialidad;
 import co.edu.unicartagena.directorio.modelo.logica.CuEcGi;
@@ -39,12 +40,20 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
     private co.edu.unicartagena.directorio.modelo.persistencia.CuEcGiFacade ejbFacadeGrupoEvento;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioEcFacade ejbFacadeUsuarioEvento;
+    @EJB
+    private co.edu.unicartagena.directorio.modelo.persistencia.CProductoFacade ejbFacadeProducto;
 
     private FacesContext context = FacesContext.getCurrentInstance();
     private List<CuUsuarioEc> eventosCientificos = null;
     private CuUsuarioEc selected;
     private CEventoCientifico eventoCientifico;
     private List<CUsuario> coautores;
+    private CProducto presentacion;
+    private CProducto poster;
+    private CProducto capituloMemoria;
+    private boolean registroPresentacion = false;
+    private boolean registroPoster = false;
+    private boolean registroCapituloMemoria = false;
 
     @PostConstruct
     @Override
@@ -54,6 +63,9 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
         this.coautores = new ArrayList<>();
         this.especialidades = new ArrayList<>();
         this.grupos = new ArrayList<>();
+        this.presentacion = new CProducto();
+        this.poster = new CProducto();
+        this.capituloMemoria = new CProducto();
     }
 
     public CuUsuarioEc getSelected() {
@@ -91,7 +103,7 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
         }
         coautores.add(this.usuario);
 
-        eventoCientifico.setFacultad(insertarFacultad(grupos));
+        this.eventoCientifico.setFacultad(insertarFacultad(grupos));
 
         String Coautores = "";
         for (int i = 0; i < coautores.size(); i++) {
@@ -100,14 +112,30 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
                 Coautores = Coautores.concat(", ");
             }
         }
-//
-//        if (this.coautoresExternos != null) {
-//            Coautores += this.coautoresExternos;
-//        }
-        eventoCientifico.setCoautores(Coautores);
 
-        this.ejbFacadeEC.create(new CEventoCientifico(idTutoria = ejbFacadeEC.maximoValor() + 1, eventoCientifico));
+        if ((this.eventoCientifico.getCoautoresExt() != null) && (!this.eventoCientifico.getCoautoresExt().equals(""))) {
+            Coautores += ", " + eventoCientifico.getCoautoresExt();
+        }
+
+        this.eventoCientifico.setCoautores(Coautores);
+
+        this.ejbFacadeEC.create(new CEventoCientifico(idTutoria = ejbFacadeEC.maximoValor() + 1, this.eventoCientifico));
         this.eventoCientifico.setIdEC(idTutoria);
+
+        if (registroPresentacion) {
+            this.presentacion.setProducto(IControladora.PRODUCTO_TIPO_PRESENTACION_TRABAJO);
+            this.ejbFacadeProducto.create(new CProducto(this.ejbFacadeProducto.maximoValor() + 1, this.eventoCientifico, this.presentacion));
+        }
+
+        if (registroPoster) {
+            this.poster.setProducto(IControladora.PRODUCTO_TIPO_POSTER);
+            this.ejbFacadeProducto.create(new CProducto(this.ejbFacadeProducto.maximoValor() + 1, this.eventoCientifico, this.poster));
+        }
+
+        if (registroCapituloMemoria) {
+            this.capituloMemoria.setProducto(IControladora.PRODUCTO_TIPO_CAPITULO_MEMORIA);
+            this.ejbFacadeProducto.create(new CProducto(this.ejbFacadeProducto.maximoValor() + 1, this.eventoCientifico, this.capituloMemoria));
+        }
 
         for (CUsuario coautore : coautores) {
             this.ejbFacadeUsuarioEvento.create(new CuUsuarioEc(ejbFacadeUsuarioEvento.maximoValor() + 1, coautore, eventoCientifico));
@@ -165,6 +193,11 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
                 for (CuEcGi cuGrupoEventoList : this.ejbFacadeGrupoEvento.gruposEvento(producto.getIdEC())) {
                     this.ejbFacadeGrupoEvento.remove(cuGrupoEventoList);
                 }
+
+                for (CProducto productoEC : this.ejbFacadeProducto.productosEvento(producto.getIdEC())) {
+                    this.ejbFacadeProducto.remove(productoEC);
+                }
+
                 this.ejbFacadeEC.remove(producto);
             }
             this.eventosCientificos = null;
@@ -183,6 +216,54 @@ public class CControladoraEventoCientifico extends ControladorInicial implements
 
     public void setCoautores(List<CUsuario> coautores) {
         this.coautores = coautores;
+    }
+
+    public CProducto getPresentacion() {
+        return presentacion;
+    }
+
+    public void setPresentacion(CProducto presentacion) {
+        this.presentacion = presentacion;
+    }
+
+    public CProducto getPoster() {
+        return poster;
+    }
+
+    public void setPoster(CProducto poster) {
+        this.poster = poster;
+    }
+
+    public CProducto getCapituloMemoria() {
+        return capituloMemoria;
+    }
+
+    public void setCapituloMemoria(CProducto capituloMemoria) {
+        this.capituloMemoria = capituloMemoria;
+    }
+
+    public boolean isRegistroPresentacion() {
+        return registroPresentacion;
+    }
+
+    public void setRegistroPresentacion(boolean registroPresentacion) {
+        this.registroPresentacion = registroPresentacion;
+    }
+
+    public boolean isRegistroPoster() {
+        return registroPoster;
+    }
+
+    public void setRegistroPoster(boolean registroPoster) {
+        this.registroPoster = registroPoster;
+    }
+
+    public boolean isRegistroCapituloMemoria() {
+        return registroCapituloMemoria;
+    }
+
+    public void setRegistroCapituloMemoria(boolean registroCapituloMemoria) {
+        this.registroCapituloMemoria = registroCapituloMemoria;
     }
 
 }

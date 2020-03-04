@@ -42,6 +42,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CProyecto.findByNumeroCC", query = "SELECT c FROM CProyecto c WHERE c.numeroCC = :numeroCC"),
     @NamedQuery(name = "CProyecto.findByIdProyecto", query = "SELECT c FROM CProyecto c WHERE c.idProyecto = :idProyecto")})
 public class CProyecto implements Serializable, Comparable<CProyecto> {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idProyectoGPr")
     private List<CuGrupoProyecto> cuGrupoProyectoList;
     private static final long serialVersionUID = 1L;
@@ -72,8 +75,9 @@ public class CProyecto implements Serializable, Comparable<CProyecto> {
     @NotNull
     @Column(name = "Financiado")
     private boolean financiado;
+    @Size(min = 1, max = 50)
     @Column(name = "Fuente_Financiacion")
-    private Integer fuenteFinanciacion;
+    private String fuenteFinanciacion;
     @Size(max = 15)
     @Column(name = "Participacion_Institucion")
     private String participacionInstitucion;
@@ -134,6 +138,7 @@ public class CProyecto implements Serializable, Comparable<CProyecto> {
         this.resumen = proyecto.resumen;
         this.palabrasClave = proyecto.palabrasClave;
         this.coautores = proyecto.coautores;
+        this.coautoresExt = proyecto.coautoresExt;
     }    
     
     public CProyecto(Integer idProyecto, String titulo, String tipo, Date fechaInicio, String participacion, boolean financiado, String palabrasClave) {
@@ -213,11 +218,11 @@ public class CProyecto implements Serializable, Comparable<CProyecto> {
         this.financiado = financiado;
     }
 
-    public Integer getFuenteFinanciacion() {
+    public String getFuenteFinanciacion() {
         return fuenteFinanciacion;
     }
 
-    public void setFuenteFinanciacion(Integer fuenteFinanciacion) {
+    public void setFuenteFinanciacion(String fuenteFinanciacion) {
         this.fuenteFinanciacion = fuenteFinanciacion;
     }
 
@@ -346,6 +351,14 @@ public class CProyecto implements Serializable, Comparable<CProyecto> {
         } else {
             return 1;
         }
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
     
 }

@@ -52,6 +52,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CUsuario.findByAdministra", query = "SELECT c FROM CUsuario c WHERE c.administra = :administra"),
     @NamedQuery(name = "CUsuario.findByPrograma", query = "SELECT c FROM CUsuario c WHERE c.programa = :programa")})
 public class CUsuario implements Serializable {
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "Activo")
+    private boolean activo;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUEC")
     private List<CuUsuarioEc> cuUsuarioEcList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idUsuarioUC")
@@ -497,6 +501,14 @@ public class CUsuario implements Serializable {
 
     public void setCuUsuarioEcList(List<CuUsuarioEc> cuUsuarioEcList) {
         this.cuUsuarioEcList = cuUsuarioEcList;
+    }
+
+    public boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
     
 }

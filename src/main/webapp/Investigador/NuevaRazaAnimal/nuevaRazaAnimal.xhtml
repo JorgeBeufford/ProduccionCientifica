@@ -78,7 +78,6 @@
                                 <b>Recomendación:</b> Verifique la información diligenciada antes de pulsar el boton "Registrar Raza Animal".
                             </p>                            
                         </p:outputPanel>
-                        <br/>
                         <h:panelGrid columns="2" cellspacing="5" width="100%">                                                        
                             <p:outputLabel value="Nombre de la nueva raza" for="nombre" />
                             <p:inputText id="nombre" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.nombre}" title="#{bundle.CreateCInvestigacionAnimalTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCInvestigacionAnimalRequiredMessage_nombre}" class="inputForm"/>
@@ -94,30 +93,35 @@
                             <p:outputLabel value="Institución patrocinadora" for="institucion" />
                             <p:inputText id="institucion" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.institucion}" title="#{bundle.CreateCInvestigacionAnimalTitle_institucion}" class="inputForm"/>
                             <p:outputLabel value="Sitio web URL" for="link" />
-                            <p:inputTextarea rows="4" cols="30" id="link" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.link}" title="#{bundle.CreateCInvestigacionAnimalTitle_link}" class="inputForm"/>
+                            <p:inputText id="link" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.link}" title="#{bundle.CreateCInvestigacionAnimalTitle_link}" class="inputForm"/>
                             <p:outputLabel value="Acto administrativo del ICA" for="actoAdministrativo" />
-                            <p:inputTextarea rows="4" cols="30" id="actoAdministrativo" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.actoAdministrativo}" title="#{bundle.CreateCInvestigacionAnimalTitle_actoAdministrativo}" class="inputForm"/>
+                            <p:inputTextarea rows="3"  id="actoAdministrativo" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.actoAdministrativo}" title="#{bundle.CreateCInvestigacionAnimalTitle_actoAdministrativo}" class="inputForm"/>
                         </h:panelGrid>
                         <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" required="true" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.resumen}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.resumen}" class="inputForm"/>
                             <p:outputLabel for="txtCoautores">
-                                Coautores<br/>
+                                Coautores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorNuevaRazaAnimal.coautores}" completeMethod="#{controladorNuevaRazaAnimal.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coautores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{controladorNuevaRazaAnimal.nuevaRazaAnimal.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorNuevaRazaAnimal.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -139,7 +143,7 @@
                             <p:autoComplete id="txtEspecialidades" value="#{controladorNuevaRazaAnimal.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
                             <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorNuevaRazaAnimal.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
                                 <f:selectItems value="#{controladorNuevaRazaAnimal.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
@@ -199,7 +203,7 @@
                     <hr/>
                     <br/>
                     <p:commandButton actionListener="#{controladorNuevaRazaAnimal.editar()}" value="Editar Raza Animal" update="NuevaRazaAnimalEditForm,:NuevaRazaAnimalListForm:datalist,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton value="Cancelar" actionListener="#{controladorNuevaRazaAnimal.setRenderEdit(false)}" update="NuevaRazaAnimalCreateForm" onclick="location.reload();"/>
+                    <p:commandButton value="Cancelar" actionListener="#{controladorNuevaRazaAnimal.setRenderEdit(false)}" update=":NuevaRazaAnimalEditForm,:NuevaRazaAnimalCreateForm" onclick="location.reload();"/>
                 </h:form>
             </ui:define>
         </ui:composition>

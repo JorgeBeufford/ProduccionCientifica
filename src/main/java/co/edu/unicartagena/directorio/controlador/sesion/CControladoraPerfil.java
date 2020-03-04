@@ -57,7 +57,7 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioEcFacade ejbFacadeUsuarioEvento;
     @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioTutoriaFacade ejbFacadeUsuarioTutoria;
-    @EJB    
+    @EJB
     private co.edu.unicartagena.directorio.modelo.persistencia.CuUsuarioGiFacade ejbFacadeUsuarioGrupo;
 
     private CUsuario investigador;
@@ -91,6 +91,10 @@ public class CControladoraPerfil extends ControladorInicial implements Serializa
     @Override
     public void init() {
         this.usuario = context.getApplication().evaluateExpressionGet(context, "#{controladorInicial}", ControladorInicial.class).getUsuario();
+    }
+
+    public boolean renderizarLink(String link) {
+        return (link != null) && (!link.equals(""));
     }
 
     public CUsuario getInvestigador() {

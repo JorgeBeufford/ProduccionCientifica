@@ -74,8 +74,8 @@ public class ControladorVariedadVegetal extends ControladorInicial implements Se
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Coautores += this.coautoresExternos;
+        if ((this.variedadVegetal.getCoautoresExt() != null) && (!this.variedadVegetal.getCoautoresExt().equals(""))) {
+            Coautores += ", " + variedadVegetal.getCoautoresExt();
         }
         
         variedadVegetal.setCoautores(Coautores);

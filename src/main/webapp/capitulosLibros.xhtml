@@ -40,12 +40,7 @@
                                         <f:facet name="header">
                                             <h:outputText value="Capitulos de libro"/>
                                         </f:facet>
-                                        <h:outputText value="#{item.coautores}"/>
-                                        <h:outputText value="(#{item.anio})."/>
-                                        <b><i><h:outputText value="#{item.titulo}"/></i></b>
-                                        <h:outputText value=". #{item.libroPerteneciente}. "/>
-                                        <h:outputText value="(#{item.edicion} ed. Serie #{item.serie}, págs #{item.paginaInicial} - #{item.paginalFinal}). "/>
-                                        <h:outputText value="#{item.pais}."/>
+                                        <h:outputText value="#{item.APACapitulosLibros2()}" escape="false"/>
                                         <br/>
                                         <h:form style="margin-top: 7px">
                                             <p:commandLink oncomplete="mostrarAmagarPalabrasClave(#{item.idPublicacion})" class="linkInfo" target="_self">

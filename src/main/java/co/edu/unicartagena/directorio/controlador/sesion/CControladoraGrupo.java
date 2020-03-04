@@ -108,7 +108,7 @@ public class CControladoraGrupo extends ControladorInicial implements Serializab
 
     public List<CuGrupoLinea> getUnionesGL() {
         if (unionesGL == null) {
-            unionesGL = this.getGrupo().getCuGrupoLineaList();
+            unionesGL = this.ejbFacadeGrupoLinea.lineasGrupo(this.getGrupo().getCodigo());
         }
         return unionesGL;
     }

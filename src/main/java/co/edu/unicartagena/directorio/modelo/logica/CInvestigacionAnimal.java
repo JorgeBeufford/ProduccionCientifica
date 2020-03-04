@@ -43,6 +43,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CInvestigacionAnimal.findByEstadoSolicitud", query = "SELECT c FROM CInvestigacionAnimal c WHERE c.estadoSolicitud = :estadoSolicitud"),
     @NamedQuery(name = "CInvestigacionAnimal.findByInstitucion", query = "SELECT c FROM CInvestigacionAnimal c WHERE c.institucion = :institucion")})
 public class CInvestigacionAnimal implements Serializable {
+    @Size(max = 50)
+    @Column(name = "Coautores_Ext")
+    private String coautoresExt;
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -114,6 +117,7 @@ public class CInvestigacionAnimal implements Serializable {
         this.link = cInvestigacionAnimal.link;
         this.palabrasClave = cInvestigacionAnimal.palabrasClave;
         this.resumen = cInvestigacionAnimal.resumen;
+        this.coautoresExt = cInvestigacionAnimal.coautoresExt;
     }
 
     public CInvestigacionAnimal(Integer idIA) {
@@ -281,6 +285,14 @@ public class CInvestigacionAnimal implements Serializable {
     @Override
     public String toString() {
         return "co.edu.unicartagena.directorio.modelo.logica.CInvestigacionAnimal[ idIA=" + idIA + " ]";
+    }
+
+    public String getCoautoresExt() {
+        return coautoresExt;
+    }
+
+    public void setCoautoresExt(String coautoresExt) {
+        this.coautoresExt = coautoresExt;
     }
     
 }

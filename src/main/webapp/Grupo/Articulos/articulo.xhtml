@@ -45,10 +45,10 @@
                             <f:facet name="header">
                                 <h:outputText value="Artículo de revista"/>
                             </f:facet>
-                            <a>#{item.idPublicacionGP.APAArticulo()}</a>
+                            <h:outputText value="#{item.idPublicacionGP.APAArticulo()}" class="anuncioTabla" escape="false"/>
                         </p:column>
                         <f:facet name="footer">                            
-                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorGrupoArticulo.eliminar()}" update=":growl,ArticulosList" disabled="#{empty controladorGrupoCapituloLibro.selected}">
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="Eliminar" actionListener="#{controladorGrupoArticulo.eliminar()}" update=":growl,ArticulosList" disabled="#{empty controladorGrupoArticulo.selected}">
                                 <p:confirm header="Eliminar artículo del grupo" message="¿Desea Eliminar '#{controladorGrupoArticulo.selected.idPublicacionGP.titulo}'?" icon="ui-icon-trash" />
                             </p:commandButton>
                         </f:facet>

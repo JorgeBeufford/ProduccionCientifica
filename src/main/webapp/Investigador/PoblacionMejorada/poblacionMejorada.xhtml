@@ -84,7 +84,7 @@
                             <p:inputText id="nombre" value="#{controladorPoblacionMejorada.poblacionMejorada.nombre}" title="#{bundle.CreateCInvestigacionAnimalTitle_nombre}" required="true" requiredMessage="#{bundle.CreateCInvestigacionAnimalRequiredMessage_nombre}" class="inputForm"/>
                             <p:outputLabel value="Fecha" for="anio" />
                             <p:calendar id="anio" pattern="MM/dd/yyyy" value="#{controladorPoblacionMejorada.poblacionMejorada.anio}" title="#{bundle.EditCInvestigacionAnimalTitle_anio}" required="true" requiredMessage="#{bundle.EditCInvestigacionAnimalRequiredMessage_anio}" showOn="button" yearRange="1900:c+0" navigator="true"/>                            
-                            <p:outputLabel id="numeroMA" value="Número o consecutivo del Ministerio de Agricultura:"/>
+                            <p:outputLabel id="numeroMA" value="Número o consecutivo del Ministerio de Agricultura"/>
                             <p:inputText value="#{controladorPoblacionMejorada.poblacionMejorada.actoAdministrativo}" class="inputForm"/>
                             <p:outputLabel value="#{bundle.CreateCInvestigacionAnimalLabel_ciudad}" for="ciudad" />
                             <p:inputText id="ciudad" value="#{controladorPoblacionMejorada.poblacionMejorada.ciudad}" title="#{bundle.CreateCInvestigacionAnimalTitle_ciudad}" class="inputForm"/>                            
@@ -96,23 +96,28 @@
                         <br/>
                         <h2 style="text-align: center">Generalidades</h2>
                         <hr/>
-                        <h:panelGrid columns="2" cellspacing="5" width="100%">
+                        <h:panelGrid columns="2" cellspacing="10" width="100%">
                             <p:outputLabel for="txtPCs" >
                                 Palabras claves<br/>
                                 Separe cada palabra con comas (,)
                             </p:outputLabel>
-                            <p:inputTextarea id="txtPCs" rows="3" cols="50" required="true" value="#{controladorPoblacionMejorada.poblacionMejorada.palabrasClave}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtPCs" rows="3" required="true" value="#{controladorPoblacionMejorada.poblacionMejorada.palabrasClave}" class="inputForm"/>
                             <p:outputLabel for="txtResumen">Descripción</p:outputLabel>
-                            <p:inputTextarea id="txtResumen" rows="10" cols="50" value="#{controladorPoblacionMejorada.poblacionMejorada.resumen}" class="inputFormtext"/>
+                            <p:inputTextarea id="txtResumen" rows="10" value="#{controladorPoblacionMejorada.poblacionMejorada.resumen}" class="inputForm"/>
                             <p:outputLabel for="txtCoautores">
-                                Coautores<br/>
+                                Coautores registrados en plataforma<br/>
                                 Ingrese por lo menos tres letras del nombre y luego seleccione
                             </p:outputLabel>
                             <p:autoComplete id="txtCoautores" value="#{controladorPoblacionMejorada.coautores}" completeMethod="#{controladorPoblacionMejorada.completeCoautor}" multiple="true"
                                             var="coautor" itemLabel="#{coautor.displayName()}" itemValue="#{coautor}" converter="cUsuarioConverter" forceSelection="true"
                                             minQueryLength="3">
                                 <h:outputText value="#{coautor.displayName}"/>
-                            </p:autoComplete>                            
+                            </p:autoComplete>
+                            <p:outputLabel for="txtCoautoresEXT">
+                                Coautores <b>NO</b> registrados en plataforma<br/>
+                                Ingrese coautores citado en formato APA
+                            </p:outputLabel>
+                            <p:inputText id="txtCoautoresEXT" value="#{controladorPoblacionMejorada.poblacionMejorada.coautoresExt}" class="inputForm"/>
                             <h:panelGrid cellspacing="5">
                                 <p:outputLabel value="Registar áreas de conocimiento"/>
                                 <p:selectOneMenu id="txtGranArea" value="#{controladorPoblacionMejorada.granArea}" class="inputForm" autoWidth="false" label="Areas de conocimiento" >
@@ -134,7 +139,7 @@
                             <p:autoComplete id="txtEspecialidades" value="#{controladorPoblacionMejorada.especialidades}" var="especialidadElegida" multiple="true" forceSelection="false" active="false" 
                                             itemLabel="#{especialidadElegida.nombre}" itemValue="#{especialidadElegida}" readonly="true">                                
                             </p:autoComplete>
-                            <p:outputLabel for="txtGrupoPertinente" value="Grupo de investigación (Si pertenece)"/>
+                            <p:outputLabel for="txtGrupoPertinente" value="Seleccione grupo de investigación (Si pertenece)"/>
                             <p:selectManyMenu id="txtGrupoPertinente" value="#{controladorPoblacionMejorada.grupos}" style="max-width: 400px; width: 400px" 
                                               converter="cGrupoDeInvestigacionConverter" showCheckbox="true">
                                 <f:selectItems value="#{controladorPoblacionMejorada.usuario.cuUsuarioGiList}" var="item" itemLabel="#{item.codigoGI.nombre}" itemValue="#{item.codigoGI}"/>
@@ -189,7 +194,7 @@
                     <hr/>
                     <br/>
                     <p:commandButton actionListener="#{controladorPoblacionMejorada.editar()}" value="Editar Población Mejorada" update="PoblacionMejoradaEditForm,:PoblacionMejoradaListForm:datalist,:growl" oncomplete="location.reload();"/>
-                    <p:commandButton value="Cancelar" actionListener="#{controladorPoblacionMejorada.setRenderEdit(false)}" update="PoblacionMejoradaCreateForm" onclick="location.reload();"/>
+                    <p:commandButton value="Cancelar" actionListener="#{controladorPoblacionMejorada.setRenderEdit(false)}" update=":PoblacionMejoradaEditForm,:PoblacionMejoradaCreateForm" onclick="location.reload();"/>
                 </h:form>
             </ui:define>
         </ui:composition>

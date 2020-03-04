@@ -75,8 +75,8 @@ public class ControladorPatente extends ControladorInicial implements Serializab
             }
         }
         
-        if (this.coautoresExternos != null) {
-            Inventores += this.coautoresExternos;
+        if ((this.patente.getCoautoresExt() != null) && (!this.patente.getCoautoresExt().equals(""))) {
+            Inventores += ", " + patente.getCoautoresExt();
         }
         
         this.patente.setInventores(Inventores);
